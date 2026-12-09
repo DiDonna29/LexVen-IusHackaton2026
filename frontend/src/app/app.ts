@@ -35,8 +35,30 @@ import { SyncFeedbackComponent } from './features/sync-feedback.component';
     GovernanceModalComponent,
   ],
   template: `
-    @if (api.themeCorroding()) {
-      <div class="lv-corrosion-wave"></div>
+    @if (api.themeGavel(); as gavelMode) {
+      <!-- ANIMACIÓN DE MAZO JURÍDICO HACIA LAS 4 ESQUINAS -->
+      <div class="lv-gavel-stage" [class.to-light]="gavelMode === 'light'" aria-hidden="true">
+        <div class="lv-gavel-corner-wave"></div>
+        <div class="lv-gavel-corner-wave wave-2"></div>
+        <div class="lv-gavel-impact-flash"></div>
+        <div class="lv-gavel-crest">
+          <svg class="lv-gavel-svg" viewBox="0 0 140 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <!-- Base de Estrado -->
+            <rect x="26" y="96" width="88" height="12" rx="4" fill="#6D4424" stroke="#C9A24B" stroke-width="2" />
+            <rect x="38" y="88" width="64" height="9" rx="3" fill="#8A562D" stroke="#C9A24B" stroke-width="1.5" />
+            <!-- Mazo Jurídico Animado -->
+            <g class="lv-gavel-hammer">
+              <!-- Mango -->
+              <rect x="64" y="42" width="56" height="10" rx="5" transform="rotate(-14 64 42)" fill="#7B4B27" stroke="#C9A24B" stroke-width="1.8" />
+              <!-- Cabeza del mazo -->
+              <rect x="34" y="24" width="38" height="26" rx="5" transform="rotate(-14 34 24)" fill="#4D2D16" stroke="#C9A24B" stroke-width="2.2" />
+              <!-- Aros dorados -->
+              <rect x="31" y="21" width="7" height="32" rx="3" transform="rotate(-14 31 21)" fill="#C9A24B" />
+              <rect x="66" y="13" width="7" height="32" rx="3" transform="rotate(-14 66 13)" fill="#C9A24B" />
+            </g>
+          </svg>
+        </div>
+      </div>
     }
 
     @if (isSmartwatch()) {

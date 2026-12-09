@@ -41,8 +41,9 @@ export class LexvenApiService {
 
   readonly botMood = signal<BotMood>('verified');
   readonly botCaption = signal<string>('Listo · Citas verificadas');
-  readonly themeCorroding = signal<'dark' | 'light' | null>(null);
-  private corrosionTimer: ReturnType<typeof setTimeout> | null = null;
+  readonly themeGavel = signal<'dark' | 'light' | null>(null);
+  private gavelImpactTimer: ReturnType<typeof setTimeout> | null = null;
+  private gavelCleanupTimer: ReturnType<typeof setTimeout> | null = null;
 
   setBotState(mood: BotMood, caption: string): void {
     this.botMood.set(mood);
@@ -64,27 +65,27 @@ export class LexvenApiService {
     }
 
     const targetMode: 'dark' | 'light' = dark ? 'dark' : 'light';
-    if (this.corrosionTimer) clearTimeout(this.corrosionTimer);
-    this.themeCorroding.set(targetMode);
-    document.documentElement.classList.add('lv-corroding-active');
+    if (this.gavelImpactTimer) clearTimeout(this.gavelImpactTimer);
+    if (this.gavelCleanupTimer) clearTimeout(this.gavelCleanupTimer);
+
+    this.themeGavel.set(targetMode);
 
     const doc = document as Document & {
       startViewTransition?: (cb: () => void) => { finished: Promise<void> };
     };
 
-    if (typeof doc.startViewTransition === 'function') {
-      const vt = doc.startViewTransition(() => apply());
-      vt.finished.finally(() => {
-        document.documentElement.classList.remove('lv-corroding-active');
-        this.themeCorroding.set(null);
-      });
-    } else {
-      apply();
-      this.corrosionTimer = setTimeout(() => {
-        document.documentElement.classList.remove('lv-corroding-active');
-        this.themeCorroding.set(null);
-      }, 950);
-    }
+    // Sincronizar la onda expansiva hacia las 4 esquinas justo cuando el mazo golpea el estrado
+    this.gavelImpactTimer = setTimeout(() => {
+      if (typeof doc.startViewTransition === 'function') {
+        const vt = doc.startViewTransition(() => apply());
+        vt.finished.finally(() => {
+          this.gavelCleanupTimer = setTimeout(() => this.themeGavel.set(null), 160);
+        });
+      } else {
+        apply();
+        this.gavelCleanupTimer = setTimeout(() => this.themeGavel.set(null), 820);
+      }
+    }, 220);
   }
 
   async getHealth(): Promise<HealthResponse> {

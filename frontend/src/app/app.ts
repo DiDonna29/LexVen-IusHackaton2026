@@ -43,25 +43,33 @@ import { WatchBotComponent } from './features/watch-bot.component';
   ],
   template: `
     @if (api.themeGavel(); as gavelMode) {
-      <!-- ANIMACIÓN DE MAZO JURÍDICO HACIA LAS 4 ESQUINAS -->
+      <!-- ANIMACIÓN DE MAZO JURÍDICO SINCRONIZADA AL IMPACTO -->
       <div class="lv-gavel-stage" [class.to-light]="gavelMode === 'light'" aria-hidden="true">
-        <div class="lv-gavel-corner-wave"></div>
-        <div class="lv-gavel-corner-wave wave-2"></div>
-        <div class="lv-gavel-impact-flash"></div>
-        <div class="lv-gavel-crest">
+        @if (api.gavelImpacted()) {
+          <div class="lv-gavel-corner-wave"></div>
+          <div class="lv-gavel-corner-wave wave-2"></div>
+          <div class="lv-gavel-impact-flash"></div>
+        }
+        <div class="lv-gavel-crest" [class.settled]="api.gavelImpacted()">
           <svg class="lv-gavel-svg" viewBox="0 0 140 120" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <!-- Base de Estrado -->
-            <rect x="26" y="96" width="88" height="12" rx="4" fill="#6D4424" stroke="#C9A24B" stroke-width="2" />
-            <rect x="38" y="88" width="64" height="9" rx="3" fill="#8A562D" stroke="#C9A24B" stroke-width="1.5" />
-            <!-- Mazo Jurídico Animado -->
-            <g class="lv-gavel-hammer">
-              <!-- Mango -->
-              <rect x="64" y="42" width="56" height="10" rx="5" transform="rotate(-14 64 42)" fill="#7B4B27" stroke="#C9A24B" stroke-width="1.8" />
-              <!-- Cabeza del mazo -->
-              <rect x="34" y="24" width="38" height="26" rx="5" transform="rotate(-14 34 24)" fill="#4D2D16" stroke="#C9A24B" stroke-width="2.2" />
-              <!-- Aros dorados -->
-              <rect x="31" y="21" width="7" height="32" rx="3" transform="rotate(-14 31 21)" fill="#C9A24B" />
-              <rect x="66" y="13" width="7" height="32" rx="3" transform="rotate(-14 66 13)" fill="#C9A24B" />
+            <!-- Estrado Base (Centrado en x=70) -->
+            <rect x="26" y="96" width="88" height="10" rx="4" fill="#5A371C" stroke="#C9A24B" stroke-width="1.8" />
+            <rect x="36" y="88" width="68" height="8" rx="3" fill="#7D4C27" stroke="#C9A24B" stroke-width="1.6" />
+            <!-- Mazo Jurídico Sólido (pivote en extremo del mango x=118, y=66) -->
+            <g class="lv-gavel-hammer" [class.settled]="api.gavelImpacted()">
+              <!-- Mango conectado firmemente al cabezal -->
+              <rect x="64" y="61.5" width="58" height="9" rx="4.5" fill="#7B4B27" stroke="#C9A24B" stroke-width="1.6" />
+              <!-- Pomo dorado del mango -->
+              <rect x="113" y="60.5" width="10" height="11" rx="4" fill="#C9A24B" />
+              <!-- Cuello de unión mango-cabezal -->
+              <rect x="61" y="57.5" width="9" height="17" rx="2.5" fill="#C9A24B" />
+              <!-- Cabeza / Barril del Mazo (perpendicular al mango, toca y=88 al golpear) -->
+              <rect x="44" y="45" width="22" height="41" rx="4" fill="#4E2E16" stroke="#C9A24B" stroke-width="1.8" />
+              <!-- Brillo lateral madera -->
+              <rect x="48" y="51" width="4" height="29" rx="2" fill="rgba(255,255,255,0.14)" />
+              <!-- Aros dorados superior e inferior del cabezal -->
+              <rect x="42" y="43" width="26" height="6.5" rx="3" fill="#C9A24B" />
+              <rect x="42" y="81.5" width="26" height="6.5" rx="3" fill="#C9A24B" />
             </g>
           </svg>
         </div>

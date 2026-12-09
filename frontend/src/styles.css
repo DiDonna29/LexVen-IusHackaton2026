@@ -102,7 +102,7 @@ body {
 }
 
 /* ============================================================================
-   Transición 60 FPS GPU-Only de Mazo Jurídico hacia las 4 Esquinas
+   Transición 60 FPS Fluida (0.95s) de Mazo Jurídico hacia las 4 Esquinas
    ============================================================================ */
 ::view-transition-old(root),
 ::view-transition-new(root) {
@@ -117,7 +117,7 @@ body {
 ::view-transition-new(root) {
   z-index: 9998;
   will-change: clip-path;
-  animation: lvGavelBurst60fps 0.48s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: lvGavelBurst60fps 0.95s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 ::view-transition-group(lv-gavel) {
@@ -129,7 +129,7 @@ body {
     clip-path: circle(0% at 50% 50%);
   }
   100% {
-    clip-path: circle(145% at 50% 50%);
+    clip-path: circle(148% at 50% 50%);
   }
 }
 
@@ -146,42 +146,53 @@ body {
 
 .lv-gavel-crest {
   position: relative;
-  width: 128px;
-  height: 112px;
+  width: 148px;
+  height: 128px;
   display: grid;
   place-items: center;
   border-radius: 999px;
-  background: radial-gradient(circle, rgba(201, 162, 75, 0.25) 0%, rgba(11, 17, 29, 0.52) 62%, transparent 74%);
+  background: radial-gradient(circle, rgba(201, 162, 75, 0.24) 0%, rgba(11, 17, 29, 0.56) 64%, transparent 74%);
   will-change: transform, opacity;
-  animation: lvGavelCrestFade 0.62s ease forwards;
+}
+
+.lv-gavel-crest.settled {
+  animation: lvGavelCrestFade 0.9s 0.15s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
 .lv-gavel-svg {
-  width: 112px;
-  height: 96px;
+  width: 132px;
+  height: 112px;
   overflow: visible;
 }
 
 .lv-gavel-hammer {
-  transform-origin: 96px 58px;
+  transform-origin: 118px 66px;
   will-change: transform;
-  animation: lvGavelSlam 0.24s cubic-bezier(0.2, 0.9, 0.25, 1) forwards;
+  animation: lvGavelSlam 0.38s cubic-bezier(0.32, 0.08, 0.2, 1) forwards;
+}
+
+.lv-gavel-hammer.settled {
+  animation: none;
+  transform: rotate(0deg) translateZ(0);
 }
 
 @keyframes lvGavelSlam {
   0% {
-    transform: rotate(30deg) translate3d(0, -18px, 0) scale(1.08);
+    transform: rotate(38deg) translateZ(0);
   }
-  65% {
-    transform: rotate(-16deg) translate3d(0, 14px, 0) scale(1);
+  42% {
+    transform: rotate(44deg) translateZ(0);
+  }
+  88% {
+    transform: rotate(-2deg) translateZ(0);
   }
   100% {
-    transform: rotate(-14deg) translate3d(0, 12px, 0) scale(1);
+    transform: rotate(0deg) translateZ(0);
   }
 }
 
 @keyframes lvGavelCrestFade {
-  0%, 66% {
+  0%, 45% {
     opacity: 1;
     transform: scale(1) translateZ(0);
   }
@@ -193,49 +204,47 @@ body {
 
 .lv-gavel-impact-flash {
   position: fixed;
-  width: 140px;
-  height: 140px;
+  width: 150px;
+  height: 150px;
   border-radius: 50%;
   background: radial-gradient(circle, rgba(201, 162, 75, 0.65) 0%, rgba(201, 162, 75, 0.14) 48%, transparent 72%);
-  opacity: 0;
   will-change: transform, opacity;
-  animation: lvGavelFlash 0.44s 0.13s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation: lvGavelFlash 0.72s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
 @keyframes lvGavelFlash {
-  0% { opacity: 0.9; transform: scale(0.35) translateZ(0); }
-  100% { opacity: 0; transform: scale(3) translateZ(0); }
+  0% { opacity: 0.92; transform: scale(0.32) translateZ(0); }
+  100% { opacity: 0; transform: scale(3.4) translateZ(0); }
 }
 
 .lv-gavel-corner-wave {
   position: fixed;
   width: 22vmax;
   height: 22vmax;
-  border-radius: 26%;
-  border: 2.5px solid rgba(201, 162, 75, 0.78);
-  opacity: 0;
+  border-radius: 50%;
+  border: 2.5px solid rgba(201, 162, 75, 0.82);
   will-change: transform, opacity;
-  animation: lvCornerWaveOut 0.52s 0.13s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation: lvCornerWaveOut 0.95s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
 .lv-gavel-corner-wave.wave-2 {
-  border-color: rgba(44, 78, 134, 0.68);
+  border-color: rgba(44, 78, 134, 0.72);
   border-width: 2px;
-  animation-delay: 0.19s;
+  animation-delay: 0.08s;
 }
 
 .lv-gavel-stage.to-light .lv-gavel-corner-wave.wave-2 {
-  border-color: rgba(201, 162, 75, 0.55);
+  border-color: rgba(201, 162, 75, 0.58);
 }
 
 @keyframes lvCornerWaveOut {
   0% {
     opacity: 0.92;
-    transform: scale(0.28) rotate(45deg) translateZ(0);
+    transform: scale(0.22) translateZ(0);
   }
   100% {
     opacity: 0;
-    transform: scale(6.2) rotate(0deg) translateZ(0);
+    transform: scale(6.8) translateZ(0);
   }
 }
 

@@ -42,6 +42,7 @@ export class LexvenApiService {
   readonly botMood = signal<BotMood>('verified');
   readonly botCaption = signal<string>('Listo · Citas verificadas');
   readonly themeGavel = signal<'dark' | 'light' | null>(null);
+  readonly gavelImpacted = signal<boolean>(false);
   private gavelImpactTimer: ReturnType<typeof setTimeout> | null = null;
   private gavelCleanupTimer: ReturnType<typeof setTimeout> | null = null;
 
@@ -68,24 +69,36 @@ export class LexvenApiService {
     if (this.gavelImpactTimer) clearTimeout(this.gavelImpactTimer);
     if (this.gavelCleanupTimer) clearTimeout(this.gavelCleanupTimer);
 
+    // Fase 1 (0ms -> 380ms): El mazo se eleva y golpea el estrado antes de cambiar el modo
+    this.gavelImpacted.set(false);
     this.themeGavel.set(targetMode);
 
     const doc = document as Document & {
       startViewTransition?: (cb: () => void) => { finished: Promise<void> };
     };
 
-    // Sincronizar transición GPU a 60fps justo al impacto del mazo (140ms)
+    // Fase 2 (380ms): Al instante del golpe, dispara el cambio de tema radial fluido (0.95s)
     this.gavelImpactTimer = setTimeout(() => {
       if (typeof doc.startViewTransition === 'function') {
-        const vt = doc.startViewTransition(() => apply());
+        const vt = doc.startViewTransition(() => {
+          this.gavelImpacted.set(true);
+          apply();
+        });
         vt.finished.finally(() => {
-          this.gavelCleanupTimer = setTimeout(() => this.themeGavel.set(null), 90);
+          this.gavelCleanupTimer = setTimeout(() => {
+            this.themeGavel.set(null);
+            this.gavelImpacted.set(false);
+          }, 120);
         });
       } else {
+        this.gavelImpacted.set(true);
         apply();
-        this.gavelCleanupTimer = setTimeout(() => this.themeGavel.set(null), 520);
+        this.gavelCleanupTimer = setTimeout(() => {
+          this.themeGavel.set(null);
+          this.gavelImpacted.set(false);
+        }, 950);
       }
-    }, 140);
+    }, 380);
   }
 
   async getHealth(): Promise<HealthResponse> {

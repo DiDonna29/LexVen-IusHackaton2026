@@ -262,11 +262,11 @@ export class DashboardComponent implements OnInit, AfterViewInit, OnDestroy {
 
   constructor() {
     effect(() => {
-      // Re-render charts cleanly whenever light/dark 60-30-10 palette changes
+      // Re-render charts synchronously before ViewTransition captures the frame
       const isDark = this.api.darkTheme();
       const m = this.metrics();
       if (m) {
-        setTimeout(() => this.renderCharts(m, isDark), 20);
+        this.renderCharts(m, isDark);
       }
     });
   }

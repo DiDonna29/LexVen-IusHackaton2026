@@ -2,7 +2,7 @@
 
 ¡Gracias por colaborar en **LexVen**! Este repositorio busca ofrecer a los tribunales y profesionales del derecho en Venezuela una herramienta **privada, rápida, auditable y sin alucinaciones**.
 
-## Estructura del Proyecto (`project/`)
+## Estructura del Proyecto
 
 ```text
 ├── backend/

@@ -2,7 +2,7 @@
 
 **Proyecto:** LexVen (Sistema Local de Asistencia Jurídica y Celeridad Procesal Soberana)  
 **Institución:** Tribunal Supremo de Justicia (TSJ) / Dirección Ejecutiva de la Magistratura (DEM) — Línea Temática I: Actos Procesales Telemáticos Escritos  
-**Stack Activo:** Python 3.12 (`project/backend/app.py`) + Ollama Local (`LiquidAI LFM3` / `LFM2.5`) + Angular 21 + Plantilla Phoenix UI (`project/frontend`)
+**Stack Activo:** Python 3.12 (`backend/app.py`) + Ollama Local (`LiquidAI LFM3-1.7B`) + Angular 21 + Plantilla Phoenix Glass UI (`frontend/`)
 
 ---
 
@@ -69,4 +69,4 @@
 - **¿Qué ocurre si mañana reforman o derogan una ley?**  
   No se reentrena la IA. Basta actualizar el registro del artículo y su metadato `vigencia` en el corpus local y regenerar su hash `SHA-256`.
 - **¿Cómo ejecuto el proyecto completo?**  
-  Ejecuta `.\start.ps1` dentro de la carpeta `project/` (levanta Backend Python en `:8000` y Frontend Angular+Phoenix en `:4200` conectados vía proxy `/api`).
+  Ejecuta `.\start.ps1` en la raíz del proyecto (levanta Backend Python en `:8000` y Frontend Angular+Phoenix Glass UI en `:4200` conectados vía proxy `/api`).

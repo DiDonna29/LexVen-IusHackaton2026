@@ -52,7 +52,7 @@ npm --prefix frontend install
 ```
 
 ### 3. Levantar Backend + Frontend + Ollama
-Desde `project/`:
+Desde la raíz del proyecto:
 ```powershell
 .\start.ps1
 ```

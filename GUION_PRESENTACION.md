@@ -69,7 +69,7 @@ Estructura exacta:
   *«En el Modo Corrector, depuramos la redacción forense reduciendo hasta un 70% el tiempo de elaboración de autos, pero con nuestro Escudo de Datos Críticos certificamos cero alteraciones en nombres, cédulas, fechas, montos o expedientes. Todo respaldado por nuestra Bóveda SHA-256 y la Bitácora Zero Trust.»*
 
 ### 1:55 – 2:15 · Multi-Dispositivo, Arranque Local y Cierre
-* **En pantalla:** Mostrar la vista responsive móvil y la vista **Smartwatch** con el Bot 3D rápido (`06_smartwatch_bot_rapido.png`), más el comando `.\start.ps1` en la carpeta `project/`.
+* **En pantalla:** Mostrar la vista responsive móvil y la vista **Smartwatch** con el Bot 3D rápido (`06_smartwatch_bot_rapido.png`), más el comando `.\start.ps1` en la raíz del proyecto.
 * **Voz en off:**  
   *«Todo corre de forma privada en laptops y equipos convencionales con un solo comando `.\start.ps1`, adaptado desde escritorio hasta smartwatch para consultas rápidas por voz. LexVen: tecnología soberana y gratuita al servicio de la justicia venezolana.»*
 

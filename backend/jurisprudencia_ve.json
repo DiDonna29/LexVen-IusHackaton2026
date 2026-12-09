@@ -1,0 +1,841 @@
+[
+  {
+    "id": "sc-0001-2000-emery-mata",
+    "sala": "Sala Constitucional",
+    "sentencia": "Sentencia N° 1 (Caso Emery Mata Millán)",
+    "fecha": "20/01/2000",
+    "tema": "Competencia en Amparo Constitucional",
+    "normativa": [
+      "Art. 27 CRBV",
+      "Art. 8 Ley Orgánica de Amparo sobre Derechos y Garantías Constitucionales"
+    ],
+    "resumen": "Establece de forma vinculante la distribución de competencias en materia de amparo constitucional tras la entrada en vigencia de la CRBV de 1999. La Sala Constitucional conoce en única instancia los amparos contra altos funcionarios (Presidente, Ministros, Fiscal General, Contralor, Procurador, entre otros) y por delegación, así como contra decisiones de tribunales superiores; los tribunales superiores conocen los amparos contra juzgados de primera instancia.",
+    "palabras_clave": [
+      "amparo constitucional",
+      "competencia",
+      "ratione personae",
+      "altos funcionarios",
+      "Emery Mata Millán",
+      "única instancia"
+    ],
+    "materia": "Constitucional",
+    "codigo_procesal": "CRBV / Jurisprudencia TSJ"
+  },
+  {
+    "id": "sc-0708-2001-tutela",
+    "sala": "Sala Constitucional",
+    "sentencia": "Sentencia N° 708 (Caso Juan Adolfo Guevara)",
+    "fecha": "10/05/2001",
+    "tema": "Tutela Judicial Efectiva y Antiformalismo",
+    "normativa": [
+      "Art. 26 CRBV",
+      "Art. 257 CRBV"
+    ],
+    "resumen": "Define el contenido amplísimo de la tutela judicial efectiva: comprende el libre acceso a la jurisdicción, el derecho a obtener una decisión fundada sobre el fondo de la pretensión y la prohibición de sacrificar la justicia por la omisión de formalidades no esenciales. Las normas procesales son un instrumento para la realización de la justicia y deben interpretarse a favor de la acción (pro actione).",
+    "palabras_clave": [
+      "tutela judicial efectiva",
+      "acceso a la justicia",
+      "formalidades no esenciales",
+      "pro actione",
+      "decisión de fondo",
+      "Art. 26",
+      "Art. 257"
+    ],
+    "materia": "Constitucional",
+    "codigo_procesal": "CRBV / Jurisprudencia TSJ"
+  },
+  {
+    "id": "sc-0576-2001-debido-proceso",
+    "sala": "Sala Constitucional",
+    "sentencia": "Sentencia N° 576",
+    "fecha": "27/04/2001",
+    "tema": "Debido Proceso y Derecho a la Defensa",
+    "normativa": [
+      "Art. 26 CRBV",
+      "Art. 49 CRBV"
+    ],
+    "resumen": "Desarrolla la correlación entre tutela judicial efectiva y debido proceso: incluye el derecho a ser oído, juez natural, presunción de inocencia, acceso y evacuación de pruebas, motivación de la sentencia, derecho a recurrir del fallo y prohibición de indefensión material frente a actos de los poderes públicos o particulares.",
+    "palabras_clave": [
+      "debido proceso",
+      "derecho a la defensa",
+      "juez natural",
+      "indefensión",
+      "pruebas",
+      "Art. 49"
+    ],
+    "materia": "Constitucional",
+    "codigo_procesal": "CRBV / Jurisprudencia TSJ"
+  },
+  {
+    "id": "sc-1067-2010-ejecucion",
+    "sala": "Sala Constitucional",
+    "sentencia": "Sentencia N° 1067",
+    "fecha": "09/05/2010",
+    "tema": "Derecho a la Ejecución de Sentencias Firmes",
+    "normativa": [
+      "Art. 26 CRBV",
+      "Art. 253 CRBV"
+    ],
+    "resumen": "Reitera que el derecho a la ejecución oportuna y efectiva de los fallos definitivamente firmes forma parte indisoluble de la tutela judicial efectiva. Las tácticas dilatorias o la inercia judicial que impidan materializar la cosa juzgada vulneran directamente el artículo 26 de la Constitución.",
+    "palabras_clave": [
+      "ejecución de sentencia",
+      "cosa juzgada",
+      "fallo firme",
+      "dilaciones indebidas",
+      "tutela judicial efectiva"
+    ],
+    "materia": "Constitucional",
+    "codigo_procesal": "CRBV / Jurisprudencia TSJ"
+  },
+  {
+    "id": "sc-1070-2016-desafecto",
+    "sala": "Sala Constitucional",
+    "sentencia": "Sentencia N° 1070",
+    "fecha": "09/12/2016",
+    "tema": "Divorcio por Desafecto o Incompatibilidad de Caracteres",
+    "normativa": [
+      "Art. 20 CRBV",
+      "Art. 26 CRBV",
+      "Art. 185 Código Civil"
+    ],
+    "resumen": "Establece con carácter vinculante que el divorcio opera como un 'divorcio-remedio' y no como sanción. La ruptura del nexo afectivo (desafecto o incompatibilidad de caracteres) manifestada de forma unilateral o bilateral ante el tribunal competente basta para declarar la disolución del vínculo matrimonial sin exigir causales taxativas del artículo 185 del Código Civil ni lapsos de separación previa, con fundamento en el libre desenvolvimiento de la personalidad.",
+    "palabras_clave": [
+      "divorcio",
+      "desafecto",
+      "divorcio remedio",
+      "incompatibilidad de caracteres",
+      "libre desenvolvimiento de la personalidad",
+      "Art. 185",
+      "matrimonio"
+    ],
+    "materia": "Constitucional",
+    "codigo_procesal": "CRBV / Jurisprudencia TSJ"
+  },
+  {
+    "id": "sc-revision-control",
+    "sala": "Sala Constitucional",
+    "sentencia": "Doctrina sobre Revisión Constitucional y Control de Constitucionalidad",
+    "fecha": "Doctrina consolidada CRBV 1999",
+    "tema": "Control Difuso, Control Concentrado y Revisión Extraordinaria",
+    "normativa": [
+      "Art. 334 CRBV",
+      "Art. 335 CRBV",
+      "Art. 336.10 CRBV",
+      "Art. 25 LOTSJ"
+    ],
+    "resumen": "Todos los jueces de la República tienen el deber de ejercer el control difuso desaplicando leyes contrarias a la Constitución en el caso concreto (Art. 334). La Sala Constitucional ejerce el control concentrado (anulación con efectos erga omnes) y la potestad discrecional y extraordinaria de revisión constitucional sobre sentencias definitivamente firmes que contraríen doctrina vinculante de la Sala o principios constitucionales fundamentales (Art. 336.10).",
+    "palabras_clave": [
+      "revisión constitucional",
+      "control difuso",
+      "control concentrado",
+      "desaplicación",
+      "doctrina vinculante",
+      "Art. 334",
+      "Art. 336"
+    ],
+    "materia": "Constitucional",
+    "codigo_procesal": "CRBV / Jurisprudencia TSJ"
+  },
+  {
+    "id": "sc-habeas-data-peticion",
+    "sala": "Sala Constitucional",
+    "sentencia": "Doctrina sobre Derecho de Petición, Oportuna Respuesta y Habeas Data",
+    "fecha": "Doctrina consolidada CRBV 1999",
+    "tema": "Derecho de Petición, Silencio Administrativo y Habeas Data",
+    "normativa": [
+      "Art. 28 CRBV",
+      "Art. 51 CRBV",
+      "Art. 143 CRBV",
+      "Art. 4 LOPA"
+    ],
+    "resumen": "Toda persona tiene derecho a dirigir peticiones ante cualquier autoridad y a obtener oportuna y adecuada respuesta (Art. 51 CRBV). La falta de respuesta oportuna permite acudir al amparo constitucional por violación del derecho de petición o activar la vía contencioso-administrativa ante el silencio administrativo negativo (Art. 4 LOPA). El Art. 28 CRBV garantiza el habeas data para acceder, rectificar o suprimir datos personales en registros públicos o privados.",
+    "palabras_clave": [
+      "derecho de petición",
+      "oportuna respuesta",
+      "silencio administrativo",
+      "habeas data",
+      "datos personales",
+      "Art. 51",
+      "Art. 28"
+    ],
+    "materia": "Constitucional",
+    "codigo_procesal": "CRBV / Jurisprudencia TSJ"
+  },
+  {
+    "id": "scs-primacia-realidad-irrenunciabilidad",
+    "sala": "Sala de Casación Social",
+    "sentencia": "Doctrina sobre Principios Rectores del Derecho del Trabajo",
+    "fecha": "Doctrina consolidada LOTTT",
+    "tema": "Primacía de la Realidad, Irrenunciabilidad e In Dubio Pro Operario",
+    "normativa": [
+      "Art. 89 CRBV",
+      "Art. 18 LOTTT",
+      "Art. 19 LOTTT",
+      "Art. 22 LOTTT"
+    ],
+    "resumen": "En las relaciones laborales prevalece la realidad de los hechos sobre las formas o apariencias jurídicas (por ejemplo, contratos mercantiles o de honorarios profesionales que encubren subordinación y ajenidad). Los derechos laborales son irrenunciables; toda transacción laboral requiere homologación motivada ante el Inspector del Trabajo o Juez Laboral. En caso de duda sobre la aplicación o interpretación de normas, se aplica la más favorable al trabajador.",
+    "palabras_clave": [
+      "primacía de la realidad",
+      "irrenunciabilidad",
+      "transacción laboral",
+      "in dubio pro operario",
+      "relación de trabajo",
+      "subordinación",
+      "LOTTT",
+      "Art. 89"
+    ],
+    "materia": "Laboral",
+    "codigo_procesal": "CRBV / Jurisprudencia TSJ"
+  },
+  {
+    "id": "scs-prescripcion-laboral",
+    "sala": "Sala de Casación Social",
+    "sentencia": "Doctrina sobre Prescripción de Acciones Laborales y Prestaciones Sociales",
+    "fecha": "Vigencia LOTTT (2012-presente)",
+    "tema": "Prescripción Laboral (10 años y 5 años) y Cómputo",
+    "normativa": [
+      "Art. 51 LOTTT",
+      "Art. 52 LOTTT",
+      "Art. 92 CRBV",
+      "Art. 141-142 LOTTT"
+    ],
+    "resumen": "Conforme al artículo 51 de la LOTTT, las acciones provenientes de los reclamos por prestaciones sociales prescriben a los diez (10) años contados desde la fecha de terminación de la prestación de servicios. El resto de las acciones derivadas de la relación de trabajo (salarios retenidos, vacaciones, utilidades, horas extras, indemnizaciones) prescriben a los cinco (5) años desde la culminación del vínculo. La prescripción se interrumpe mediante demanda judicial (incluso ante tribunal incompetente) o reclamo administrativo notificado conforme al Art. 52 LOTTT.",
+    "palabras_clave": [
+      "prescripción laboral",
+      "prestaciones sociales",
+      "10 años",
+      "5 años",
+      "interrupción prescripción",
+      "Art. 51 LOTTT",
+      "liquidación"
+    ],
+    "materia": "Laboral",
+    "codigo_procesal": "CRBV / Jurisprudencia TSJ"
+  },
+  {
+    "id": "scs-estabilidad-inamovilidad",
+    "sala": "Sala de Casación Social",
+    "sentencia": "Doctrina sobre Estabilidad Laboral e Inamovilidad",
+    "fecha": "Doctrina consolidada LOTTT / LOPT",
+    "tema": "Despido Injustificado, Reenganche y Salarios Caídos",
+    "normativa": [
+      "Art. 93 CRBV",
+      "Art. 85-94 LOTTT",
+      "Art. 422-425 LOTTT"
+    ],
+    "resumen": "El trabajador amparado por estabilidad laboral o inamovilidad (fuero maternal, paternal, sindical, decreto de inamovilidad) no puede ser despedido sin causa justificada previamente calificada. Ante despido sin calificación previa: si goza de inamovilidad, dispone de 30 días continuos para solicitar reenganche y pago de salarios caídos ante la Inspectoría del Trabajo (Art. 425 LOTTT); si goza de estabilidad relativa, dispone de 10 días hábiles para acudir ante el Juez de Sustanciación, Mediación y Ejecución del Trabajo (Art. 89 LOTTT).",
+    "palabras_clave": [
+      "estabilidad laboral",
+      "inamovilidad",
+      "reenganche",
+      "despido injustificado",
+      "salarios caídos",
+      "Inspectoría del Trabajo",
+      "calificación de despido"
+    ],
+    "materia": "Laboral",
+    "codigo_procesal": "CRBV / Jurisprudencia TSJ"
+  },
+  {
+    "id": "scs-lopnna-interes-superior",
+    "sala": "Sala de Casación Social",
+    "sentencia": "Doctrina sobre Protección de Niños, Niñas y Adolescentes",
+    "fecha": "Doctrina consolidada LOPNNA",
+    "tema": "Interés Superior del Niño, Patria Potestad y Obligación de Manutención",
+    "normativa": [
+      "Art. 78 CRBV",
+      "Art. 8 LOPNNA",
+      "Art. 358-369 LOPNNA",
+      "Art. 385 LOPNNA"
+    ],
+    "resumen": "El interés superior del niño, niña y adolescente es un principio de interpretación y aplicación obligatoria que prevalece sobre cualquier otro interés legítimo en conflicto. En materia de responsabilidad de crianza, régimen de convivencia familiar, autorización de viaje y obligación de manutención, los tribunales de protección deben escuchar la opinión del niño o adolescente conforme a su desarrollo evolutivo y garantizar decisiones céleres y tuitivas.",
+    "palabras_clave": [
+      "LOPNNA",
+      "interés superior del niño",
+      "patria potestad",
+      "manutención",
+      "convivencia familiar",
+      "autorización de viaje",
+      "tribunal de protección"
+    ],
+    "materia": "Laboral",
+    "codigo_procesal": "CRBV / Jurisprudencia TSJ"
+  },
+  {
+    "id": "scc-vicios-sentencia-casacion",
+    "sala": "Sala de Casación Civil",
+    "sentencia": "Doctrina sobre Vicios de la Sentencia y Recurso de Casación",
+    "fecha": "Doctrina consolidada CPC / Sentencia RC",
+    "tema": "Inmotivación, Incongruencia, Silencio de Pruebas y Suposición Falsa",
+    "normativa": [
+      "Art. 243 CPC",
+      "Art. 244 CPC",
+      "Art. 313 CPC",
+      "Art. 320 CPC",
+      "Art. 509 CPC"
+    ],
+    "resumen": "Son vicios de forma anulables en casación por quebrantamiento del Art. 243 CPC: la inmotivación (falta absoluta de fundamentos de hecho o de derecho, o contradicción grave), la incongruencia (positiva si otorga más o cosa distinta —ultrapetita/extrapetita— o negativa si omite pronunciarse sobre alegatos determinantes) y la indeterminación objetiva o subjetiva. El silencio de pruebas (Art. 509 CPC) ocurre cuando el juez omite analizar una prueba promovida y evacuada determinante para el dispositivo. La suposición falsa (Art. 320 CPC) permite excepcionalmente descender a las actas cuando el juez atribuye menciones inexistentes o da por probado un hecho con pruebas inexistentes o desvirtuadas.",
+    "palabras_clave": [
+      "casación civil",
+      "inmotivación",
+      "incongruencia",
+      "silencio de pruebas",
+      "suposición falsa",
+      "ultrapetita",
+      "Art. 243 CPC",
+      "Art. 320 CPC"
+    ],
+    "materia": "Civil",
+    "codigo_procesal": "CRBV / Jurisprudencia TSJ"
+  },
+  {
+    "id": "scc-responsabilidad-civil",
+    "sala": "Sala de Casación Civil",
+    "sentencia": "Doctrina sobre Responsabilidad Civil y Daño Moral",
+    "fecha": "Doctrina consolidada Código Civil",
+    "tema": "Responsabilidad Contractual, Extracontractual y Cuantificación del Daño Moral",
+    "normativa": [
+      "Art. 1185 Código Civil",
+      "Art. 1196 Código Civil",
+      "Art. 1271 Código Civil"
+    ],
+    "resumen": "Quien con intención, negligencia o imprudencia causa un daño a otro está obligado a repararlo (Art. 1185 CC). Para la procedencia de la responsabilidad civil deben concurrir: el hecho ilícito o incumplimiento culposo, el daño cierto y el nexo de causalidad. Respecto al daño moral (Art. 1196 CC), su estimación queda al prudente arbitrio del juez considerando la entidad del agravio, la condición socioeconómica de las partes y el grado de culpabilidad, sin requerir prueba tarifada de su cuantía.",
+    "palabras_clave": [
+      "responsabilidad civil",
+      "daño moral",
+      "hecho ilícito",
+      "nexo causal",
+      "indemnización",
+      "daños y perjuicios",
+      "Art. 1185",
+      "Art. 1196"
+    ],
+    "materia": "Civil",
+    "codigo_procesal": "CRBV / Jurisprudencia TSJ"
+  },
+  {
+    "id": "scp-presuncion-inocencia-prueba",
+    "sala": "Sala de Casación Penal",
+    "sentencia": "Doctrina sobre Presunción de Inocencia y Licitud de la Prueba",
+    "fecha": "Doctrina consolidada COPP",
+    "tema": "Presunción de Inocencia, In Dubio Pro Reo y Regla de Exclusión Probatoria",
+    "normativa": [
+      "Art. 49.1-2 CRBV",
+      "Art. 8 COPP",
+      "Art. 22 COPP",
+      "Art. 181 COPP"
+    ],
+    "resumen": "Cualquier persona a quien se impute la comisión de un hecho punible tiene derecho a que se le presuma inocente mientras no se pruebe su culpabilidad mediante sentencia firme. La carga de la prueba corresponde al Ministerio Público y la duda razonable favorece al acusado (in dubio pro reo). Las pruebas obtenidas mediante tortura, allanamiento ilegal o violación de garantías constitucionales son nulas de nulidad absoluta y no pueden ser apreciadas ni ellas ni las derivadas de ellas (regla de exclusión / fruto del árbol envenenado, Art. 181 COPP).",
+    "palabras_clave": [
+      "presunción de inocencia",
+      "in dubio pro reo",
+      "licitud de la prueba",
+      "fruto del árbol envenenado",
+      "nulidad absoluta",
+      "COPP",
+      "sana crítica"
+    ],
+    "materia": "Penal",
+    "codigo_procesal": "CRBV / Jurisprudencia TSJ"
+  },
+  {
+    "id": "scp-medida-privativa-libertad",
+    "sala": "Sala de Casación Penal",
+    "sentencia": "Doctrina sobre Carácter Excepcional de la Privación Preventiva de Libertad",
+    "fecha": "Doctrina consolidada COPP",
+    "tema": "Afirmación de Libertad y Medidas Cautelares Sustitutivas",
+    "normativa": [
+      "Art. 44.1 CRBV",
+      "Art. 9 COPP",
+      "Art. 229 COPP",
+      "Art. 236 COPP",
+      "Art. 242 COPP"
+    ],
+    "resumen": "La libertad personal es inviolable y el juzgamiento en libertad constituye la regla general (Art. 44.1 CRBV y Art. 9 COPP). La privación judicial preventiva de libertad es una medida estrictamente excepcional que exige la concurrencia simultánea de los tres requisitos del Art. 236 COPP: hecho punible que merezca pena privativa de libertad y acción no prescrita, fundados elementos de convicción para estimar participación del imputado, y presunción razonable de peligro de fuga o de obstaculización. Debe motivarse por qué no bastan medidas cautelares sustitutivas (Art. 242 COPP).",
+    "palabras_clave": [
+      "privación preventiva de libertad",
+      "medida cautelar sustitutiva",
+      "peligro de fuga",
+      "afirmación de libertad",
+      "Art. 236 COPP",
+      "Art. 44 CRBV"
+    ],
+    "materia": "Penal",
+    "codigo_procesal": "CRBV / Jurisprudencia TSJ"
+  },
+  {
+    "id": "spa-nulidad-actos-administrativos",
+    "sala": "Sala Político-Administrativa",
+    "sentencia": "Doctrina sobre Nulidad de Actos Administrativos y Desviación de Poder",
+    "fecha": "Doctrina consolidada LOPA / LOJCA",
+    "tema": "Vicios del Acto Administrativo, Nulidad Absoluta y Responsabilidad del Estado",
+    "normativa": [
+      "Art. 140 CRBV",
+      "Art. 259 CRBV",
+      "Art. 19 LOPA",
+      "Art. 20 LOPA",
+      "LOJCA"
+    ],
+    "resumen": "La jurisdicción contencioso-administrativa es competente para anular los actos administrativos generales o individuales contrarios a derecho, incluso por desviación de poder (Art. 259 CRBV). Conforme al Art. 19 LOPA, son absolutamente nulos los actos dictados por autoridad manifiestamente incompetente, de contenido imposible o ilegal, o con prescindencia total y absoluta del procedimiento legalmente establecido. Asimismo, el Estado responde patrimonialmente por los daños causados por el funcionamiento normal o anormal de la Administración Pública (Art. 140 CRBV).",
+    "palabras_clave": [
+      "acto administrativo",
+      "nulidad absoluta",
+      "desviación de poder",
+      "contencioso administrativo",
+      "incompetencia manifiesta",
+      "responsabilidad del Estado",
+      "LOPA",
+      "Art. 259 CRBV"
+    ],
+    "materia": "Contencioso-Administrativo",
+    "codigo_procesal": "CRBV / Jurisprudencia TSJ"
+  },
+  {
+    "id": "const-amparo-emery-mata",
+    "materia": "Constitucional",
+    "codigo_procesal": "CRBV / Ley Orgánica de Amparo sobre Derechos y Garantías Constitucionales (LOADGC)",
+    "sala": "Sala Constitucional",
+    "sentencia": "Sentencia N° 1 (Caso Emery Mata Millán)",
+    "fecha": "20/01/2000",
+    "tema": "Competencia en Acción de Amparo Constitucional",
+    "normativa": [
+      "Art. 27 CRBV",
+      "Art. 7 y 8 LOADGC",
+      "Art. 25 LOTSJ"
+    ],
+    "resumen": "Fija de forma vinculante las reglas de competencia en materia de amparo constitucional. La Sala Constitucional conoce en única instancia los amparos contra altos funcionarios del Art. 8 LOADGC (Presidente, Ministros, Fiscal General, Contralor, Procurador, etc.) y contra decisiones de tribunales superiores; los tribunales superiores conocen los amparos contra juzgados de primera instancia. El procedimiento de amparo es oral, público, breve, gratuito y no sujeto a formalidades.",
+    "palabras_clave": [
+      "amparo constitucional",
+      "competencia",
+      "Emery Mata Millán",
+      "LOADGC",
+      "única instancia",
+      "derechos constitucionales"
+    ]
+  },
+  {
+    "id": "const-tutela-judicial-708",
+    "materia": "Constitucional",
+    "codigo_procesal": "CRBV / Principios Procesales Constitucionales",
+    "sala": "Sala Constitucional",
+    "sentencia": "Sentencia N° 708 (Caso Juan Adolfo Guevara) y N° 1067 (2010)",
+    "fecha": "10/05/2001",
+    "tema": "Tutela Judicial Efectiva, Antiformalismo y Ejecución de Fallos",
+    "normativa": [
+      "Art. 26 CRBV",
+      "Art. 253 CRBV",
+      "Art. 257 CRBV"
+    ],
+    "resumen": "El proceso es un instrumento fundamental para la realización de la justicia (Art. 257 CRBV). La tutela judicial efectiva (Art. 26 CRBV) comprende: libre acceso a los tribunales, prohibición de sacrificar la justicia por formalidades no esenciales (principio pro actione), derecho a una decisión motivada sobre el fondo y derecho a la ejecución oportuna de las sentencias definitivamente firmes (Sent. N° 1067 del 09/05/2010).",
+    "palabras_clave": [
+      "tutela judicial efectiva",
+      "pro actione",
+      "formalidades no esenciales",
+      "ejecución de sentencia",
+      "Art. 26 CRBV",
+      "Art. 257 CRBV"
+    ]
+  },
+  {
+    "id": "const-debido-proceso-576",
+    "materia": "Constitucional",
+    "codigo_procesal": "CRBV / Garantías del Debido Proceso",
+    "sala": "Sala Constitucional",
+    "sentencia": "Sentencia N° 576 y Doctrina sobre Control y Revisión",
+    "fecha": "27/04/2001",
+    "tema": "Debido Proceso, Derecho a la Defensa, Control Difuso y Revisión",
+    "normativa": [
+      "Art. 49 CRBV",
+      "Art. 334 CRBV",
+      "Art. 336.10 CRBV",
+      "Art. 25.10-12 LOTSJ"
+    ],
+    "resumen": "El debido proceso (Art. 49 CRBV) aplica a toda actuación judicial y administrativa: comprende derecho a la defensa y asistencia jurídica, juez natural, presunción de inocencia, derecho a ser oído, control y contradicción de pruebas, motivación y doble instancia. Todos los jueces deben ejercer control difuso desaplicando normas inconstitucionales (Art. 334 CRBV), mientras la Sala Constitucional ejerce revisión extraordinaria de fallos firmes contrarios a su doctrina vinculante (Art. 336.10 CRBV).",
+    "palabras_clave": [
+      "debido proceso",
+      "derecho a la defensa",
+      "control difuso",
+      "revisión constitucional",
+      "juez natural",
+      "Art. 49 CRBV"
+    ]
+  },
+  {
+    "id": "const-peticion-habeas-data",
+    "materia": "Constitucional",
+    "codigo_procesal": "CRBV / Ley Orgánica de Procedimientos Administrativos (LOPA)",
+    "sala": "Sala Constitucional",
+    "sentencia": "Doctrina sobre Derecho de Petición y Habeas Data",
+    "fecha": "Doctrina consolidada CRBV 1999",
+    "tema": "Derecho de Petición, Oportuna Respuesta y Habeas Data",
+    "normativa": [
+      "Art. 28 CRBV",
+      "Art. 51 CRBV",
+      "Art. 143 CRBV",
+      "Art. 2 y 4 LOPA"
+    ],
+    "resumen": "Toda persona tiene derecho a dirigir peticiones ante cualquier autoridad o funcionario y obtener oportuna y adecuada respuesta (Art. 51 CRBV). La omisión de respuesta habilita el amparo constitucional o los recursos por silencio administrativo negativo (Art. 4 LOPA). El Art. 28 CRBV consagra el habeas data para conocer, actualizar, rectificar o destruir datos personales en registros públicos o privados.",
+    "palabras_clave": [
+      "derecho de petición",
+      "oportuna respuesta",
+      "habeas data",
+      "datos personales",
+      "Art. 51 CRBV",
+      "Art. 28 CRBV"
+    ]
+  },
+  {
+    "id": "civil-procedimiento-ordinario-cpc",
+    "materia": "Civil",
+    "codigo_procesal": "Código de Procedimiento Civil (CPC)",
+    "sala": "Sala de Casación Civil",
+    "sentencia": "Estructura del Juicio Ordinario Civil (CPC)",
+    "fecha": "Código de Procedimiento Civil vigente",
+    "tema": "Lapsos y Fases del Procedimiento Ordinario Civil (CPC)",
+    "normativa": [
+      "Art. 338-344 CPC",
+      "Art. 346-357 CPC",
+      "Art. 358-364 CPC",
+      "Art. 388-402 CPC",
+      "Art. 511-521 CPC",
+      "Art. 288-298 CPC"
+    ],
+    "resumen": "En el procedimiento ordinario civil del CPC: admitida la demanda y practicada la citación, corre el emplazamiento de 20 días de despacho para contestar la demanda (Art. 344 CPC) u oponer cuestiones previas (Art. 346 CPC: falta de jurisdicción, ilegitimidad, defecto de forma del libelo, cosa juzgada, caducidad, etc.). Contestada la demanda sin conciliación, se abre el lapso probatorio (Art. 388 CPC: 15 días de promoción, 3 de oposición, 3 de admisión y 30 de evacuación). Contra la sentencia definitiva procede apelación en el lapso de 5 días de despacho (Art. 298 CPC).",
+    "palabras_clave": [
+      "CPC",
+      "juicio ordinario",
+      "emplazamiento",
+      "contestación",
+      "cuestiones previas",
+      "Art. 346 CPC",
+      "Art. 388 CPC",
+      "lapso de pruebas",
+      "apelación"
+    ]
+  },
+  {
+    "id": "civil-vicios-sentencia-casacion-cpc",
+    "materia": "Civil",
+    "codigo_procesal": "Código de Procedimiento Civil (CPC)",
+    "sala": "Sala de Casación Civil",
+    "sentencia": "Doctrina sobre Vicios de la Sentencia y Recurso de Casación",
+    "fecha": "Doctrina consolidada Art. 243 y 312-320 CPC",
+    "tema": "Inmotivación, Incongruencia, Silencio de Pruebas y Casación Civil",
+    "normativa": [
+      "Art. 12 CPC",
+      "Art. 243 CPC",
+      "Art. 244 CPC",
+      "Art. 312-317 CPC",
+      "Art. 320 CPC",
+      "Art. 509 CPC"
+    ],
+    "resumen": "Toda sentencia civil debe cumplir los requisitos intrínsecos del Art. 243 CPC bajo pena de nulidad (Art. 244 CPC). Su infracción origina casación por defecto de actividad (Art. 313.1 CPC): inmotivación (falta absoluta o contradicción grave de motivos), incongruencia positiva (ultrapetita/extrapetita) o negativa (omisión de pronunciamiento), e indeterminación. El silencio de pruebas viola el Art. 509 CPC. El anuncio del recurso de casación se hace dentro de los 10 días de despacho siguientes al vencimiento del lapso para sentenciar (Art. 314 CPC), seguido de 40 días continuos de formalización.",
+    "palabras_clave": [
+      "casación civil",
+      "inmotivación",
+      "incongruencia",
+      "silencio de pruebas",
+      "suposición falsa",
+      "Art. 243 CPC",
+      "Art. 313 CPC",
+      "Art. 509 CPC"
+    ]
+  },
+  {
+    "id": "civil-medidas-preventivas-ejecucion",
+    "materia": "Civil",
+    "codigo_procesal": "Código de Procedimiento Civil (CPC) / Código Civil",
+    "sala": "Sala de Casación Civil",
+    "sentencia": "Doctrina sobre Medidas Cautelares y Ejecución de Sentencias",
+    "fecha": "Art. 585-588 y 523-531 CPC",
+    "tema": "Medidas Preventivas (Fumus Boni Iuris / Periculum in Mora) y Ejecución",
+    "normativa": [
+      "Art. 585 CPC",
+      "Art. 588 CPC",
+      "Art. 601-604 CPC",
+      "Art. 523-531 CPC"
+    ],
+    "resumen": "Para decretar medidas preventivas nominadas (embargo preventivo, secuestro, prohibición de enajenar y gravar) o innominadas (Art. 585 y 588 CPC), el juez exige acreditación concurrente del fumus boni iuris (presunción grave del derecho) y periculum in mora (riesgo de que quede ilusoria la ejecución). Firme la sentencia, la ejecución se solicita ante el tribunal que conoció en primera instancia (Art. 523 CPC), fijándose un lapso entre 3 y 10 días para el cumplimiento voluntario (Art. 524 CPC) antes de la ejecución forzosa.",
+    "palabras_clave": [
+      "medidas preventivas",
+      "embargo",
+      "secuestro",
+      "prohibición de enajenar",
+      "fumus boni iuris",
+      "periculum in mora",
+      "ejecución forzosa",
+      "Art. 585 CPC"
+    ]
+  },
+  {
+    "id": "civil-contratos-responsabilidad-cc",
+    "materia": "Civil",
+    "codigo_procesal": "Código Civil (CC) / Código de Procedimiento Civil (CPC)",
+    "sala": "Sala de Casación Civil",
+    "sentencia": "Doctrina sobre Obligaciones, Contratos y Daño Moral",
+    "fecha": "Art. 1133-1271 Código Civil",
+    "tema": "Fuerza Obligatoria del Contrato, Resolución y Responsabilidad Civil",
+    "normativa": [
+      "Art. 1133 CC",
+      "Art. 1159 CC",
+      "Art. 1167 CC",
+      "Art. 1185 CC",
+      "Art. 1196 CC",
+      "Art. 1271 CC",
+      "Art. 1977 CC"
+    ],
+    "resumen": "Los contratos tienen fuerza de ley entre las partes (Art. 1159 CC) y obligan a ejecutarse de buena fe (Art. 1160 CC). En contratos bilaterales, el incumplimiento culpable faculta exigir cumplimiento forzoso o resolución más daños y perjuicios (Art. 1167 y 1271 CC). En responsabilidad extracontractual (Art. 1185 CC), deben concurrir hecho ilícito, daño cierto y nexo causal; la reparación del daño moral (Art. 1196 CC) queda al prudente arbitrio judicial. Las acciones personales prescriben a los 10 años (Art. 1977 CC).",
+    "palabras_clave": [
+      "contrato",
+      "resolución",
+      "incumplimiento",
+      "responsabilidad civil",
+      "daño moral",
+      "hecho ilícito",
+      "prescripción civil",
+      "Art. 1159 CC",
+      "Art. 1185 CC"
+    ]
+  },
+  {
+    "id": "penal-fases-proceso-copp",
+    "materia": "Penal",
+    "codigo_procesal": "Código Orgánico Procesal Penal (COPP)",
+    "sala": "Sala de Casación Penal",
+    "sentencia": "Estructura del Proceso Penal Acusatorio (COPP)",
+    "fecha": "COPP vigente",
+    "tema": "Fases del Proceso Penal: Preparatoria, Intermedia, Juicio y Recursos",
+    "normativa": [
+      "Art. 262-298 COPP",
+      "Art. 308-314 COPP",
+      "Art. 315-352 COPP",
+      "Art. 439-451 COPP"
+    ],
+    "resumen": "El proceso penal venezolano bajo el COPP se divide en: 1) Fase Preparatoria (investigación dirigida por el Ministerio Público bajo control del Juez de Control, acto de imputación y actos conclusivos: archivo, sobreseimiento o acusación, Art. 297-308 COPP); 2) Fase Intermedia (audiencia preliminar donde el juez controla la acusación, depura pruebas y decide apertura a juicio, Art. 309-314 COPP); 3) Juicio Oral y Público (inmediación, concentración, contradicción y libre convicción/sana crítica, Art. 22 y 315+ COPP); 4) Recursos (apelación de autos/sentencias Art. 439 y 444 COPP, y casación penal Art. 451 COPP).",
+    "palabras_clave": [
+      "COPP",
+      "proceso penal",
+      "fase preparatoria",
+      "audiencia preliminar",
+      "acusación",
+      "juicio oral",
+      "sobreseimiento",
+      "apelación penal",
+      "casación penal"
+    ]
+  },
+  {
+    "id": "penal-inocencia-licitud-prueba",
+    "materia": "Penal",
+    "codigo_procesal": "Código Orgánico Procesal Penal (COPP) / CRBV",
+    "sala": "Sala de Casación Penal",
+    "sentencia": "Doctrina sobre Presunción de Inocencia y Regla de Exclusión Probatoria",
+    "fecha": "Art. 8, 22 y 181 COPP",
+    "tema": "Presunción de Inocencia, In Dubio Pro Reo y Licitud de la Prueba",
+    "normativa": [
+      "Art. 49.1-2 CRBV",
+      "Art. 8 COPP",
+      "Art. 22 COPP",
+      "Art. 181 COPP",
+      "Art. 175-180 COPP"
+    ],
+    "resumen": "Toda persona se presume inocente hasta que sentencia firme demuestre su culpabilidad (Art. 8 COPP). La carga de la prueba recae en el Ministerio Público y la duda favorece al imputado (in dubio pro reo). Conforme al Art. 181 COPP, los elementos de convicción solo tienen valor si fueron obtenidos e incorporados lícitamente: toda prueba obtenida mediante tortura, coacción, allanamiento sin orden o violación de garantías es nula de nulidad absoluta (fruto del árbol envenenado) y debe excluirse. La valoración sigue la sana crítica (Art. 22 COPP).",
+    "palabras_clave": [
+      "presunción de inocencia",
+      "in dubio pro reo",
+      "licitud de la prueba",
+      "Art. 181 COPP",
+      "nulidad absoluta",
+      "sana crítica",
+      "cadena de custodia"
+    ]
+  },
+  {
+    "id": "penal-privacion-libertad-cp",
+    "materia": "Penal",
+    "codigo_procesal": "Código Orgánico Procesal Penal (COPP) / Código Penal (CP)",
+    "sala": "Sala de Casación Penal",
+    "sentencia": "Doctrina sobre Afirmación de Libertad y Prescripción Penal",
+    "fecha": "Art. 236, 242 COPP / Art. 65, 108 CP",
+    "tema": "Privación Preventiva de Libertad, Cautelares y Código Penal",
+    "normativa": [
+      "Art. 44.1 CRBV",
+      "Art. 9 COPP",
+      "Art. 229 COPP",
+      "Art. 236 COPP",
+      "Art. 242 COPP",
+      "Art. 65 CP",
+      "Art. 108 CP"
+    ],
+    "resumen": "La libertad es la regla y la privación judicial preventiva es excepcional (Art. 9 y 229 COPP): requiere concurrencia estricta de los 3 numerales del Art. 236 COPP (hecho punible con pena privativa no prescrito, fundados elementos de convicción, y peligro de fuga o de obstaculización), debiendo preferirse medidas cautelares sustitutivas (Art. 242 COPP). En el Código Penal destacan la legítima defensa y estado de necesidad (Art. 65 CP) y los lapsos de prescripción ordinaria de la acción penal según la pena del delito (Art. 108 CP).",
+    "palabras_clave": [
+      "privación preventiva",
+      "Art. 236 COPP",
+      "medidas cautelares",
+      "Art. 242 COPP",
+      "peligro de fuga",
+      "Código Penal",
+      "legítima defensa",
+      "prescripción penal"
+    ]
+  },
+  {
+    "id": "laboral-proceso-lopt",
+    "materia": "Laboral",
+    "codigo_procesal": "Ley Orgánica Procesal del Trabajo (LOPT) / LOTTT",
+    "sala": "Sala de Casación Social",
+    "sentencia": "Doctrina sobre el Procedimiento Laboral Oral (LOPT)",
+    "fecha": "Art. 72, 129-136 y 167 LOPT",
+    "tema": "Audiencia Preliminar, Prohibición de Cuestiones Previas y Carga de la Prueba",
+    "normativa": [
+      "Art. 2 LOPT",
+      "Art. 72 LOPT",
+      "Art. 129-136 LOPT",
+      "Art. 150-165 LOPT",
+      "Art. 167 LOPT"
+    ],
+    "resumen": "El proceso laboral bajo la LOPT es oral, breve, gratuito y guiado por la inmediación. En la audiencia preliminar ante el Juez de Sustanciación, Mediación y Ejecución (Art. 129 LOPT) la asistencia es obligatoria y está prohibido oponer cuestiones previas; la incomparecencia del demandante provoca desistimiento del procedimiento y la del demandado puede acarrear admisión de hechos (Art. 130-131 LOPT). Conforme al Art. 72 LOPT, corresponde al patrono probar las causas del despido y el pago liberatorio de las obligaciones laborales.",
+    "palabras_clave": [
+      "LOPT",
+      "audiencia preliminar",
+      "Art. 129 LOPT",
+      "Art. 72 LOPT",
+      "carga de la prueba",
+      "admisión de hechos",
+      "juicio laboral",
+      "casación laboral"
+    ]
+  },
+  {
+    "id": "laboral-principios-prescripcion-lottt",
+    "materia": "Laboral",
+    "codigo_procesal": "Ley Orgánica del Trabajo, los Trabajadores y las Trabajadoras (LOTTT)",
+    "sala": "Sala de Casación Social",
+    "sentencia": "Doctrina sobre Principios Laborales y Prescripción (Art. 51 LOTTT)",
+    "fecha": "LOTTT vigente (2012-presente)",
+    "tema": "Primacía de la Realidad, Irrenunciabilidad y Prescripción de 10 y 5 Años",
+    "normativa": [
+      "Art. 89 CRBV",
+      "Art. 18-22 LOTTT",
+      "Art. 51 LOTTT",
+      "Art. 52 LOTTT",
+      "Art. 141-142 LOTTT"
+    ],
+    "resumen": "Prevalece la realidad de los hechos sobre formas contractuales aparentes (Art. 22 LOTTT) y los derechos laborales son irrenunciables; toda transacción requiere homologación motivada (Art. 19 LOTTT). Conforme al Art. 51 LOTTT, los reclamos de prestaciones sociales prescriben a los diez (10) años desde la terminación del servicio, y el resto de acciones laborales (salarios, vacaciones, utilidades, horas extras) prescriben a los cinco (5) años, interrumpiéndose según el Art. 52 LOTTT.",
+    "palabras_clave": [
+      "LOTTT",
+      "prescripción laboral",
+      "prestaciones sociales",
+      "10 años",
+      "5 años",
+      "primacía de la realidad",
+      "irrenunciabilidad",
+      "Art. 51 LOTTT"
+    ]
+  },
+  {
+    "id": "laboral-estabilidad-inamovilidad",
+    "materia": "Laboral",
+    "codigo_procesal": "LOTTT / Ley Orgánica Procesal del Trabajo (LOPT)",
+    "sala": "Sala de Casación Social",
+    "sentencia": "Doctrina sobre Estabilidad Laboral, Inamovilidad y Reenganche",
+    "fecha": "Art. 85-94 y 422-425 LOTTT",
+    "tema": "Calificación de Despido, Reenganche y Salarios Caídos",
+    "normativa": [
+      "Art. 93 CRBV",
+      "Art. 85-94 LOTTT",
+      "Art. 422-425 LOTTT"
+    ],
+    "resumen": "Ningún trabajador protegido por estabilidad o inamovilidad (fuero maternal/paternal, sindical o decreto de inamovilidad) puede ser despedido sin justa causa previamente calificada. Ante despido sin calificación: si tiene inamovilidad, cuenta con 30 días continuos para solicitar reenganche y salarios caídos ante la Inspectoría del Trabajo (Art. 425 LOTTT); si tiene estabilidad relativa, dispone de 10 días hábiles para acudir al Juez de Sustanciación, Mediación y Ejecución (Art. 89 LOTTT).",
+    "palabras_clave": [
+      "estabilidad laboral",
+      "inamovilidad",
+      "reenganche",
+      "despido injustificado",
+      "salarios caídos",
+      "Inspectoría del Trabajo",
+      "Art. 425 LOTTT"
+    ]
+  },
+  {
+    "id": "familia-desafecto-lopnna",
+    "materia": "Familia y Protección",
+    "codigo_procesal": "LOPNNA / Código Civil / Doctrina Vinculante SC-TSJ",
+    "sala": "Sala Constitucional / Casación Social",
+    "sentencia": "Sentencia N° 1070 (09/12/2016) y Procedimiento LOPNNA",
+    "fecha": "09/12/2016 y LOPNNA vigente",
+    "tema": "Divorcio por Desafecto, Interés Superior del Niño y Manutención",
+    "normativa": [
+      "Art. 20 y 78 CRBV",
+      "Art. 185 CC",
+      "Art. 8 LOPNNA",
+      "Art. 358-385 LOPNNA",
+      "Art. 450-489 LOPNNA"
+    ],
+    "resumen": "La Sentencia N° 1070/2016 de la Sala Constitucional consagró el divorcio por desafecto o incompatibilidad de caracteres (unilateral o bilateral) sin necesidad de probar causales taxativas del Art. 185 CC ni lapsos previos. Cuando existan hijos niños, niñas o adolescentes, el procedimiento se tramita ante los Tribunales de Protección de Niños, Niñas y Adolescentes (Art. 450+ LOPNNA), rigiendo con primacía absoluta el interés superior del niño (Art. 8 LOPNNA) para patria potestad, responsabilidad de crianza, convivencia familiar y obligación de manutención.",
+    "palabras_clave": [
+      "divorcio por desafecto",
+      "Sentencia 1070",
+      "LOPNNA",
+      "interés superior del niño",
+      "manutención",
+      "patria potestad",
+      "convivencia familiar",
+      "tribunal de protección"
+    ]
+  },
+  {
+    "id": "contencioso-lopa-lojca",
+    "materia": "Contencioso-Administrativo",
+    "codigo_procesal": "Ley Orgánica de la Jurisdicción Contencioso Administrativa (LOJCA) / LOPA",
+    "sala": "Sala Político-Administrativa",
+    "sentencia": "Doctrina sobre Nulidad de Actos Administrativos, Caducidad y Silencio",
+    "fecha": "LOJCA / LOPA vigentes",
+    "tema": "Nulidad Absoluta (LOPA), Caducidad de 180 Días (LOJCA) y Responsabilidad del Estado",
+    "normativa": [
+      "Art. 140 y 259 CRBV",
+      "Art. 4, 19, 20, 85-97 LOPA",
+      "Art. 32-35 LOJCA",
+      "Art. 65-86 LOJCA"
+    ],
+    "resumen": "Los actos administrativos contrarios a derecho son impugnables ante la jurisdicción contencioso-administrativa incluso por desviación de poder (Art. 259 CRBV). Conforme al Art. 19 LOPA, son absolutamente nulos los dictados por autoridad manifiestamente incompetente, de contenido ilegal/imposible o con prescindencia total del procedimiento. Según el Art. 32 LOJCA, las demandas de nulidad contra actos de efectos particulares caducan a los 180 días continuos desde su notificación (o desde que opere el silencio administrativo negativo del Art. 4 LOPA). El Estado responde patrimonialmente por daños de la Administración (Art. 140 CRBV).",
+    "palabras_clave": [
+      "LOPA",
+      "LOJCA",
+      "acto administrativo",
+      "nulidad absoluta",
+      "desviación de poder",
+      "caducidad 180 días",
+      "silencio administrativo",
+      "Art. 19 LOPA",
+      "Art. 32 LOJCA"
+    ]
+  },
+  {
+    "id": "mercantil-codigo-comercio",
+    "materia": "Mercantil",
+    "codigo_procesal": "Código de Comercio (CCom) / Supletoriedad del CPC",
+    "sala": "Sala de Casación Civil",
+    "sentencia": "Régimen de Actos de Comercio, Títulos Valores y Juicio Mercantil",
+    "fecha": "Código de Comercio vigente",
+    "tema": "Actos de Comercio, Letra de Cambio, Pagaré y Procedimiento Mercantil",
+    "normativa": [
+      "Art. 2 y 3 CCom",
+      "Art. 8-9 CCom",
+      "Art. 410-488 CCom",
+      "Art. 1097-1119 CCom",
+      "Art. 1119 CCom (remisión CPC)"
+    ],
+    "resumen": "El Código de Comercio regula los actos objetivos y subjetivos de comercio (Art. 2 y 3 CCom), las sociedades mercantiles y los títulos valores como letras de cambio, pagarés y cheques (Art. 410-488 CCom; la acción cambiaria directa contra el aceptante prescribe a los 3 años desde el vencimiento, Art. 479 CCom). En lo procesal, la jurisdicción mercantil aplica los artículos 1097 al 1119 CCom (citación por hora y término abreviado, medidas preventivas) y, en todo lo no previsto expresamente, remite de forma supletoria a las reglas del Código de Procedimiento Civil (Art. 1119 CCom).",
+    "palabras_clave": [
+      "Código de Comercio",
+      "mercantil",
+      "actos de comercio",
+      "letra de cambio",
+      "pagaré",
+      "sociedades mercantiles",
+      "procedimiento mercantil",
+      "CPC supletorio"
+    ]
+  }
+]

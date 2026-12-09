@@ -1,0 +1,2 @@
+# Requerido únicamente para extracción de archivos PDF adjuntos:
+pypdf>=5.0.0

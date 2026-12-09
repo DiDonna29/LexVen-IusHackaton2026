@@ -1,0 +1,26 @@
+# Python / Backend
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+*.egg-info/
+.pytest_cache/
+
+# Angular / Node Frontend
+frontend/node_modules/
+frontend/dist/
+frontend/.angular/
+frontend/coverage/
+node_modules/
+dist/
+.angular/
+
+# Logs & Environment
+*.log
+npm-debug.log*
+.env
+.env.local
+.DS_Store
+Thumbs.db

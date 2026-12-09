@@ -1,0 +1,30 @@
+﻿$ErrorActionPreference = "Stop"
+
+$ollamaExe = "$env:LOCALAPPDATA\Programs\Ollama\ollama.exe"
+if (-not (Get-Command ollama -ErrorAction SilentlyContinue) -and (Test-Path $ollamaExe)) {
+    $env:Path += ";$env:LOCALAPPDATA\Programs\Ollama"
+}
+
+if (Get-Command ollama -ErrorAction SilentlyContinue) {
+    try {
+        Invoke-RestMethod -Uri "http://127.0.0.1:11434/api/tags" -TimeoutSec 1 | Out-Null
+        Write-Host "Ollama local ya está activo en puerto 11434." -ForegroundColor Green
+    } catch {
+        Write-Host "Iniciando demonio local Ollama..." -ForegroundColor Yellow
+        Start-Process -FilePath "ollama" -ArgumentList "serve" -WindowStyle Hidden
+        Start-Sleep -Seconds 2
+    }
+}
+
+Write-Host "Iniciando Backend LexVen (puerto 8000)..." -ForegroundColor Cyan
+$backend = Start-Process -FilePath "python" -ArgumentList "backend/app.py" -PassThru -NoNewWindow
+
+try {
+    Write-Host "Iniciando Frontend Angular + Phoenix UI (http://localhost:4200)..." -ForegroundColor Green
+    npm --prefix frontend start
+}
+finally {
+    if ($backend -and -not $backend.HasExited) {
+        Stop-Process -Id $backend.Id -Force
+    }
+}

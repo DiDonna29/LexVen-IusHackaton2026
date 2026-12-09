@@ -714,16 +714,16 @@ app-device-simulator {
   position: absolute;
   left: 50%;
   transform: translateX(-50%);
-  width: 58%;
-  height: 54px;
+  width: 56%;
+  height: 30px;
   background: linear-gradient(90deg, #9a633b, #c08152, #9a633b);
   z-index: -1;
 }
 
-.watch-strap.top { top: -48px; border-radius: 14px 14px 0 0; }
-.watch-strap.bottom { bottom: -48px; border-radius: 0 0 14px 14px; }
-.watch-strap.round-top { top: -44px; background: linear-gradient(90deg, #111827, #1f2937, #111827); border-radius: 16px 16px 0 0; }
-.watch-strap.round-bottom { bottom: -44px; background: linear-gradient(90deg, #111827, #1f2937, #111827); border-radius: 0 0 16px 16px; }
+.watch-strap.top { top: -26px; border-radius: 12px 12px 0 0; }
+.watch-strap.bottom { bottom: -26px; border-radius: 0 0 12px 12px; }
+.watch-strap.round-top { top: -24px; background: linear-gradient(90deg, #111827, #1f2937, #111827); border-radius: 12px 12px 0 0; }
+.watch-strap.round-bottom { bottom: -24px; background: linear-gradient(90deg, #111827, #1f2937, #111827); border-radius: 0 0 12px 12px; }
 
 .watch-crown-square {
   position: absolute;
@@ -1529,5 +1529,32 @@ app-device-simulator {
   .lv-device-popover {
     right: -12px;
     width: 94vw;
+  }
+}
+
+/* Teléfonos en orientación horizontal (ej. 844x390 / 780x360) */
+@media (max-height: 480px) and (min-width: 480px) {
+  .lv-viewport-shell {
+    padding: 4px 1.6%;
+    gap: 6px;
+  }
+  .lv-floating-navbar {
+    padding: 4px 1.5%;
+    border-radius: 12px;
+  }
+  .lv-floating-navbar .airgap-pill,
+  .lv-floating-navbar .lexven-gold-text.d-none.d-sm-inline {
+    display: none !important;
+  }
+  .lv-floating-navbar .btn-sm {
+    padding: 2px 7px !important;
+    font-size: 10px !important;
+  }
+  .lv-axioma-strip {
+    display: none !important;
+  }
+  .wa-chat-shell {
+    height: calc(100dvh - 58px);
+    min-height: 240px;
   }
 }

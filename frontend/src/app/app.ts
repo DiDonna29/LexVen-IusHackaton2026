@@ -567,7 +567,7 @@ import { WatchBotComponent } from './features/watch-bot.component';
         <!-- Área Principal con Scroll Independiente -->
         <section class="lv-main-scroll">
           <div class="container-fluid px-0 pb-3" style="max-width: 1240px;">
-            <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3 px-1">
+            <div class="lv-axioma-strip d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3 px-1">
               <div class="legal-serif fst-italic fs-10 text-body-secondary">
                 <span class="lexven-gold-text fw-bold fst-normal me-1">Axioma:</span>
                 «Toda afirmación jurídica se cita con fuente oficial, sentencia y gaceta, o no se emite.»

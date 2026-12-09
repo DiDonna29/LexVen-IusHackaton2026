@@ -37,6 +37,16 @@ import { LexvenApiService } from '../core/services/lexven-api.service';
           <button
             type="button"
             class="btn btn-sm btn-phoenix-secondary py-1 px-2 fs-10"
+            (click)="fillScreen.set(!fillScreen())"
+            title="Alternar entre Llenar pantalla proporcionalmente o escala real 1:1"
+          >
+            <span class="fas" [class.fa-expand]="!fillScreen()" [class.fa-compress]="fillScreen()"></span>
+            <span class="d-none d-md-inline ms-1">{{ fillScreen() ? 'Escala 1:1' : 'Llenar pantalla' }}</span>
+          </button>
+
+          <button
+            type="button"
+            class="btn btn-sm btn-phoenix-secondary py-1 px-2 fs-10"
             (click)="openPicker.emit()"
           >
             <span class="fas fa-sliders me-1 lexven-gold-text"></span>
@@ -121,6 +131,7 @@ export class DeviceSimulatorComponent implements AfterViewInit, OnDestroy {
   readonly openPicker = output<void>();
 
   readonly rotated = signal<boolean>(false);
+  readonly fillScreen = signal<boolean>(true);
   readonly containerWidth = signal<number>(1000);
   readonly containerHeight = signal<number>(680);
 
@@ -156,12 +167,14 @@ export class DeviceSimulatorComponent implements AfterViewInit, OnDestroy {
 
   readonly scale = computed(() => {
     const d = this.device();
-    const availW = Math.max(240, this.containerWidth() - 48);
-    const availH = Math.max(240, this.containerHeight() - (d.isWatch ? 110 : 48));
-    const ratio = Math.min(availW / this.outerWidth(), availH / this.outerHeight());
-    // Para relojes en escritorio, un pequeño aumento moderado ayuda a leer con nitidez
-    const maxScale = d.isWatch ? 1.25 : 1;
-    return Math.max(0.28, Math.min(maxScale, ratio));
+    const availW = Math.max(240, this.containerWidth() - 28);
+    const availH = Math.max(240, this.containerHeight() - (d.isWatch ? 68 : 20));
+    const fitRatio = Math.min(availW / this.outerWidth(), availH / this.outerHeight());
+    if (!this.fillScreen()) {
+      return Math.max(0.28, Math.min(1, fitRatio));
+    }
+    const maxScale = d.isWatch ? 2.6 : d.shape === 'phone' ? 2.2 : 1.75;
+    return Math.max(0.28, Math.min(maxScale, fitRatio));
   });
 
   readonly scalePercent = computed(() => Math.round(this.scale() * 100));

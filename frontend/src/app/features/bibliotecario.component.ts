@@ -1,4 +1,4 @@
-import { Component, ElementRef, OnDestroy, ViewChild, effect, inject, input, signal } from '@angular/core';
+import { Component, ElementRef, OnDestroy, ViewChild, computed, effect, inject, input, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import {
   BotMood,
@@ -32,14 +32,20 @@ interface ChatMessage {
   standalone: true,
   imports: [FormsModule],
   template: `
-    <div
-      class="wa-chat-shell bg-body-emphasis shadow-sm"
-      [class.watch-mode]="watchMode()"
-      [class.drag-over]="isDragging()"
-      (dragover)="onDragOver($event)"
-      (dragleave)="onDragLeave($event)"
-      (drop)="onDrop($event)"
-    >
+    <div class="lv-chat-workspace">
+      @if (showNormativeDrawer()) {
+        <div class="lv-normativa-backdrop d-xl-none" (click)="showNormativeDrawer.set(false)"></div>
+      }
+
+      <!-- PANEL CENTRAL: CHAT ESTILO WHATSAPP LIMPIO -->
+      <div
+        class="wa-chat-shell bg-body-emphasis shadow-sm"
+        [class.watch-mode]="watchMode()"
+        [class.drag-over]="isDragging()"
+        (dragover)="onDragOver($event)"
+        (dragleave)="onDragLeave($event)"
+        (drop)="onDrop($event)"
+      >
       <!-- Cabecera del Chat Jurídico + Escenario Asistente 3D -->
       <div class="px-2 px-sm-3 py-2 border-bottom border-translucent bg-body-tertiary d-flex flex-wrap align-items-center justify-content-between gap-2">
         <div class="d-flex align-items-center gap-2">
@@ -110,27 +116,57 @@ interface ChatMessage {
           }
 
           @if (!watchMode()) {
-            <select
-              class="form-select form-select-sm fs-10 w-auto py-1"
-              [ngModel]="selectedMateria()"
-              (ngModelChange)="selectedMateria.set($event)"
-              title="Filtrar por Materia Jurídica"
-            >
-              @for (m of materias(); track m) {
-                <option [value]="m">Materia: {{ m }}</option>
+            <div class="position-relative">
+              <button
+                type="button"
+                class="btn btn-sm btn-phoenix-secondary py-1 px-2 fs-10 d-inline-flex align-items-center gap-1 text-nowrap"
+                (click)="showMateriaMenu.set(!showMateriaMenu()); showCuerpoMenu.set(false)"
+                title="Filtrar por Materia Jurídica"
+              >
+                <span>Materia: {{ selectedMateria() }}</span>
+                <span class="fas fa-chevron-down fs-11 opacity-75"></span>
+              </button>
+              @if (showMateriaMenu()) {
+                <div class="lv-glass-popover lv-compact-popover p-1">
+                  @for (m of materias(); track m) {
+                    <button
+                      type="button"
+                      class="lv-popover-item"
+                      [class.active]="selectedMateria() === m"
+                      (click)="selectedMateria.set(m); showMateriaMenu.set(false)"
+                    >
+                      {{ m }}
+                    </button>
+                  }
+                </div>
               }
-            </select>
+            </div>
 
-            <select
-              class="form-select form-select-sm fs-10 w-auto py-1"
-              [ngModel]="selectedCuerpo()"
-              (ngModelChange)="selectedCuerpo.set($event)"
-              title="Filtrar por Cuerpo Normativo"
-            >
-              @for (c of cuerpos(); track c) {
-                <option [value]="c">Cuerpo: {{ c }}</option>
+            <div class="position-relative">
+              <button
+                type="button"
+                class="btn btn-sm btn-phoenix-secondary py-1 px-2 fs-10 d-inline-flex align-items-center gap-1 text-nowrap"
+                (click)="showCuerpoMenu.set(!showCuerpoMenu()); showMateriaMenu.set(false)"
+                title="Filtrar por Cuerpo Normativo"
+              >
+                <span>Cuerpo: {{ selectedCuerpo() }}</span>
+                <span class="fas fa-chevron-down fs-11 opacity-75"></span>
+              </button>
+              @if (showCuerpoMenu()) {
+                <div class="lv-glass-popover lv-compact-popover p-1">
+                  @for (c of cuerpos(); track c) {
+                    <button
+                      type="button"
+                      class="lv-popover-item"
+                      [class.active]="selectedCuerpo() === c"
+                      (click)="selectedCuerpo.set(c); showCuerpoMenu.set(false)"
+                    >
+                      {{ c }}
+                    </button>
+                  }
+                </div>
               }
-            </select>
+            </div>
           }
 
           @if (messages().length > 0) {
@@ -139,6 +175,20 @@ interface ChatMessage {
               @if (!watchMode()) {
                 <span class="ms-1">Limpiar</span>
               }
+            </button>
+          }
+
+          @if (!watchMode()) {
+            <button
+              type="button"
+              class="btn btn-sm py-1 px-2 fs-10 d-inline-flex align-items-center gap-1 d-xl-none"
+              [class.btn-primary]="showNormativeDrawer()"
+              [class.btn-phoenix-secondary]="!showNormativeDrawer()"
+              (click)="showNormativeDrawer.set(!showNormativeDrawer())"
+              title="Abrir Apartado Normativo"
+            >
+              <span class="fas fa-scale-balanced lexven-gold-text"></span>
+              <span>Normativa ({{ activeSources().length }})</span>
             </button>
           }
         </div>
@@ -311,19 +361,18 @@ interface ChatMessage {
                       @if (msg.sources && msg.sources.length > 0) {
                         <button
                           type="button"
-                          class="btn btn-sm btn-phoenix-secondary py-1 px-2 fs-10"
-                          (click)="toggleSources(msg.id)"
+                          class="btn btn-sm py-1 px-2 fs-10"
+                          [class.btn-primary]="activeNormativeMsg()?.id === msg.id"
+                          [class.btn-phoenix-secondary]="activeNormativeMsg()?.id !== msg.id"
+                          (click)="openNormativeFor(msg.id)"
                         >
-                          <span class="fas fa-book-open lexven-gold-text me-1"></span>
-                          {{ msg.showSources ? 'Ocultar fuentes (' + msg.sources.length + ')' : 'Ver fuentes (' + msg.sources.length + ')' }}
+                          <span class="fas fa-book-open me-1" [class.lexven-gold-text]="activeNormativeMsg()?.id !== msg.id"></span>
+                          Ver en Normativa ({{ msg.sources.length }}) →
                         </button>
                       }
                     </div>
 
                     <div class="d-flex align-items-center gap-1">
-                      @if (copiedId()) {
-                        <span class="badge bg-success-subtle text-success fs-11 me-1">✓ Copiada</span>
-                      }
                       <button
                         type="button"
                         class="btn btn-sm py-0 px-2 fs-11"
@@ -346,61 +395,6 @@ interface ChatMessage {
                       </button>
                     </div>
                   </div>
-                }
-
-                <!-- Tarjetas de Fuentes Oficiales Citadas -->
-                @if (msg.sources && msg.sources.length > 0 && msg.showSources) {
-                  <div class="mt-2">
-                    <div class="d-flex flex-column gap-2">
-                        @for (src of msg.sources; track src.id) {
-                          <div
-                            class="card border border-translucent forensic-card"
-                            [class.derogated-card]="src.vigencia === 'DEROGADO'"
-                            [class.tsj-card]="src.tipo === 'JURISPRUDENCIA'"
-                          >
-                            <div class="card-body p-2 px-3">
-                              <div class="d-flex justify-content-between align-items-start gap-2 mb-1">
-                                <div class="fs-10">
-                                  @if (src.tipo === 'NORMA') {
-                                    <span class="fw-bold lexven-gold-text me-1">{{ src.cuerpo }}</span>
-                                    <strong>{{ src.articulo }} · {{ src.titulo }}</strong>
-                                  } @else {
-                                    <span class="fw-bold text-info me-1">{{ src.sala }}</span>
-                                    <strong>{{ src.sentencia }}</strong>
-                                  }
-                                </div>
-                                <span
-                                  class="badge fs-11"
-                                  [class.bg-success-subtle]="src.vigencia === 'VIGENTE'"
-                                  [class.text-success]="src.vigencia === 'VIGENTE'"
-                                  [class.bg-warning-subtle]="src.vigencia === 'REFORMADO'"
-                                  [class.text-warning]="src.vigencia === 'REFORMADO'"
-                                  [class.bg-danger-subtle]="src.vigencia === 'DEROGADO'"
-                                  [class.text-danger]="src.vigencia === 'DEROGADO'"
-                                >
-                                  {{ src.vigencia }}
-                                </span>
-                              </div>
-
-                              <p class="legal-serif fs-10 mb-1 text-body-secondary">
-                                {{ src.tipo === 'NORMA' ? src.texto : (src.ratio_decidendi || src.resumen) }}
-                              </p>
-
-                              <div class="d-flex justify-content-between align-items-center fs-11 text-body-tertiary">
-                                <span>{{ src.gaceta }} · <span class="text-success">SHA-256 ✓</span></span>
-                                <button
-                                  type="button"
-                                  class="btn btn-sm btn-link text-decoration-none p-0 fs-11 lexven-gold-text"
-                                  (click)="copyForensicCitation(src)"
-                                >
-                                  <span class="fas fa-copy me-1"></span>Copiar cita
-                                </button>
-                              </div>
-                            </div>
-                          </div>
-                        }
-                      </div>
-                    </div>
                 }
               </div>
             </div>
@@ -553,6 +547,175 @@ interface ChatMessage {
           }
         </div>
       </div>
+      </div>
+
+      <!-- PANEL LATERAL DERECHO: APARTADO NORMATIVO (ESTILO SIDEBAR GLASS) -->
+      @if (!watchMode()) {
+        <aside class="lv-normativa-sidebar" [class.mobile-open]="showNormativeDrawer()">
+          <div class="p-3 border-bottom border-translucent d-flex align-items-center justify-content-between gap-2">
+            <div>
+              <div class="sidebar-group-label p-0 mb-1">Apartado Normativo</div>
+              <div class="fw-bold fs-9 d-flex align-items-center gap-2">
+                <span class="fas fa-scale-balanced lexven-gold-text"></span>
+                <span>Fuentes y Vigencia</span>
+              </div>
+            </div>
+
+            <div class="d-flex align-items-center gap-1">
+              <span class="badge bg-success-subtle text-success fs-11">
+                {{ activeSources().length }} SHA-256
+              </span>
+              <button
+                type="button"
+                class="btn-close btn-sm d-xl-none ms-1"
+                (click)="showNormativeDrawer.set(false)"
+              ></button>
+            </div>
+          </div>
+
+          <div class="px-3 pt-2 d-flex gap-1">
+            <button
+              type="button"
+              class="btn btn-sm flex-fill py-1 fs-10"
+              [class.btn-primary]="normativeTab() === 'sources'"
+              [class.btn-phoenix-secondary]="normativeTab() !== 'sources'"
+              (click)="normativeTab.set('sources')"
+            >
+              Citas ({{ activeSources().length }})
+            </button>
+            <button
+              type="button"
+              class="btn btn-sm flex-fill py-1 fs-10"
+              [class.btn-primary]="normativeTab() === 'quick'"
+              [class.btn-phoenix-secondary]="normativeTab() !== 'quick'"
+              (click)="normativeTab.set('quick')"
+            >
+              Casos Demo
+            </button>
+          </div>
+
+          <div class="lv-normativa-scroll">
+            @if (normativeTab() === 'sources') {
+              @if (activeNormativeMsg(); as activeMsg) {
+                <div class="p-2 rounded border border-translucent bg-body-tertiary fs-11 mb-2">
+                  <div class="text-body-tertiary">Consulta analizada:</div>
+                  <div class="fw-semibold text-truncate" [title]="activeMsg.queryRef || ''">
+                    «{{ activeMsg.queryRef }}»
+                  </div>
+                </div>
+              }
+
+              @if (activeTrace(); as t) {
+                <div class="tool-trace-pill p-2 mb-2 fs-11">
+                  <div class="d-flex justify-content-between align-items-center mb-1">
+                    <span class="text-info fw-bold">
+                      <span class="fas fa-terminal me-1"></span>{{ t.tool_call }}
+                    </span>
+                    <span class="text-success">{{ t.latency_ms }} ms · ✓</span>
+                  </div>
+                  <div class="text-body-tertiary text-truncate">{{ t.qdrant_filter }}</div>
+                </div>
+              }
+
+              @if (activeSources().length > 0) {
+                <div class="d-flex flex-column gap-2">
+                  @for (src of activeSources(); track src.id) {
+                    <div
+                      class="card border border-translucent forensic-card"
+                      [class.derogated-card]="src.vigencia === 'DEROGADO'"
+                      [class.tsj-card]="src.tipo === 'JURISPRUDENCIA'"
+                    >
+                      <div class="card-body p-2 px-3">
+                        <div class="d-flex justify-content-between align-items-start gap-2 mb-1">
+                          <div class="fs-10">
+                            @if (src.tipo === 'NORMA') {
+                              <span class="fw-bold lexven-gold-text me-1">{{ src.cuerpo }}</span>
+                              <strong>{{ src.articulo }} · {{ src.titulo }}</strong>
+                            } @else {
+                              <span class="fw-bold text-info me-1">{{ src.sala }}</span>
+                              <strong>{{ src.sentencia }}</strong>
+                            }
+                          </div>
+                          <span
+                            class="badge fs-11 flex-shrink-0"
+                            [class.bg-success-subtle]="src.vigencia === 'VIGENTE'"
+                            [class.text-success]="src.vigencia === 'VIGENTE'"
+                            [class.bg-warning-subtle]="src.vigencia === 'REFORMADO'"
+                            [class.text-warning]="src.vigencia === 'REFORMADO'"
+                            [class.bg-danger-subtle]="src.vigencia === 'DEROGADO'"
+                            [class.text-danger]="src.vigencia === 'DEROGADO'"
+                          >
+                            {{ src.vigencia }}
+                          </span>
+                        </div>
+
+                        <p class="legal-serif fs-10 mb-2 text-body-secondary">
+                          {{ src.tipo === 'NORMA' ? src.texto : (src.ratio_decidendi || src.resumen) }}
+                        </p>
+
+                        <div class="d-flex justify-content-between align-items-center fs-11 text-body-tertiary pt-1 border-top border-translucent">
+                          <span class="text-truncate me-2">{{ src.gaceta }} · <span class="text-success">SHA-256 ✓</span></span>
+                          <button
+                            type="button"
+                            class="btn btn-sm btn-link text-decoration-none p-0 fs-11 lexven-gold-text flex-shrink-0"
+                            (click)="copyForensicCitation(src)"
+                          >
+                            <span class="fas fa-copy me-1"></span>{{ copiedId() === src.id ? 'Copiada ✓' : 'Copiar' }}
+                          </button>
+                        </div>
+                      </div>
+                    </div>
+                  }
+                </div>
+              } @else {
+                <div class="text-center py-4 px-2">
+                  <span class="fas fa-book-bookmark fs-4 lexven-gold-text mb-2 d-block"></span>
+                  <div class="fw-bold fs-10 mb-1">Apartado Normativo en Espera</div>
+                  <p class="fs-11 text-body-tertiary mb-3">
+                    Realiza una consulta en el chat para ver aquí los artículos vigentes, gacetas y sentencias del TSJ sin saturar la conversación.
+                  </p>
+                  <div class="d-flex flex-column gap-2 text-start">
+                    @for (qc of quickCases(); track qc.id) {
+                      <button
+                        type="button"
+                        class="quick-chip w-100 fs-10"
+                        [class.chip-alert]="qc.id === 'case-derogado'"
+                        (click)="triggerQuickCase(qc)"
+                      >
+                        <span class="fas fa-scale-balanced lexven-gold-text me-1"></span>{{ qc.label }}
+                      </button>
+                    }
+                  </div>
+                </div>
+              }
+            } @else {
+              <div class="d-flex flex-column gap-2">
+                <div class="fs-11 text-body-tertiary mb-1">Consultas rápidas verificadas:</div>
+                @for (qc of quickCases(); track qc.id) {
+                  <button
+                    type="button"
+                    class="quick-chip w-100 fs-10"
+                    [class.chip-alert]="qc.id === 'case-derogado'"
+                    (click)="triggerQuickCase(qc)"
+                  >
+                    @if (qc.id === 'case-derogado') {
+                      <span class="fas fa-triangle-exclamation text-danger me-1"></span>
+                    } @else {
+                      <span class="fas fa-scale-balanced lexven-gold-text me-1"></span>
+                    }
+                    {{ qc.label }}
+                  </button>
+                }
+              </div>
+            }
+          </div>
+
+          <div class="p-2 px-3 border-top border-translucent fs-11 text-body-tertiary d-flex justify-content-between">
+            <span>{{ api.health()?.corpus_count || 67 }} normas y fallos</span>
+            <span class="text-success">Cero alucinación ✓</span>
+          </div>
+        </aside>
+      }
     </div>
   `,
 })
@@ -583,6 +746,24 @@ export class BibliotecarioComponent implements OnDestroy {
   readonly autoSpeak = signal<boolean>(false);
   readonly voiceStatus = signal<string>('');
   readonly voiceNotice = signal<string | null>(null);
+  readonly showNormativeDrawer = signal<boolean>(false);
+  readonly showMateriaMenu = signal<boolean>(false);
+  readonly showCuerpoMenu = signal<boolean>(false);
+  readonly normativeTab = signal<'sources' | 'quick'>('sources');
+  readonly selectedSourceMsgId = signal<number | null>(null);
+
+  readonly activeNormativeMsg = computed(() => {
+    const msgs = this.messages().filter((m) => m.role === 'assistant');
+    const selectedId = this.selectedSourceMsgId();
+    if (selectedId !== null) {
+      const found = msgs.find((m) => m.id === selectedId);
+      if (found) return found;
+    }
+    return [...msgs].reverse().find((m) => (m.sources?.length ?? 0) > 0) ?? null;
+  });
+
+  readonly activeSources = computed(() => this.activeNormativeMsg()?.sources ?? []);
+  readonly activeTrace = computed(() => this.activeNormativeMsg()?.trace ?? null);
 
   private nextId = 1;
   private abortController: AbortController | null = null;
@@ -691,6 +872,7 @@ export class BibliotecarioComponent implements OnDestroy {
   clearChat(): void {
     this.abortController?.abort();
     this.messages.set([]);
+    this.selectedSourceMsgId.set(null);
     this.isStreaming.set(false);
     this.api.setBotState('verified', 'Listo · Citas verificadas');
   }
@@ -701,10 +883,10 @@ export class BibliotecarioComponent implements OnDestroy {
     );
   }
 
-  toggleSources(id: number): void {
-    this.messages.update((list) =>
-      list.map((m) => (m.id === id ? { ...m, showSources: !m.showSources } : m)),
-    );
+  openNormativeFor(id: number): void {
+    this.selectedSourceMsgId.set(id);
+    this.normativeTab.set('sources');
+    this.showNormativeDrawer.set(typeof window !== 'undefined' && window.innerWidth < 1200);
   }
 
   async runQuery(): Promise<void> {
@@ -771,6 +953,10 @@ export class BibliotecarioComponent implements OnDestroy {
               m.id === aiId ? { ...m, sources: s, showSources: s.length > 0 } : m,
             ),
           );
+          if (s.length > 0) {
+            this.selectedSourceMsgId.set(aiId);
+            this.normativeTab.set('sources');
+          }
           this.scrollToBottom();
         },
         onMeta: (eng) => {
@@ -1035,6 +1221,10 @@ export class BibliotecarioComponent implements OnDestroy {
         const t = line.trim();
         if (!t) return '';
         if (t === '---') return '<hr class="my-2">';
+        if (t.startsWith('### ')) return `<div class="fw-bold lexven-gold-text fs-10 mt-2 mb-1">${t.slice(4)}</div>`;
+        if (t.startsWith('## ')) return `<div class="fw-bold fs-9 mt-2 mb-1">${t.slice(3)}</div>`;
+        if (t.startsWith('# ')) return `<div class="fw-bolder fs-8 lexven-gold-text mt-1 mb-2">${t.slice(2)}</div>`;
+        if (t.startsWith('&gt; ')) return `<div class="mb-2 ps-2 border-start border-warning opacity-75 fst-italic">${t.slice(5)}</div>`;
         if (t.startsWith('- ')) return `<div class="mb-1 ps-2 border-start border-warning">${t.slice(2)}</div>`;
         return `<p class="mb-2">${t}</p>`;
       })

@@ -1168,20 +1168,68 @@ app-device-simulator {
 }
 
 /* ============================================================================
-   Chat WhatsApp Glass + Voz
+   Chat WhatsApp Glass + Apartado Normativo Lateral Derecho
    ============================================================================ */
-.wa-chat-shell {
+.lv-chat-workspace {
   width: 100%;
+  height: calc(100dvh - 126px);
+  min-height: 460px;
+  display: flex;
+  align-items: stretch;
+  gap: 14px;
+  position: relative;
+}
+
+.wa-chat-shell {
+  flex: 1 1 0%;
+  min-width: 0;
+  height: 100%;
   display: flex;
   flex-direction: column;
-  height: calc(100dvh - 156px);
-  min-height: 440px;
   border-radius: 18px;
-  overflow: hidden;
+  overflow: visible;
   border: 1px solid var(--lv-border);
   background: var(--lv-surface);
   box-shadow: var(--lv-shadow), var(--lv-glass-highlight);
   position: relative;
+}
+
+.wa-chat-shell > :first-child {
+  border-radius: 17px 17px 0 0;
+}
+
+.wa-chat-shell > :last-child {
+  border-radius: 0 0 17px 17px;
+}
+
+.lv-normativa-sidebar {
+  width: clamp(290px, 29%, 390px);
+  min-width: 290px;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  border-radius: 18px;
+  background: var(--lv-glass);
+  backdrop-filter: blur(14px) saturate(145%);
+  -webkit-backdrop-filter: blur(14px) saturate(145%);
+  border: 1px solid var(--lv-border);
+  box-shadow: var(--lv-shadow), var(--lv-glass-highlight);
+  overflow: hidden;
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.lv-normativa-scroll {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 12px;
+}
+
+.lv-normativa-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(6, 10, 20, 0.42);
+  z-index: 1048;
 }
 
 .wa-chat-shell.drag-over::after {
@@ -1214,7 +1262,7 @@ app-device-simulator {
 .wa-row {
   display: flex;
   flex-direction: column;
-  max-width: 82%;
+  max-width: 74%;
   animation: bubbleIn 0.2s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
@@ -1438,6 +1486,19 @@ app-device-simulator {
     width: 28%;
     min-width: 250px;
   }
+  .lv-normativa-sidebar {
+    position: fixed;
+    top: 74px;
+    right: 2%;
+    bottom: 14px;
+    width: min(370px, 88vw);
+    height: auto;
+    z-index: 1052;
+    transform: translate3d(115%, 0, 0);
+  }
+  .lv-normativa-sidebar.mobile-open {
+    transform: translate3d(0, 0, 0);
+  }
 }
 
 @media (max-width: 991.98px) {
@@ -1472,8 +1533,12 @@ app-device-simulator {
     min-width: 0;
     z-index: 1050;
   }
+  .lv-chat-workspace {
+    height: calc(100dvh - 134px);
+    min-height: 360px;
+  }
   .wa-chat-shell {
-    height: calc(100dvh - 148px);
+    height: 100%;
     min-height: 360px;
   }
   .wa-row {
@@ -1487,7 +1552,8 @@ app-device-simulator {
     gap: 8px;
   }
   .lv-floating-sidebar,
-  .lv-floating-drawer {
+  .lv-floating-drawer,
+  .lv-normativa-sidebar {
     top: 64px;
     bottom: 70px;
     width: 88%;
@@ -1528,8 +1594,12 @@ app-device-simulator {
     color: var(--lv-accent);
     background: var(--lv-accent-soft);
   }
+  .lv-chat-workspace {
+    height: calc(100dvh - 186px);
+    min-height: 320px;
+  }
   .wa-chat-shell {
-    height: calc(100dvh - 196px);
+    height: 100%;
     min-height: 320px;
   }
   .wa-row {
@@ -1562,8 +1632,12 @@ app-device-simulator {
   .lv-axioma-strip {
     display: none !important;
   }
-  .wa-chat-shell {
+  .lv-chat-workspace {
     height: calc(100dvh - 58px);
+    min-height: 240px;
+  }
+  .wa-chat-shell {
+    height: 100%;
     min-height: 240px;
   }
 }

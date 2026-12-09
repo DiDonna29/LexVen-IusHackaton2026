@@ -574,8 +574,12 @@ import { WatchBotComponent } from './features/watch-bot.component';
 
         <!-- Área Principal con Scroll Independiente -->
         <section class="lv-main-scroll">
-          <div class="container-fluid px-0 pb-3" style="max-width: 1240px;">
-            <div class="lv-axioma-strip d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3 px-1">
+          <div
+            class="container-fluid px-0"
+            [class.pb-3]="api.activeTab() !== 'bibliotecario'"
+            [style.max-width]="api.activeTab() === 'bibliotecario' ? '100%' : '1240px'"
+          >
+            <div class="lv-axioma-strip d-flex flex-wrap align-items-center justify-content-between gap-2 mb-2 px-1">
               <div class="legal-serif fst-italic fs-10 text-body-secondary">
                 <span class="lexven-gold-text fw-bold fst-normal me-1">Axioma:</span>
                 «Toda afirmación jurídica se cita con fuente oficial, sentencia y gaceta, o no se emite.»
@@ -610,10 +614,12 @@ import { WatchBotComponent } from './features/watch-bot.component';
               }
             </div>
 
-            <footer class="mt-3 pt-2 border-top border-translucent d-flex flex-wrap justify-content-between align-items-center fs-11 text-body-tertiary px-1">
-              <span>LexVen v2.0 · Sistema Local de Celeridad Procesal Soberana (TSJ / DEM · IusHackatón 2026)</span>
-              <span>CRBV Arts. 26 &amp; 257 · Ley de Infogobierno · Canaima GNU/Linux Ready</span>
-            </footer>
+            @if (api.activeTab() !== 'bibliotecario') {
+              <footer class="mt-3 pt-2 border-top border-translucent d-flex flex-wrap justify-content-between align-items-center fs-11 text-body-tertiary px-1">
+                <span>LexVen v2.0 · Sistema Local de Celeridad Procesal Soberana (TSJ / DEM · IusHackatón 2026)</span>
+                <span>CRBV Arts. 26 &amp; 257 · Ley de Infogobierno · Canaima GNU/Linux Ready</span>
+              </footer>
+            }
           </div>
         </section>
 

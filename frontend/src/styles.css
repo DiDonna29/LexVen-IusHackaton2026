@@ -1,5 +1,5 @@
 /* ============================================================================
-   LexVen · Sistema Visual Jurídico Institucional 60-30-10 + Full Glassmorphism
+   LexVen · Sistema Visual Jurídico Institucional 60-30-10 + Glassmorphism 60fps
    - Oscuro Judicial: 60% Azul Medianoche (#0B111D) | 30% Cristal Marino | 10% Oro Toga (#C9A24B)
    - Claro Tribunal : 60% Pergamino Oficial (#F2EEE4)| 30% Cristal Marfil | 10% Azul Tinta (#182A4A)
    ============================================================================ */
@@ -8,38 +8,39 @@
 [data-bs-theme='dark'] {
   /* 60% Fondo Institucional */
   --lv-bg: #0b111d;
-  --lv-bg-ambient: radial-gradient(circle at 12% 10%, rgba(28, 56, 108, 0.34) 0%, transparent 45%),
+  --lv-bg-ambient: radial-gradient(circle at 12% 10%, rgba(30, 62, 118, 0.34) 0%, transparent 45%),
     radial-gradient(circle at 88% 85%, rgba(201, 162, 75, 0.12) 0%, transparent 42%);
-  /* 30% Superficies Glass */
-  --lv-surface: rgba(16, 26, 48, 0.72);
+  /* 30% Superficies Glass (capa externa blur + capas internas GPU especulares) */
+  --lv-surface: linear-gradient(155deg, rgba(22, 36, 66, 0.86) 0%, rgba(14, 23, 44, 0.92) 100%);
   --lv-surface-solid: #101a30;
-  --lv-surface-elevated: rgba(24, 39, 70, 0.78);
-  --lv-glass: rgba(14, 23, 43, 0.76);
-  --lv-glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.09);
+  --lv-surface-elevated: rgba(25, 41, 74, 0.86);
+  --lv-glass: rgba(14, 24, 46, 0.78);
+  --lv-glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.11);
   /* 10% Acento Judicial */
   --lv-accent: #c9a24b;
   --lv-accent-hover: #deb85f;
   --lv-accent-fg: #0b111d;
-  --lv-accent-soft: rgba(201, 162, 75, 0.15);
+  --lv-accent-soft: rgba(201, 162, 75, 0.16);
   /* Tipografía y Bordes */
   --lv-text: #f1eee7;
   --lv-text-muted: #9aa7be;
-  --lv-border: rgba(201, 162, 75, 0.18);
-  --lv-border-subtle: rgba(255, 255, 255, 0.1);
-  --lv-shadow: 0 12px 34px rgba(3, 7, 18, 0.45);
+  --lv-border: rgba(201, 162, 75, 0.22);
+  --lv-border-subtle: rgba(255, 255, 255, 0.11);
+  --lv-shadow: 0 10px 28px rgba(3, 7, 18, 0.42);
   /* Semánticos Jurídicos */
   --lv-emerald: #1e9c6c;
   --lv-crimson: #c83e4d;
-  /* Burbujas WhatsApp Glass */
-  --lv-wa-user-bg: rgba(28, 49, 88, 0.85);
-  --lv-wa-user-border: rgba(201, 162, 75, 0.4);
+  --lv-cyan-wave: #38bdf8;
+  /* Burbujas WhatsApp */
+  --lv-wa-user-bg: linear-gradient(145deg, rgba(31, 55, 98, 0.95), rgba(22, 40, 74, 0.95));
+  --lv-wa-user-border: rgba(201, 162, 75, 0.42);
   --lv-wa-user-fg: #f5f2ea;
-  --lv-wa-ai-bg: rgba(18, 30, 56, 0.78);
-  --lv-wa-pattern: rgba(201, 162, 75, 0.045);
+  --lv-wa-ai-bg: linear-gradient(160deg, rgba(20, 34, 62, 0.92), rgba(14, 24, 46, 0.94));
+  --lv-wa-pattern: rgba(201, 162, 75, 0.04);
 
   --phoenix-body-bg: var(--lv-bg);
   --phoenix-emphasis-bg: var(--lv-surface-solid);
-  --phoenix-tertiary-bg: rgba(24, 39, 70, 0.7);
+  --phoenix-tertiary-bg: rgba(24, 39, 70, 0.76);
   --phoenix-border-color: var(--lv-border-subtle);
 }
 
@@ -49,11 +50,11 @@
   --lv-bg-ambient: radial-gradient(circle at 14% 12%, rgba(24, 42, 74, 0.08) 0%, transparent 46%),
     radial-gradient(circle at 86% 88%, rgba(158, 118, 35, 0.1) 0%, transparent 42%);
   /* 30% Superficies Glass Marfil */
-  --lv-surface: rgba(255, 255, 255, 0.74);
+  --lv-surface: linear-gradient(155deg, rgba(255, 255, 255, 0.92) 0%, rgba(248, 244, 236, 0.88) 100%);
   --lv-surface-solid: #ffffff;
-  --lv-surface-elevated: rgba(244, 240, 232, 0.84);
-  --lv-glass: rgba(255, 255, 255, 0.76);
-  --lv-glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.88);
+  --lv-surface-elevated: rgba(244, 240, 231, 0.9);
+  --lv-glass: rgba(255, 255, 255, 0.82);
+  --lv-glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.95);
   /* 10% Acento Azul Tinta Judicial */
   --lv-accent: #182a4a;
   --lv-accent-hover: #243f6e;
@@ -62,22 +63,23 @@
   /* Tipografía y Bordes */
   --lv-text: #162133;
   --lv-text-muted: #536075;
-  --lv-border: rgba(24, 42, 74, 0.15);
+  --lv-border: rgba(24, 42, 74, 0.16);
   --lv-border-subtle: rgba(24, 42, 74, 0.11);
-  --lv-shadow: 0 10px 28px rgba(24, 42, 74, 0.08);
+  --lv-shadow: 0 8px 24px rgba(24, 42, 74, 0.08);
   /* Semánticos Jurídicos */
   --lv-emerald: #177852;
   --lv-crimson: #b32d3d;
-  /* Burbujas WhatsApp Glass */
-  --lv-wa-user-bg: rgba(24, 42, 74, 0.92);
+  --lv-cyan-wave: #0284c7;
+  /* Burbujas WhatsApp */
+  --lv-wa-user-bg: linear-gradient(145deg, #1b3158, #142442);
   --lv-wa-user-border: rgba(24, 42, 74, 0.35);
   --lv-wa-user-fg: #ffffff;
-  --lv-wa-ai-bg: rgba(255, 255, 255, 0.84);
-  --lv-wa-pattern: rgba(24, 42, 74, 0.04);
+  --lv-wa-ai-bg: linear-gradient(160deg, rgba(255, 255, 255, 0.96), rgba(248, 245, 238, 0.94));
+  --lv-wa-pattern: rgba(24, 42, 74, 0.035);
 
   --phoenix-body-bg: var(--lv-bg);
   --phoenix-emphasis-bg: #ffffff;
-  --phoenix-tertiary-bg: rgba(244, 240, 232, 0.8);
+  --phoenix-tertiary-bg: rgba(244, 240, 232, 0.88);
   --phoenix-border-color: var(--lv-border-subtle);
 }
 
@@ -100,7 +102,7 @@ body {
 }
 
 /* ============================================================================
-   Transición Institucional de Mazo Jurídico hacia las 4 Esquinas
+   Transición 60 FPS GPU-Only de Mazo Jurídico hacia las 4 Esquinas
    ============================================================================ */
 ::view-transition-old(root),
 ::view-transition-new(root) {
@@ -114,37 +116,20 @@ body {
 
 ::view-transition-new(root) {
   z-index: 9998;
-  animation: lvGavelBurstToCorners 0.85s cubic-bezier(0.16, 1, 0.3, 1) both;
+  will-change: clip-path;
+  animation: lvGavelBurst60fps 0.48s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 ::view-transition-group(lv-gavel) {
   z-index: 10005;
 }
 
-@keyframes lvGavelBurstToCorners {
+@keyframes lvGavelBurst60fps {
   0% {
-    clip-path: polygon(
-      50% 50%, 50% 50%, 50% 50%, 50% 50%,
-      50% 50%, 50% 50%, 50% 50%, 50% 50%
-    );
-  }
-  30% {
-    clip-path: polygon(
-      50% 18%, 74% 26%, 82% 50%, 74% 74%,
-      50% 82%, 26% 74%, 18% 50%, 26% 26%
-    );
-  }
-  68% {
-    clip-path: polygon(
-      50% -12%, 104% -4%, 112% 50%, 104% 104%,
-      50% 112%, -4% 104%, -12% 50%, -4% -4%
-    );
+    clip-path: circle(0% at 50% 50%);
   }
   100% {
-    clip-path: polygon(
-      50% -40%, 140% -40%, 140% 50%, 140% 140%,
-      50% 140%, -40% 140%, -40% 50%, -40% -40%
-    );
+    clip-path: circle(145% at 50% 50%);
   }
 }
 
@@ -156,87 +141,87 @@ body {
   display: grid;
   place-items: center;
   view-transition-name: lv-gavel;
+  contain: layout style;
 }
 
 .lv-gavel-crest {
   position: relative;
-  width: 140px;
-  height: 120px;
+  width: 128px;
+  height: 112px;
   display: grid;
   place-items: center;
   border-radius: 999px;
-  background: radial-gradient(circle, rgba(201, 162, 75, 0.24) 0%, rgba(11, 17, 29, 0.55) 64%, transparent 74%);
-  animation: lvGavelCrestFade 1.05s ease forwards;
+  background: radial-gradient(circle, rgba(201, 162, 75, 0.25) 0%, rgba(11, 17, 29, 0.52) 62%, transparent 74%);
+  will-change: transform, opacity;
+  animation: lvGavelCrestFade 0.62s ease forwards;
 }
 
 .lv-gavel-svg {
-  width: 124px;
-  height: 106px;
+  width: 112px;
+  height: 96px;
   overflow: visible;
-  filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.45));
 }
 
 .lv-gavel-hammer {
   transform-origin: 96px 58px;
-  animation: lvGavelSlam 0.36s cubic-bezier(0.2, 0.9, 0.25, 1) forwards;
+  will-change: transform;
+  animation: lvGavelSlam 0.24s cubic-bezier(0.2, 0.9, 0.25, 1) forwards;
 }
 
 @keyframes lvGavelSlam {
   0% {
-    transform: rotate(32deg) translateY(-22px) scale(1.1);
+    transform: rotate(30deg) translate3d(0, -18px, 0) scale(1.08);
   }
-  58% {
-    transform: rotate(-18deg) translateY(15px) scale(1);
-  }
-  78% {
-    transform: rotate(-11deg) translateY(9px) scale(1.02);
+  65% {
+    transform: rotate(-16deg) translate3d(0, 14px, 0) scale(1);
   }
   100% {
-    transform: rotate(-14deg) translateY(12px) scale(1);
+    transform: rotate(-14deg) translate3d(0, 12px, 0) scale(1);
   }
 }
 
 @keyframes lvGavelCrestFade {
-  0%, 72% {
+  0%, 66% {
     opacity: 1;
-    transform: scale(1);
+    transform: scale(1) translateZ(0);
   }
   100% {
     opacity: 0;
-    transform: scale(0.92);
+    transform: scale(0.92) translateZ(0);
   }
 }
 
 .lv-gavel-impact-flash {
   position: fixed;
-  width: 160px;
-  height: 160px;
+  width: 140px;
+  height: 140px;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(201, 162, 75, 0.72) 0%, rgba(201, 162, 75, 0.16) 45%, transparent 72%);
+  background: radial-gradient(circle, rgba(201, 162, 75, 0.65) 0%, rgba(201, 162, 75, 0.14) 48%, transparent 72%);
   opacity: 0;
-  animation: lvGavelFlash 0.65s 0.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  will-change: transform, opacity;
+  animation: lvGavelFlash 0.44s 0.13s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
 @keyframes lvGavelFlash {
-  0% { opacity: 0.95; transform: scale(0.35); }
-  100% { opacity: 0; transform: scale(3.2); }
+  0% { opacity: 0.9; transform: scale(0.35) translateZ(0); }
+  100% { opacity: 0; transform: scale(3) translateZ(0); }
 }
 
 .lv-gavel-corner-wave {
   position: fixed;
-  width: 24vmax;
-  height: 24vmax;
-  border-radius: 28%;
-  border: 3px solid rgba(201, 162, 75, 0.78);
-  box-shadow: 0 0 36px rgba(201, 162, 75, 0.35), inset 0 0 28px rgba(24, 42, 74, 0.28);
+  width: 22vmax;
+  height: 22vmax;
+  border-radius: 26%;
+  border: 2.5px solid rgba(201, 162, 75, 0.78);
   opacity: 0;
-  animation: lvCornerWaveOut 0.85s 0.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  will-change: transform, opacity;
+  animation: lvCornerWaveOut 0.52s 0.13s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
 .lv-gavel-corner-wave.wave-2 {
-  border-color: rgba(24, 42, 74, 0.62);
+  border-color: rgba(44, 78, 134, 0.68);
   border-width: 2px;
-  animation-delay: 0.3s;
+  animation-delay: 0.19s;
 }
 
 .lv-gavel-stage.to-light .lv-gavel-corner-wave.wave-2 {
@@ -245,42 +230,45 @@ body {
 
 @keyframes lvCornerWaveOut {
   0% {
-    opacity: 0.95;
-    transform: scale(0.25) rotate(45deg);
+    opacity: 0.92;
+    transform: scale(0.28) rotate(45deg) translateZ(0);
   }
   100% {
     opacity: 0;
-    transform: scale(6.4) rotate(0deg);
+    transform: scale(6.2) rotate(0deg) translateZ(0);
   }
 }
 
 /* ============================================================================
-   Superficies Glass Universales + Fix de Selectores y Animaciones
+   Superficies Glass Optimizadas (GPU Compositor Friendly) + Controles
    ============================================================================ */
 .card,
-.modal-content,
 .list-group-item,
 .dropdown-menu {
   background: var(--lv-surface) !important;
-  backdrop-filter: blur(18px) saturate(145%);
-  -webkit-backdrop-filter: blur(18px) saturate(145%);
   border: 1px solid var(--lv-border-subtle) !important;
   box-shadow: var(--lv-shadow), var(--lv-glass-highlight) !important;
   color: var(--lv-text) !important;
   border-radius: 16px !important;
-  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.22s ease, background-color 0.22s ease;
+  transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.18s ease;
+}
+
+.modal-content {
+  background: var(--lv-glass) !important;
+  backdrop-filter: blur(14px) saturate(140%);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+  border: 1px solid var(--lv-border) !important;
+  box-shadow: var(--lv-shadow), var(--lv-glass-highlight) !important;
+  color: var(--lv-text) !important;
+  border-radius: 18px !important;
 }
 
 .bg-body-emphasis {
   background: var(--lv-surface) !important;
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
 }
 
 .bg-body-tertiary {
   background: var(--lv-surface-elevated) !important;
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
 }
 
 .form-select {
@@ -288,9 +276,11 @@ body {
   -moz-appearance: none !important;
   appearance: none !important;
   white-space: nowrap !important;
+  height: 32px;
+  line-height: 1.25 !important;
   background-position: right 0.6rem center !important;
   background-size: 9px 11px !important;
-  padding: 0.3rem 1.9rem 0.3rem 0.7rem !important;
+  padding: 0.25rem 1.85rem 0.25rem 0.65rem !important;
   min-width: max-content;
   background-color: var(--lv-surface-elevated) !important;
   border-color: var(--lv-border-subtle) !important;
@@ -308,11 +298,11 @@ body {
 .form-control:focus,
 .form-select:focus {
   border-color: var(--lv-accent) !important;
-  box-shadow: 0 0 0 0.2rem var(--lv-accent-soft) !important;
+  box-shadow: 0 0 0 0.18rem var(--lv-accent-soft) !important;
 }
 
 .btn {
-  transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+  transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.16s ease, box-shadow 0.16s ease;
   border-radius: 10px;
 }
 
@@ -326,13 +316,11 @@ body {
   background-color: var(--lv-accent-hover) !important;
   border-color: var(--lv-accent-hover) !important;
   transform: translateY(-1px);
-  box-shadow: 0 6px 18px var(--lv-accent-soft);
+  box-shadow: 0 6px 16px var(--lv-accent-soft);
 }
 
 .btn-phoenix-secondary {
   background: var(--lv-surface-elevated) !important;
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
   border: 1px solid var(--lv-border-subtle) !important;
   color: var(--lv-text) !important;
 }
@@ -382,7 +370,6 @@ body {
   gap: 10px;
   background-color: var(--lv-bg);
   background-image: var(--lv-bg-ambient);
-  background-attachment: fixed;
 }
 
 .lv-floating-navbar {
@@ -390,13 +377,13 @@ body {
   flex-shrink: 0;
   border-radius: 18px;
   background: var(--lv-glass) !important;
-  backdrop-filter: blur(22px) saturate(160%);
-  -webkit-backdrop-filter: blur(22px) saturate(160%);
+  backdrop-filter: blur(14px) saturate(145%);
+  -webkit-backdrop-filter: blur(14px) saturate(145%);
   border: 1px solid var(--lv-border);
   box-shadow: var(--lv-shadow), var(--lv-glass-highlight);
   padding: 9px 1.2%;
-  z-index: 1040;
-  transition: background-color 0.25s ease, border-color 0.25s ease;
+  z-index: 1045;
+  transform: translateZ(0);
 }
 
 .lv-body-grid {
@@ -415,12 +402,13 @@ body {
   max-width: 268px;
   border-radius: 18px;
   background: var(--lv-glass) !important;
-  backdrop-filter: blur(20px) saturate(150%);
-  -webkit-backdrop-filter: blur(20px) saturate(150%);
+  backdrop-filter: blur(14px) saturate(140%);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
   border: 1px solid var(--lv-border);
   box-shadow: var(--lv-shadow), var(--lv-glass-highlight);
   overflow-y: auto;
-  transition: width 0.24s cubic-bezier(0.22, 1, 0.36, 1), min-width 0.24s cubic-bezier(0.22, 1, 0.36, 1), transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform, width;
+  transition: width 0.2s cubic-bezier(0.22, 1, 0.36, 1), min-width 0.2s cubic-bezier(0.22, 1, 0.36, 1), transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .lv-floating-sidebar.collapsed {
@@ -428,18 +416,16 @@ body {
   min-width: 72px;
 }
 
-.lv-sidebar-backdrop {
+.lv-sidebar-backdrop,
+.lv-popover-backdrop {
   position: fixed;
   inset: 0;
-  background: rgba(6, 10, 20, 0.52);
-  backdrop-filter: blur(4px);
-  z-index: 1045;
-  animation: fadeIn 0.18s ease;
+  background: rgba(6, 10, 20, 0.38);
+  z-index: 1042;
 }
 
-@keyframes fadeIn {
-  from { opacity: 0; }
-  to { opacity: 1; }
+.lv-popover-backdrop {
+  background: transparent;
 }
 
 .lv-main-scroll {
@@ -451,6 +437,7 @@ body {
   overflow-x: hidden;
   padding-right: 4px;
   scroll-behavior: smooth;
+  contain: layout style;
 }
 
 .lv-floating-drawer {
@@ -459,43 +446,605 @@ body {
   max-width: 340px;
   border-radius: 18px;
   background: var(--lv-glass) !important;
-  backdrop-filter: blur(22px) saturate(155%);
-  -webkit-backdrop-filter: blur(22px) saturate(155%);
+  backdrop-filter: blur(14px) saturate(145%);
+  -webkit-backdrop-filter: blur(14px) saturate(145%);
   border: 1px solid var(--lv-border);
   box-shadow: var(--lv-shadow), var(--lv-glass-highlight);
   overflow-y: auto;
-  animation: panelEnter 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+  animation: panelEnter 0.2s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .lv-view-animate {
-  animation: panelEnter 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+  animation: panelEnter 0.22s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 @keyframes panelEnter {
   from {
     opacity: 0;
-    transform: translateY(10px) scale(0.992);
+    transform: translate3d(0, 8px, 0);
   }
   to {
     opacity: 1;
-    transform: translateY(0) scale(1);
+    transform: translate3d(0, 0, 0);
   }
 }
 
+/* ============================================================================
+   Glass Popovers en Navbar + Drop Menu Multi-Dispositivo (Estilo Extensión)
+   ============================================================================ */
+.lv-glass-popover {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 10px);
+  z-index: 1060;
+  border-radius: 16px;
+  background: rgba(11, 18, 35, 0.92);
+  backdrop-filter: blur(22px) saturate(165%);
+  -webkit-backdrop-filter: blur(22px) saturate(165%);
+  border: 1px solid var(--lv-border);
+  box-shadow: 0 20px 52px rgba(2, 6, 16, 0.62), var(--lv-glass-highlight);
+  animation: panelEnter 0.16s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+[data-bs-theme='light'] .lv-glass-popover {
+  background: rgba(255, 255, 255, 0.94);
+  box-shadow: 0 18px 44px rgba(24, 42, 74, 0.16), var(--lv-glass-highlight);
+}
+
+.lv-compact-popover {
+  min-width: 210px;
+}
+
+.lv-notif-popover {
+  width: min(320px, 90vw);
+}
+
+.lv-device-popover {
+  width: min(560px, 92vw);
+  max-height: 78dvh;
+  display: flex;
+  flex-direction: column;
+}
+
+.lv-popover-item {
+  width: 100%;
+  text-align: left;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--lv-text);
+  padding: 7px 11px;
+  border-radius: 10px;
+  font-size: 12px;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.lv-popover-item:hover {
+  background: var(--lv-accent-soft);
+}
+
+.lv-popover-item.active {
+  background: var(--lv-accent-soft);
+  border-color: var(--lv-accent);
+  color: var(--lv-accent);
+}
+
+.lv-device-scroll {
+  overflow-y: auto;
+  max-height: 290px;
+  padding-right: 4px;
+}
+
+.lv-device-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(112px, 1fr));
+  gap: 8px;
+}
+
+.lv-device-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 5px;
+  padding: 9px 7px;
+  border-radius: 12px;
+  border: 1px solid var(--lv-border-subtle);
+  background: var(--lv-surface-elevated);
+  color: var(--lv-text);
+  transition: transform 0.16s ease, border-color 0.16s ease, background-color 0.16s ease;
+}
+
+.lv-device-tile:hover {
+  transform: translateY(-2px);
+  border-color: var(--lv-accent);
+  background: var(--lv-accent-soft);
+}
+
+.lv-device-tile.active {
+  border-color: var(--lv-accent);
+  background: var(--lv-accent-soft);
+  box-shadow: 0 0 0 1px var(--lv-accent);
+}
+
+.lv-device-mini-frame {
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  border: 1.5px solid var(--lv-border);
+  display: grid;
+  place-items: center;
+  font-size: 13px;
+  color: var(--lv-accent);
+  background: rgba(0, 0, 0, 0.12);
+}
+
+.lv-device-mini-frame[data-shape='round'] {
+  border-radius: 50%;
+}
+
+.lv-device-tile-name {
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.lv-device-tile-size {
+  font-size: 10px;
+  color: var(--lv-text-muted);
+}
+
+/* ============================================================================
+   Simulador Central Multi-Dispositivo (Marco Realista + Auto-Scale)
+   ============================================================================ */
+app-device-simulator {
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.lv-sim-stage {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  overflow: hidden;
+  border-radius: 18px;
+  background: radial-gradient(circle at 50% 45%, rgba(28, 52, 96, 0.24) 0%, rgba(7, 11, 20, 0.42) 100%);
+  border: 1px solid var(--lv-border-subtle);
+  padding: 10px 14px;
+}
+
+.lv-sim-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 7px 12px;
+  border-radius: 14px;
+  background: var(--lv-glass);
+  border: 1px solid var(--lv-border);
+}
+
+.lv-sim-canvas {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  position: relative;
+}
+
+.lv-sim-scale-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.lv-device-bezel {
+  transform-origin: center center;
+  display: grid;
+  place-items: center;
+  position: relative;
+  background: linear-gradient(145deg, #273248, #121826);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55), inset 0 1px 2px rgba(255, 255, 255, 0.2);
+}
+
+.bezel-phone {
+  border-radius: 44px;
+  padding: 14px 12px;
+  border: 2px solid rgba(255, 255, 255, 0.16);
+}
+
+.phone-dynamic-island {
+  position: absolute;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 92px;
+  height: 20px;
+  border-radius: 999px;
+  background: #07090f;
+  z-index: 5;
+  pointer-events: none;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.bezel-tablet {
+  border-radius: 26px;
+  padding: 16px;
+  border: 2px solid rgba(255, 255, 255, 0.14);
+}
+
+.bezel-laptop {
+  border-radius: 18px 18px 8px 8px;
+  padding: 16px 18px 30px;
+  border: 2px solid rgba(255, 255, 255, 0.14);
+}
+
+.laptop-base-lip {
+  position: absolute;
+  bottom: 0;
+  left: -4%;
+  right: -4%;
+  height: 14px;
+  border-radius: 0 0 14px 14px;
+  background: linear-gradient(180deg, #4b5568, #1f2736);
+}
+
+.bezel-watch-square {
+  border-radius: 56px;
+  padding: 19px;
+  background: linear-gradient(145deg, #d1d5db, #6b7280);
+  border: 2px solid rgba(255, 255, 255, 0.5);
+}
+
+.bezel-watch-round {
+  border-radius: 50%;
+  padding: 19px;
+  background: linear-gradient(145deg, #374151, #111827);
+  border: 3px solid #6b7280;
+}
+
+.watch-strap {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 58%;
+  height: 54px;
+  background: linear-gradient(90deg, #9a633b, #c08152, #9a633b);
+  z-index: -1;
+}
+
+.watch-strap.top { top: -48px; border-radius: 14px 14px 0 0; }
+.watch-strap.bottom { bottom: -48px; border-radius: 0 0 14px 14px; }
+.watch-strap.round-top { top: -44px; background: linear-gradient(90deg, #111827, #1f2937, #111827); border-radius: 16px 16px 0 0; }
+.watch-strap.round-bottom { bottom: -44px; background: linear-gradient(90deg, #111827, #1f2937, #111827); border-radius: 0 0 16px 16px; }
+
+.watch-crown-square {
+  position: absolute;
+  right: -10px;
+  top: 26%;
+  width: 10px;
+  height: 44px;
+  border-radius: 0 6px 6px 0;
+  background: linear-gradient(180deg, #9ca3af, #e5e7eb, #6b7280);
+}
+
+.watch-crown-round {
+  position: absolute;
+  right: -8px;
+  width: 12px;
+  height: 22px;
+  border-radius: 4px;
+  background: #374151;
+}
+.watch-crown-round.top { top: 24%; transform: rotate(-20deg); }
+.watch-crown-round.bottom { bottom: 24%; transform: rotate(20deg); }
+
+.lv-device-screen {
+  overflow: hidden;
+  background: #070b14;
+  border-radius: 32px;
+}
+
+.bezel-tablet .lv-device-screen { border-radius: 14px; }
+.bezel-laptop .lv-device-screen { border-radius: 8px; }
+.bezel-watch-square .lv-device-screen { border-radius: 40px; }
+.lv-device-screen.round-screen { border-radius: 50% !important; }
+
+.lv-device-iframe {
+  border: 0;
+  display: block;
+}
+
+/* ============================================================================
+   Smartwatch Voice Bot Face (OLED Minimalista Estilo Imagen 2)
+   ============================================================================ */
+.lv-watch-shell {
+  width: 100%;
+  height: 100dvh;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  background: #04070d;
+  display: flex;
+}
+
+.lv-watch-shell app-watch-bot {
+  width: 100%;
+  height: 100%;
+  display: flex;
+}
+
+.lv-watch-face {
+  width: 100%;
+  height: 100%;
+  padding: 7% 6% 5%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  background: radial-gradient(circle at 50% 35%, #111b2e 0%, #05080f 72%, #020306 100%);
+  color: #f4f6fa;
+  overflow: hidden;
+  text-align: center;
+}
+
+.lv-watch-face.watch-round {
+  border-radius: 50%;
+  padding: 9% 11% 7%;
+}
+
+.lv-watch-face.watch-light {
+  background: radial-gradient(circle at 50% 35%, #ffffff 0%, #f1ede3 75%, #e5dfd2 100%);
+  color: #162133;
+}
+
+.lv-watch-center-stage {
+  flex: 1;
+  width: 100%;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-evenly;
+}
+
+.lv-watch-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 9px;
+  border-radius: 999px;
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  background: rgba(56, 189, 248, 0.12);
+  border: 1px solid rgba(56, 189, 248, 0.3);
+  color: var(--lv-cyan-wave);
+}
+
+.lv-watch-bot-trigger {
+  position: relative;
+  width: clamp(72px, 40vw, 108px);
+  height: clamp(72px, 40vw, 108px);
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  will-change: transform;
+  animation: bot-float 3.8s ease-in-out infinite;
+}
+
+.lv-watch-bot-trigger:active {
+  transform: scale(0.94);
+}
+
+.lv-watch-ring {
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  border: 2px solid rgba(201, 162, 75, 0.35);
+  transition: transform 0.25s ease, border-color 0.25s ease;
+}
+
+.lv-watch-bot-trigger.is-listening .lv-watch-ring {
+  border-color: var(--lv-crimson);
+  animation: micPulse 1.1s infinite;
+}
+
+.lv-watch-bot-trigger.is-speaking .lv-watch-ring {
+  border-color: var(--lv-cyan-wave);
+  box-shadow: 0 0 18px rgba(56, 189, 248, 0.45);
+}
+
+.lv-watch-bot-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.55));
+}
+
+.lv-watch-title {
+  font-size: clamp(10.5px, 4.3vw, 13px);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+}
+
+.lv-watch-wave-wrap {
+  width: 84%;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0.72;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.lv-watch-wave-wrap.active {
+  opacity: 1;
+}
+
+.lv-watch-wave-svg {
+  width: 100%;
+  height: 100%;
+  transform-origin: center;
+  animation: lvWaveIdle 2.6s ease-in-out infinite;
+}
+
+.lv-watch-wave-wrap.active .lv-watch-wave-svg {
+  animation: lvWaveActive 0.62s ease-in-out infinite;
+}
+
+.lv-wave-path {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.lv-wave-path.wave-glow {
+  stroke: rgba(56, 189, 248, 0.4);
+  stroke-width: 5;
+}
+
+.lv-wave-path.wave-core {
+  stroke: var(--lv-cyan-wave);
+  stroke-width: 2;
+}
+
+@keyframes lvWaveIdle {
+  0%, 100% { transform: scaleY(0.45); }
+  50% { transform: scaleY(0.75); }
+}
+
+@keyframes lvWaveActive {
+  0%, 100% { transform: scaleY(0.65); }
+  50% { transform: scaleY(1.22); }
+}
+
+.lv-watch-dots {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding-top: 4px;
+}
+
+.lv-watch-dot {
+  width: 7px;
+  height: 7px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: rgba(148, 163, 184, 0.42);
+  transition: transform 0.16s ease, background-color 0.16s ease;
+}
+
+.lv-watch-dot.active {
+  background: #ffffff;
+  transform: scale(1.25);
+}
+
+.lv-watch-face.watch-light .lv-watch-dot.active {
+  background: var(--lv-accent);
+}
+
+.lv-watch-card-stage {
+  flex: 1;
+  width: 92%;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  text-align: left;
+  padding: 4px 0;
+}
+
+.lv-watch-scroll-text {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  font-size: 11px;
+  line-height: 1.4;
+  padding-right: 2px;
+}
+
+.lv-watch-q {
+  font-weight: 700;
+  color: var(--lv-accent);
+  font-size: 10.5px;
+  margin-bottom: 3px;
+}
+
+.lv-watch-src {
+  font-size: 9.5px;
+  opacity: 0.85;
+}
+
+.lv-watch-mini-btn,
+.lv-watch-action-pill,
+.lv-watch-quick-btn {
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(255, 255, 255, 0.08);
+  color: inherit;
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 600;
+  padding: 3px 9px;
+}
+
+.lv-watch-action-pill {
+  width: 100%;
+  text-align: center;
+  background: var(--lv-accent-soft);
+  border-color: var(--lv-accent);
+  padding: 5px 8px;
+}
+
+.lv-watch-quick-btn {
+  text-align: left;
+  border-radius: 10px;
+  padding: 5px 8px;
+}
+
+.lv-watch-input {
+  flex: 1;
+  min-width: 0;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.08);
+  color: inherit;
+  border-radius: 999px;
+  font-size: 10.5px;
+  padding: 3px 9px;
+  outline: none;
+}
+
+/* ============================================================================
+   Sidebar Navigation & Badges
+   ============================================================================ */
 .lv-floating-sidebar .nav-link {
   color: var(--lv-text-muted);
   font-weight: 600;
   font-size: 13.5px;
   padding: 9px 13px;
   border-radius: 11px;
-  transition: all 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: transform 0.16s ease, background-color 0.16s ease, color 0.16s ease;
   border-left: 3px solid transparent;
 }
 
 .lv-floating-sidebar .nav-link:hover {
   color: var(--lv-text);
   background: var(--lv-accent-soft);
-  transform: translateX(3px);
+  transform: translate3d(3px, 0, 0);
 }
 
 .lv-floating-sidebar .nav-link.active {
@@ -524,7 +1073,6 @@ body {
   font-weight: 700;
   letter-spacing: 0.04em;
   background: rgba(30, 156, 108, 0.14);
-  backdrop-filter: blur(8px);
   color: var(--lv-emerald);
   border: 1px solid rgba(30, 156, 108, 0.32);
 }
@@ -544,11 +1092,11 @@ body {
 }
 
 .phoenix-kpi-card {
-  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.22s ease, box-shadow 0.22s ease;
+  transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.18s ease;
 }
 
 .phoenix-kpi-card:hover {
-  transform: translateY(-3px);
+  transform: translate3d(0, -3px, 0);
   border-color: var(--lv-accent) !important;
 }
 
@@ -565,12 +1113,10 @@ body {
 }
 
 /* ============================================================================
-   Asistente 3D Reactivo (Sidebar + Escenario de Chat + Smartwatch)
+   Asistente 3D Reactivo (Sidebar + Chat)
    ============================================================================ */
 .bot-3d-card {
   background: var(--lv-surface-elevated);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
   border: 1px solid var(--lv-border);
   box-shadow: var(--lv-glass-highlight);
   border-radius: 14px;
@@ -583,16 +1129,15 @@ body {
   margin: 0 auto;
   display: grid;
   place-items: center;
-  transform-style: preserve-3d;
+  will-change: transform;
   animation: bot-float 4.2s ease-in-out infinite;
-  filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.28));
+  filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.28));
 }
 
 .bot-3d-orb img {
   width: 100%;
   height: 100%;
   object-fit: contain;
-  transition: transform 0.25s ease;
 }
 
 .bot-3d-orb.mood-thinking img {
@@ -604,8 +1149,8 @@ body {
 }
 
 @keyframes bot-float {
-  0%, 100% { transform: translateY(0) rotateY(-4deg); }
-  50% { transform: translateY(-4px) rotateY(4deg); }
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(0, -4px, 0); }
 }
 
 @keyframes bot-think-tilt {
@@ -614,7 +1159,7 @@ body {
 }
 
 /* ============================================================================
-   Chat WhatsApp Glass + Voz + Modo Smartwatch
+   Chat WhatsApp Glass + Voz
    ============================================================================ */
 .wa-chat-shell {
   width: 100%;
@@ -625,9 +1170,7 @@ body {
   border-radius: 18px;
   overflow: hidden;
   border: 1px solid var(--lv-border);
-  background: var(--lv-glass);
-  backdrop-filter: blur(20px) saturate(150%);
-  -webkit-backdrop-filter: blur(20px) saturate(150%);
+  background: var(--lv-surface);
   box-shadow: var(--lv-shadow), var(--lv-glass-highlight);
   position: relative;
 }
@@ -636,8 +1179,7 @@ body {
   content: 'Suelta el PDF, DOCX o TXT aquí para analizarlo localmente';
   position: absolute;
   inset: 0;
-  background: rgba(11, 17, 29, 0.86);
-  backdrop-filter: blur(10px);
+  background: rgba(11, 17, 29, 0.88);
   color: var(--lv-accent);
   font-size: 16px;
   font-weight: 700;
@@ -664,17 +1206,17 @@ body {
   display: flex;
   flex-direction: column;
   max-width: 82%;
-  animation: bubbleIn 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+  animation: bubbleIn 0.2s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 @keyframes bubbleIn {
   from {
     opacity: 0;
-    transform: translateY(7px) scale(0.985);
+    transform: translate3d(0, 6px, 0);
   }
   to {
     opacity: 1;
-    transform: translateY(0) scale(1);
+    transform: translate3d(0, 0, 0);
   }
 }
 
@@ -690,8 +1232,6 @@ body {
 
 .wa-bubble-user {
   background: var(--lv-wa-user-bg);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
   color: var(--lv-wa-user-fg);
   padding: 11px 15px;
   border-radius: 16px 16px 4px 16px;
@@ -703,8 +1243,6 @@ body {
 
 .wa-bubble-ai {
   background: var(--lv-wa-ai-bg);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
   color: var(--lv-text);
   padding: 13px 16px;
   border-radius: 16px 16px 16px 4px;
@@ -745,21 +1283,20 @@ body {
 
 .quick-chip {
   background: var(--lv-surface-elevated);
-  backdrop-filter: blur(10px);
   border: 1px solid var(--lv-border-subtle);
   color: var(--lv-text);
   border-radius: 999px;
   padding: 6px 14px;
   font-size: 12.5px;
   font-weight: 500;
-  transition: all 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: transform 0.16s ease, border-color 0.16s ease, background-color 0.16s ease;
   text-align: left;
 }
 
 .quick-chip:hover {
   border-color: var(--lv-accent);
   background: var(--lv-accent-soft);
-  transform: translateY(-2px);
+  transform: translate3d(0, -2px, 0);
 }
 
 .quick-chip.chip-alert {
@@ -773,7 +1310,6 @@ body {
 
 .tool-trace-pill {
   background: var(--lv-surface-elevated);
-  backdrop-filter: blur(10px);
   border: 1px solid var(--lv-border-subtle);
   border-radius: 10px;
   font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
@@ -903,24 +1439,23 @@ body {
   .lv-floating-navbar {
     padding: 8px 2.2%;
   }
-  /* Drawer Off-Canvas Glass para Tablets y Móviles sin aplastar contenido */
   .lv-floating-sidebar {
     position: fixed;
-    top: 76px;
+    top: 74px;
     left: 2.5%;
     bottom: 12px;
     width: 72%;
     max-width: 295px;
     min-width: 0;
     z-index: 1050;
-    transform: translateX(-115%);
+    transform: translate3d(-115%, 0, 0);
   }
   .lv-floating-sidebar.mobile-open {
-    transform: translateX(0);
+    transform: translate3d(0, 0, 0);
   }
   .lv-floating-drawer {
     position: fixed;
-    top: 76px;
+    top: 74px;
     right: 2.5%;
     bottom: 12px;
     width: 82%;
@@ -929,8 +1464,8 @@ body {
     z-index: 1050;
   }
   .wa-chat-shell {
-    height: calc(100dvh - 150px);
-    min-height: 380px;
+    height: calc(100dvh - 148px);
+    min-height: 360px;
   }
   .wa-row {
     max-width: 90%;
@@ -939,12 +1474,12 @@ body {
 
 @media (max-width: 767.98px) {
   .lv-viewport-shell {
-    padding: 6px 2% calc(64px + env(safe-area-inset-bottom));
+    padding: 6px 2.2% calc(64px + env(safe-area-inset-bottom));
     gap: 8px;
   }
   .lv-floating-sidebar,
   .lv-floating-drawer {
-    top: 66px;
+    top: 64px;
     bottom: 70px;
     width: 88%;
   }
@@ -960,8 +1495,8 @@ body {
     padding: 6px 2%;
     border-radius: 16px;
     background: var(--lv-glass);
-    backdrop-filter: blur(22px) saturate(160%);
-    -webkit-backdrop-filter: blur(22px) saturate(160%);
+    backdrop-filter: blur(16px) saturate(150%);
+    -webkit-backdrop-filter: blur(16px) saturate(150%);
     border: 1px solid var(--lv-border);
     box-shadow: var(--lv-shadow), var(--lv-glass-highlight);
     z-index: 1044;
@@ -985,63 +1520,14 @@ body {
     background: var(--lv-accent-soft);
   }
   .wa-chat-shell {
-    height: calc(100dvh - 210px);
-    min-height: 360px;
+    height: calc(100dvh - 196px);
+    min-height: 320px;
   }
   .wa-row {
-    max-width: 95%;
+    max-width: 96%;
   }
-}
-
-/* ============================================================================
-   Modo Smartwatch (<= 320px o <= 360x430): SOLO Bot 3D + Chat Consulta Rápida
-   ============================================================================ */
-.lv-watch-shell {
-  width: 100%;
-  height: 100dvh;
-  padding: 3%;
-  display: flex;
-  flex-direction: column;
-  background-color: var(--lv-bg);
-  background-image: var(--lv-bg-ambient);
-  overflow: hidden;
-}
-
-.lv-watch-shell app-bibliotecario {
-  flex: 1;
-  min-height: 0;
-  display: flex;
-  flex-direction: column;
-  width: 100%;
-}
-
-.wa-chat-shell.watch-mode {
-  height: 100% !important;
-  min-height: 0 !important;
-  width: 100% !important;
-  border-radius: 22px;
-}
-
-.wa-chat-shell.watch-mode .wa-feed {
-  padding: 6px 4%;
-  gap: 8px;
-}
-
-.wa-chat-shell.watch-mode .wa-row {
-  max-width: 96%;
-}
-
-.wa-chat-shell.watch-mode .wa-bubble-user,
-.wa-chat-shell.watch-mode .wa-bubble-ai {
-  padding: 7px 10px;
-  font-size: 12px;
-  line-height: 1.4;
-  border-radius: 14px;
-}
-
-.wa-chat-shell.watch-mode .quick-chip {
-  padding: 5px 9px;
-  font-size: 11px;
-  width: 100%;
-  text-align: center;
+  .lv-device-popover {
+    right: -12px;
+    width: 94vw;
+  }
 }

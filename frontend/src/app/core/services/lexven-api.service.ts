@@ -74,18 +74,18 @@ export class LexvenApiService {
       startViewTransition?: (cb: () => void) => { finished: Promise<void> };
     };
 
-    // Sincronizar la onda expansiva hacia las 4 esquinas justo cuando el mazo golpea el estrado
+    // Sincronizar transición GPU a 60fps justo al impacto del mazo (140ms)
     this.gavelImpactTimer = setTimeout(() => {
       if (typeof doc.startViewTransition === 'function') {
         const vt = doc.startViewTransition(() => apply());
         vt.finished.finally(() => {
-          this.gavelCleanupTimer = setTimeout(() => this.themeGavel.set(null), 160);
+          this.gavelCleanupTimer = setTimeout(() => this.themeGavel.set(null), 90);
         });
       } else {
         apply();
-        this.gavelCleanupTimer = setTimeout(() => this.themeGavel.set(null), 820);
+        this.gavelCleanupTimer = setTimeout(() => this.themeGavel.set(null), 520);
       }
-    }, 220);
+    }, 140);
   }
 
   async getHealth(): Promise<HealthResponse> {

@@ -274,3 +274,189 @@ export interface DashboardMetrics {
   recent_cases: JudicialCase[];
   lfm3: HealthResponse['lfm3'];
 }
+
+export type DeviceCategory = 'Todas' | 'Smartwatch' | 'iOS' | 'Android' | 'Tablet' | 'Laptop';
+
+export interface DevicePreset {
+  id: string;
+  name: string;
+  category: Exclude<DeviceCategory, 'Todas'> | 'Desktop';
+  osLabel: string;
+  width: number;
+  height: number;
+  favorite?: boolean;
+  isWatch?: boolean;
+  shape?: 'round' | 'square' | 'phone' | 'tablet' | 'laptop';
+  icon: string;
+}
+
+export const DEVICE_PRESETS: DevicePreset[] = [
+  {
+    id: 'desktop',
+    name: 'Escritorio Completo (100%)',
+    category: 'Desktop',
+    osLabel: 'PC · Fluido',
+    width: 0,
+    height: 0,
+    shape: 'laptop',
+    icon: 'fa-desktop',
+  },
+  {
+    id: 'iphone-15-pro-max',
+    name: 'iPhone 15 Pro Max',
+    category: 'iOS',
+    osLabel: 'iOS 18',
+    width: 430,
+    height: 932,
+    favorite: true,
+    shape: 'phone',
+    icon: 'fa-mobile-screen-button',
+  },
+  {
+    id: 'galaxy-s24',
+    name: 'Samsung Galaxy S24',
+    category: 'Android',
+    osLabel: 'Android 15',
+    width: 360,
+    height: 780,
+    favorite: true,
+    shape: 'phone',
+    icon: 'fa-mobile-screen',
+  },
+  {
+    id: 'ipad-mini',
+    name: 'iPad Mini',
+    category: 'Tablet',
+    osLabel: 'iPadOS',
+    width: 768,
+    height: 1024,
+    favorite: true,
+    shape: 'tablet',
+    icon: 'fa-tablet-screen-button',
+  },
+  {
+    id: 'dell-latitude',
+    name: 'Dell Latitude 14"',
+    category: 'Laptop',
+    osLabel: 'Windows / Canaima',
+    width: 1366,
+    height: 768,
+    favorite: true,
+    shape: 'laptop',
+    icon: 'fa-laptop',
+  },
+  {
+    id: 'galaxy-watch-round',
+    name: 'Smartwatch Circular AMOLED',
+    category: 'Smartwatch',
+    osLabel: 'Wear OS',
+    width: 280,
+    height: 280,
+    favorite: true,
+    isWatch: true,
+    shape: 'round',
+    icon: 'fa-clock',
+  },
+  {
+    id: 'apple-watch-9',
+    name: 'Apple Watch Series 9',
+    category: 'Smartwatch',
+    osLabel: 'watchOS',
+    width: 242,
+    height: 294,
+    favorite: true,
+    isWatch: true,
+    shape: 'square',
+    icon: 'fa-clock',
+  },
+  {
+    id: 'iphone-15',
+    name: 'iPhone 15 / 14',
+    category: 'iOS',
+    osLabel: 'iOS 18',
+    width: 390,
+    height: 844,
+    shape: 'phone',
+    icon: 'fa-mobile-screen-button',
+  },
+  {
+    id: 'iphone-se',
+    name: 'iPhone SE',
+    category: 'iOS',
+    osLabel: 'iOS',
+    width: 375,
+    height: 667,
+    shape: 'phone',
+    icon: 'fa-mobile-screen-button',
+  },
+  {
+    id: 'galaxy-s24-ultra',
+    name: 'Galaxy S24 Ultra',
+    category: 'Android',
+    osLabel: 'Android 15',
+    width: 412,
+    height: 915,
+    shape: 'phone',
+    icon: 'fa-mobile-screen',
+  },
+  {
+    id: 'pixel-8',
+    name: 'Google Pixel 8',
+    category: 'Android',
+    osLabel: 'Android 15',
+    width: 412,
+    height: 915,
+    shape: 'phone',
+    icon: 'fa-mobile-screen',
+  },
+  {
+    id: 'xiaomi-13',
+    name: 'Xiaomi 13 Pro',
+    category: 'Android',
+    osLabel: 'HyperOS',
+    width: 393,
+    height: 851,
+    shape: 'phone',
+    icon: 'fa-mobile-screen',
+  },
+  {
+    id: 'galaxy-z-flip',
+    name: 'Galaxy Z Flip',
+    category: 'Android',
+    osLabel: 'Android',
+    width: 360,
+    height: 820,
+    shape: 'phone',
+    icon: 'fa-mobile-screen',
+  },
+  {
+    id: 'ipad-pro',
+    name: 'iPad Pro 11"',
+    category: 'Tablet',
+    osLabel: 'iPadOS',
+    width: 834,
+    height: 1194,
+    shape: 'tablet',
+    icon: 'fa-tablet-screen-button',
+  },
+  {
+    id: 'galaxy-tab-s9',
+    name: 'Samsung Tab S9',
+    category: 'Tablet',
+    osLabel: 'Android',
+    width: 800,
+    height: 1280,
+    shape: 'tablet',
+    icon: 'fa-tablet-screen-button',
+  },
+  {
+    id: 'macbook-16',
+    name: 'MacBook Pro 16"',
+    category: 'Laptop',
+    osLabel: 'macOS',
+    width: 1440,
+    height: 900,
+    shape: 'laptop',
+    icon: 'fa-laptop',
+  },
+];

@@ -1,8 +1,11 @@
-import { Component, OnDestroy, OnInit, inject, signal } from '@angular/core';
+import { Component, OnDestroy, OnInit, computed, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import {
   ActiveTab,
   CorpusBodySummary,
+  DEVICE_PRESETS,
+  DeviceCategory,
+  DevicePreset,
   JudicialRole,
   QuickCase,
   SampleDraft,
@@ -13,11 +16,13 @@ import { BibliotecarioComponent } from './features/bibliotecario.component';
 import { BovedaComponent } from './features/boveda.component';
 import { CorrectorComponent } from './features/corrector.component';
 import { DashboardComponent } from './features/dashboard.component';
+import { DeviceSimulatorComponent } from './features/device-simulator.component';
 import { ExpedientesComponent } from './features/expedientes.component';
 import { GovernanceModalComponent } from './features/governance-modal.component';
 import { LapsosComponent } from './features/lapsos.component';
 import { OcrScannerComponent } from './features/ocr-scanner.component';
 import { SyncFeedbackComponent } from './features/sync-feedback.component';
+import { WatchBotComponent } from './features/watch-bot.component';
 
 @Component({
   selector: 'app-root',
@@ -33,6 +38,8 @@ import { SyncFeedbackComponent } from './features/sync-feedback.component';
     OcrScannerComponent,
     SyncFeedbackComponent,
     GovernanceModalComponent,
+    WatchBotComponent,
+    DeviceSimulatorComponent,
   ],
   template: `
     @if (api.themeGavel(); as gavelMode) {
@@ -62,33 +69,33 @@ import { SyncFeedbackComponent } from './features/sync-feedback.component';
     }
 
     @if (isSmartwatch()) {
-      <!-- MODO SMARTWATCH: EXCLUSIVAMENTE BOT 3D + CHAT DE CONSULTA RÁPIDA -->
+      <!-- MODO SMARTWATCH: EXCLUSIVAMENTE ROSTRO DEL ROBOT 3D + VOZ REACTIVA -->
       <main class="lv-watch-shell" id="top">
-        <app-bibliotecario
-          [watchMode]="true"
-          [salas]="salas()"
-          [materias]="materias()"
-          [cuerpos]="cuerpos()"
-          [quickCases]="quickCases()"
-        />
+        <app-watch-bot [shape]="watchShape()" [quickCases]="quickCases()" />
       </main>
     } @else {
     <main class="lv-viewport-shell" id="top">
+      @if (showDeviceMenu() || showSlmMenu() || showRoleMenu() || showNotifications()) {
+        <div class="lv-popover-backdrop" (click)="closeAllPopovers()"></div>
+      }
+
       <!-- NAVBAR FLOTANTE GLASS CON BORDES REDONDEADOS -->
       <header class="lv-floating-navbar">
         <div class="d-flex flex-wrap align-items-center justify-content-between gap-2">
           <!-- Izquierda: Collapse / Drawer + Marca + Estado -->
           <div class="d-flex align-items-center gap-2 gap-lg-3">
-            <button
-              type="button"
-              class="btn btn-sm btn-phoenix-secondary px-2"
-              (click)="toggleNavigation()"
-              title="Abrir / Colapsar menú"
-            >
-              <span class="fas fa-bars"></span>
-            </button>
+            @if (selectedDevice().id === 'desktop') {
+              <button
+                type="button"
+                class="btn btn-sm btn-phoenix-secondary px-2"
+                (click)="toggleNavigation()"
+                title="Abrir / Colapsar menú"
+              >
+                <span class="fas fa-bars"></span>
+              </button>
+            }
 
-            <div class="d-flex align-items-center gap-2" style="cursor: pointer;" (click)="switchTab('dashboard')">
+            <div class="d-flex align-items-center gap-2" style="cursor: pointer;" (click)="exitToDesktopDashboard()">
               <span class="lexven-brand-badge">LEX</span>
               <span class="fw-bolder fs-8 tracking-tight">
                 LexVen <span class="lexven-gold-text fw-semibold d-none d-sm-inline">· Poder Judicial</span>
@@ -102,49 +109,206 @@ import { SyncFeedbackComponent } from './features/sync-feedback.component';
           </div>
 
           <!-- Centro: Búsqueda Rápida Global -->
-          <div class="d-none d-xxl-flex align-items-center" style="width: 240px;">
-            <div class="input-group input-group-sm">
-              <span class="input-group-text bg-body-tertiary border-translucent">
-                <span class="fas fa-magnifying-glass text-body-tertiary"></span>
-              </span>
-              <input
-                type="text"
-                class="form-control border-translucent fs-10"
-                placeholder="Consulta rápida (Enter)..."
-                [ngModel]="globalQuery()"
-                (ngModelChange)="globalQuery.set($event)"
-                (keydown.enter)="runGlobalSearch()"
-              />
+          @if (selectedDevice().id === 'desktop') {
+            <div class="d-none d-xxl-flex align-items-center" style="width: 220px;">
+              <div class="input-group input-group-sm">
+                <span class="input-group-text bg-body-tertiary border-translucent">
+                  <span class="fas fa-magnifying-glass text-body-tertiary"></span>
+                </span>
+                <input
+                  type="text"
+                  class="form-control border-translucent fs-10"
+                  placeholder="Consulta rápida (Enter)..."
+                  [ngModel]="globalQuery()"
+                  (ngModelChange)="globalQuery.set($event)"
+                  (keydown.enter)="runGlobalSearch()"
+                />
+              </div>
             </div>
-          </div>
+          }
 
-          <!-- Derecha: SLM, RBAC, Alertas, Gobernanza, Bitácora, Bot, Tema -->
+          <!-- Derecha: Dispositivos (Estilo Extensión), SLM, RBAC, Alertas, Gobernanza, Bitácora, Bot, Tema -->
           <div class="d-flex flex-wrap align-items-center gap-1 gap-lg-2">
-            <select
-              class="form-select form-select-sm fs-10 w-auto py-1"
-              [ngModel]="api.slmProfile()"
-              (ngModelChange)="onProfileChange($event)"
-            >
-              <option value="Q4_K_M">LFM3 · Q4_K_M</option>
-              <option value="Q8_0">LFM3 · Q8_0</option>
-            </select>
+            <!-- DROP MENU SELECTOR DE DISPOSITIVOS EN VIVO -->
+            @if (!isEmbeddedSim()) {
+              <div class="position-relative">
+                <button
+                  type="button"
+                  class="btn btn-sm d-inline-flex align-items-center gap-1 text-nowrap"
+                  [class.btn-primary]="selectedDevice().id !== 'desktop'"
+                  [class.btn-phoenix-secondary]="selectedDevice().id === 'desktop'"
+                  (click)="togglePopover('device')"
+                  title="Simular vista en Laptop, Tablet, Android, iOS o Smartwatch"
+                >
+                  <span class="fas" [class]="selectedDevice().icon" [class.lexven-gold-text]="selectedDevice().id === 'desktop'"></span>
+                  <span class="d-none d-sm-inline fs-10 fw-semibold">
+                    {{ selectedDevice().id === 'desktop' ? 'Dispositivos' : selectedDevice().name }}
+                  </span>
+                  <span class="fas fa-chevron-down fs-11 opacity-75"></span>
+                </button>
 
-            <select
-              class="form-select form-select-sm fs-10 fw-bold w-auto py-1"
-              [ngModel]="api.role()"
-              (ngModelChange)="onRoleChange($event)"
-            >
-              <option value="Juez">Rol: Juez</option>
-              <option value="Secretario">Rol: Secretario</option>
-              <option value="Escribiente">Rol: Escribiente</option>
-            </select>
+                @if (showDeviceMenu()) {
+                  <div class="lv-glass-popover lv-device-popover p-3">
+                    <div class="d-flex align-items-center justify-content-between gap-2 pb-2 mb-2 border-bottom border-translucent">
+                      <div>
+                        <div class="fw-bold fs-9">
+                          <span class="fas fa-display lexven-gold-text me-1"></span>Vista Multi-Dispositivo en Vivo
+                        </div>
+                        <small class="text-body-tertiary fs-11">Previsualiza LexVen en tiempo real en cualquier pantalla</small>
+                      </div>
+                      @if (selectedDevice().id !== 'desktop') {
+                        <button type="button" class="btn btn-sm btn-primary py-1 px-2 fs-11" (click)="selectDevice(devicePresets[0])">
+                          Volver a 100%
+                        </button>
+                      }
+                    </div>
+
+                    <!-- Buscador + Filtros por Categoría -->
+                    <div class="d-flex flex-wrap gap-2 mb-2">
+                      <div class="input-group input-group-sm flex-grow-1" style="min-width: 170px;">
+                        <span class="input-group-text bg-body-tertiary border-translucent">
+                          <span class="fas fa-search text-body-tertiary"></span>
+                        </span>
+                        <input
+                          type="text"
+                          class="form-control fs-10"
+                          placeholder="Buscar iPhone, Galaxy, Watch, iPad..."
+                          [ngModel]="deviceSearch()"
+                          (ngModelChange)="deviceSearch.set($event)"
+                        />
+                      </div>
+                    </div>
+
+                    <div class="d-flex flex-wrap gap-1 mb-3">
+                      @for (cat of deviceCategories; track cat) {
+                        <button
+                          type="button"
+                          class="btn btn-sm py-0 px-2 fs-11"
+                          [class.btn-primary]="deviceCategory() === cat"
+                          [class.btn-phoenix-secondary]="deviceCategory() !== cat"
+                          (click)="deviceCategory.set(cat)"
+                        >
+                          {{ cat }}
+                        </button>
+                      }
+                    </div>
+
+                    <!-- Favoritos (Estilo Extensión) -->
+                    @if (deviceCategory() === 'Todas' && !deviceSearch().trim()) {
+                      <div class="fs-11 fw-bold text-uppercase text-body-tertiary mb-2">
+                        <span class="fas fa-star lexven-gold-text me-1"></span>Favoritos
+                      </div>
+                      <div class="lv-device-grid mb-3">
+                        @for (d of favoriteDevices(); track d.id) {
+                          <button
+                            type="button"
+                            class="lv-device-tile"
+                            [class.active]="selectedDevice().id === d.id"
+                            (click)="selectDevice(d)"
+                          >
+                            <span class="lv-device-mini-frame" [attr.data-shape]="d.shape || 'phone'">
+                              <span class="fas" [class]="d.icon"></span>
+                            </span>
+                            <span class="lv-device-tile-name">{{ d.name }}</span>
+                            <span class="lv-device-tile-size">{{ d.width }}×{{ d.height }}</span>
+                          </button>
+                        }
+                      </div>
+                    }
+
+                    <!-- Catálogo Completo / Filtrado -->
+                    <div class="fs-11 fw-bold text-uppercase text-body-tertiary mb-2">
+                      Dispositivos Disponibles ({{ filteredDevices().length }})
+                    </div>
+                    <div class="lv-device-grid lv-device-scroll">
+                      @for (d of filteredDevices(); track d.id) {
+                        <button
+                          type="button"
+                          class="lv-device-tile"
+                          [class.active]="selectedDevice().id === d.id"
+                          (click)="selectDevice(d)"
+                        >
+                          <span class="lv-device-mini-frame" [attr.data-shape]="d.shape || 'laptop'">
+                            <span class="fas" [class]="d.icon"></span>
+                          </span>
+                          <span class="lv-device-tile-name">{{ d.name }}</span>
+                          <span class="lv-device-tile-size">
+                            {{ d.width ? d.width + '×' + d.height : 'Fluido 100%' }}
+                          </span>
+                        </button>
+                      }
+                    </div>
+                  </div>
+                }
+              </div>
+            }
+
+            <!-- Selector Glass 1-Línea SLM -->
+            <div class="position-relative d-none d-sm-block">
+              <button
+                type="button"
+                class="btn btn-sm btn-phoenix-secondary d-inline-flex align-items-center gap-1 fs-10 text-nowrap"
+                (click)="togglePopover('slm')"
+              >
+                <span>LFM3 · {{ api.slmProfile() }}</span>
+                <span class="fas fa-chevron-down fs-11 opacity-75"></span>
+              </button>
+              @if (showSlmMenu()) {
+                <div class="lv-glass-popover lv-compact-popover p-1">
+                  <button
+                    type="button"
+                    class="lv-popover-item"
+                    [class.active]="api.slmProfile() === 'Q4_K_M'"
+                    (click)="onProfileChange('Q4_K_M')"
+                  >
+                    <strong>LFM3 · Q4_K_M</strong>
+                    <small class="text-body-tertiary d-block">1.1 GB · Estación / Móvil</small>
+                  </button>
+                  <button
+                    type="button"
+                    class="lv-popover-item"
+                    [class.active]="api.slmProfile() === 'Q8_0'"
+                    (click)="onProfileChange('Q8_0')"
+                  >
+                    <strong>LFM3 · Q8_0</strong>
+                    <small class="text-body-tertiary d-block">1.85 GB · Servidor Interno</small>
+                  </button>
+                </div>
+              }
+            </div>
+
+            <!-- Selector Glass 1-Línea Rol RBAC -->
+            <div class="position-relative">
+              <button
+                type="button"
+                class="btn btn-sm btn-phoenix-secondary d-inline-flex align-items-center gap-1 fs-10 fw-bold text-nowrap"
+                (click)="togglePopover('role')"
+              >
+                <span>Rol: {{ api.role() }}</span>
+                <span class="fas fa-chevron-down fs-11 opacity-75"></span>
+              </button>
+              @if (showRoleMenu()) {
+                <div class="lv-glass-popover lv-compact-popover p-1">
+                  @for (r of rolesList; track r) {
+                    <button
+                      type="button"
+                      class="lv-popover-item"
+                      [class.active]="api.role() === r"
+                      (click)="onRoleChange(r)"
+                    >
+                      <strong>Rol: {{ r }}</strong>
+                    </button>
+                  }
+                </div>
+              }
+            </div>
 
             <!-- Campana de Alertas Procesales -->
             <div class="position-relative">
               <button
                 type="button"
                 class="btn btn-sm btn-phoenix-secondary position-relative"
-                (click)="showNotifications.set(!showNotifications())"
+                (click)="togglePopover('notif')"
                 title="Alertas de vigencia y lapsos"
               >
                 <span class="fas fa-bell lexven-gold-text"></span>
@@ -154,10 +318,7 @@ import { SyncFeedbackComponent } from './features/sync-feedback.component';
               </button>
 
               @if (showNotifications()) {
-                <div
-                  class="card border border-translucent shadow-lg position-absolute end-0 mt-2 p-2"
-                  style="width: 300px; z-index: 1050;"
-                >
+                <div class="lv-glass-popover lv-notif-popover p-2">
                   <div class="d-flex justify-content-between align-items-center px-2 py-1 border-bottom border-translucent mb-2">
                     <strong class="fs-10">Alertas del Despacho</strong>
                     <button type="button" class="btn-close btn-sm" (click)="showNotifications.set(false)"></button>
@@ -182,7 +343,7 @@ import { SyncFeedbackComponent } from './features/sync-feedback.component';
               }
             </div>
 
-            <button type="button" class="btn btn-sm btn-phoenix-secondary d-none d-sm-inline-flex align-items-center" (click)="openGovernance()">
+            <button type="button" class="btn btn-sm btn-phoenix-secondary d-none d-xl-inline-flex align-items-center" (click)="openGovernance()">
               <span class="fas fa-landmark lexven-gold-text me-1"></span>Gobernanza
             </button>
 
@@ -194,7 +355,7 @@ import { SyncFeedbackComponent } from './features/sync-feedback.component';
 
             <button
               type="button"
-              class="btn btn-sm"
+              class="btn btn-sm d-none d-lg-inline-flex"
               [class.btn-primary]="showAvatarPanel()"
               [class.btn-phoenix-secondary]="!showAvatarPanel()"
               (click)="showAvatarPanel.set(!showAvatarPanel())"
@@ -215,6 +376,14 @@ import { SyncFeedbackComponent } from './features/sync-feedback.component';
         </div>
       </header>
 
+      @if (selectedDevice().id !== 'desktop' && !isEmbeddedSim()) {
+        <!-- SIMULADOR DE DISPOSITIVOS CENTRADO EN PANTALLA -->
+        <app-device-simulator
+          [device]="selectedDevice()"
+          (exit)="selectDevice(devicePresets[0])"
+          (openPicker)="togglePopover('device')"
+        />
+      } @else {
       <!-- CUERPO EQUILIBRADO CON SCROLL INDEPENDIENTE -->
       <div class="lv-body-grid">
         @if (mobileDrawerOpen()) {
@@ -514,6 +683,7 @@ import { SyncFeedbackComponent } from './features/sync-feedback.component';
           <span>Menú</span>
         </button>
       </nav>
+      }
 
       @if (showGovernance()) {
         <app-governance-modal [bodies]="corpusBodies()" (close)="showGovernance.set(false)" />
@@ -524,6 +694,10 @@ import { SyncFeedbackComponent } from './features/sync-feedback.component';
 })
 export class App implements OnInit, OnDestroy {
   protected readonly api = inject(LexvenApiService);
+
+  readonly devicePresets = DEVICE_PRESETS;
+  readonly deviceCategories: DeviceCategory[] = ['Todas', 'Smartwatch', 'iOS', 'Android', 'Tablet', 'Laptop'];
+  readonly rolesList: JudicialRole[] = ['Juez', 'Secretario', 'Escribiente'];
 
   readonly salas = signal<string[]>(['Todas']);
   readonly materias = signal<string[]>(['Todas']);
@@ -537,30 +711,111 @@ export class App implements OnInit, OnDestroy {
   readonly showAuditDrawer = signal<boolean>(false);
   readonly showAvatarPanel = signal<boolean>(true);
   readonly showNotifications = signal<boolean>(false);
+  readonly showDeviceMenu = signal<boolean>(false);
+  readonly showSlmMenu = signal<boolean>(false);
+  readonly showRoleMenu = signal<boolean>(false);
   readonly avatarSpeaking = signal<boolean>(false);
   readonly mobileDrawerOpen = signal<boolean>(false);
   readonly isSmartwatch = signal<boolean>(false);
+  readonly isEmbeddedSim = signal<boolean>(false);
+  readonly watchShape = signal<'round' | 'square'>('round');
+  private forcedWatch = false;
+
+  readonly selectedDevice = signal<DevicePreset>(DEVICE_PRESETS[0]);
+  readonly deviceCategory = signal<DeviceCategory>('Todas');
+  readonly deviceSearch = signal<string>('');
+
+  readonly favoriteDevices = computed(() => this.devicePresets.filter((d) => d.favorite));
+  readonly filteredDevices = computed(() => {
+    const cat = this.deviceCategory();
+    const q = this.deviceSearch().trim().toLowerCase();
+    return this.devicePresets.filter((d) => {
+      if (d.id === 'desktop' && (cat !== 'Todas' || q)) return false;
+      const catOk = cat === 'Todas' || d.category === cat;
+      const qOk = !q || d.name.toLowerCase().includes(q) || d.osLabel.toLowerCase().includes(q);
+      return catOk && qOk;
+    });
+  });
 
   private readonly checkViewport = (): void => {
     const w = window.innerWidth;
     const h = window.innerHeight;
-    const watch = w <= 320 || (w <= 360 && h <= 430);
+    const watch = this.forcedWatch || w <= 320 || (w <= 360 && h <= 430);
     this.isSmartwatch.set(watch);
     if (w >= 992) {
       this.mobileDrawerOpen.set(false);
     }
   };
 
+  private readonly syncStorageTheme = (ev: StorageEvent): void => {
+    if (ev.key === 'lexvenTheme' && ev.newValue) {
+      this.api.setTheme(ev.newValue !== 'light', true);
+    }
+  };
+
   ngOnInit(): void {
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('sim') === '1') {
+      this.isEmbeddedSim.set(true);
+    }
+    if (params.get('watch') === '1') {
+      this.forcedWatch = true;
+    }
+    if (params.get('shape') === 'square') {
+      this.watchShape.set('square');
+    } else if (params.get('shape') === 'round') {
+      this.watchShape.set('round');
+    }
+    const tabParam = params.get('tab') as ActiveTab | null;
+    if (tabParam && ['dashboard', 'bibliotecario', 'expedientes', 'corrector', 'lapsos', 'boveda', 'ocr', 'sync'].includes(tabParam)) {
+      this.api.activeTab.set(tabParam);
+    }
+
     const saved = localStorage.getItem('lexvenTheme');
     this.api.setTheme(saved !== 'light', false);
     this.checkViewport();
     window.addEventListener('resize', this.checkViewport);
+    window.addEventListener('storage', this.syncStorageTheme);
     void this.loadInitialData();
   }
 
   ngOnDestroy(): void {
     window.removeEventListener('resize', this.checkViewport);
+    window.removeEventListener('storage', this.syncStorageTheme);
+  }
+
+  togglePopover(which: 'device' | 'slm' | 'role' | 'notif'): void {
+    const dev = which === 'device' ? !this.showDeviceMenu() : false;
+    const slm = which === 'slm' ? !this.showSlmMenu() : false;
+    const role = which === 'role' ? !this.showRoleMenu() : false;
+    const notif = which === 'notif' ? !this.showNotifications() : false;
+    this.showDeviceMenu.set(dev);
+    this.showSlmMenu.set(slm);
+    this.showRoleMenu.set(role);
+    this.showNotifications.set(notif);
+  }
+
+  closeAllPopovers(): void {
+    this.showDeviceMenu.set(false);
+    this.showSlmMenu.set(false);
+    this.showRoleMenu.set(false);
+    this.showNotifications.set(false);
+  }
+
+  selectDevice(preset: DevicePreset): void {
+    this.selectedDevice.set(preset);
+    this.closeAllPopovers();
+    void this.api.recordCustomAudit(
+      'VISTA_DISPOSITIVO',
+      preset.id === 'desktop' ? 'Vista Escritorio 100%' : `Simulación: ${preset.name} (${preset.width}x${preset.height})`,
+    );
+  }
+
+  exitToDesktopDashboard(): void {
+    if (this.selectedDevice().id !== 'desktop') {
+      this.selectedDevice.set(DEVICE_PRESETS[0]);
+    }
+    this.switchTab('dashboard');
   }
 
   toggleNavigation(): void {
@@ -626,11 +881,13 @@ export class App implements OnInit, OnDestroy {
 
   onRoleChange(newRole: JudicialRole): void {
     this.api.role.set(newRole);
+    this.showRoleMenu.set(false);
     void this.api.recordCustomAudit('CAMBIO_ROL_RBAC', `Operador activo: ${newRole}`);
   }
 
   onProfileChange(profile: SlmProfile): void {
     this.api.slmProfile.set(profile);
+    this.showSlmMenu.set(false);
     void this.api.recordCustomAudit('CAMBIO_PERFIL_SLM', `Cuantización: ${profile}`);
   }
 

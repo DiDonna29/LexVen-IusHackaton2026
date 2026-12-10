@@ -10,8 +10,9 @@ import { LexvenApiService } from '../core/services/lexven-api.service';
   template: `
     <div class="row g-3">
       <div class="col-lg-5">
-        <div class="card border border-translucent shadow-sm h-100">
-          <div class="card-header bg-body-tertiary py-2 px-3">
+        <div class="card h-100">
+          <div class="card-header py-2 px-3 d-flex align-items-center gap-2">
+            <span class="vx-phase-tag">[MOD·03]</span>
             <h5 class="mb-0 fw-bold fs-8">
               <span class="fas fa-calendar-check lexven-gold-text me-2"></span>Calculadora de Lapsos Procesales
             </h5>

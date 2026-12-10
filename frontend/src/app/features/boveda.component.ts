@@ -7,11 +7,13 @@ import { LexvenApiService } from '../core/services/lexven-api.service';
   standalone: true,
   template: `
     <div class="d-flex flex-column gap-3">
-      <div class="d-flex flex-wrap justify-content-between align-items-center gap-2">
-        <h5 class="mb-0 fw-bold">
-          <span class="fas fa-database lexven-gold-text me-2"></span>Bóveda Normativa · SHA-256
-        </h5>
-        <span class="badge bg-success-subtle text-success">{{ totalRecords() }} registros verificados</span>
+      <div class="vx-section-head">
+        <div>
+          <h5 class="mb-0 fw-bold mt-1">
+            <span class="fas fa-database text-primary me-2"></span>Normativa y Corpus SHA-256
+          </h5>
+        </div>
+        <span class="vx-badge-neutral">{{ totalRecords() }} registros indexados</span>
       </div>
 
       @if (tamperAlert()) {

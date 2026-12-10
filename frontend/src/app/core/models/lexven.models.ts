@@ -1,15 +1,34 @@
-export type JudicialRole = 'Juez' | 'Secretario' | 'Escribiente';
-export type SlmProfile = 'Q4_K_M' | 'Q8_0';
+export type JudicialRole = 'Usuario';
+export type SlmProfile = 'Q4_K_M';
 export type ActiveTab =
   | 'dashboard'
   | 'bibliotecario'
   | 'corrector'
-  | 'lapsos'
   | 'expedientes'
   | 'boveda'
   | 'ocr'
   | 'sync';
 export type BotMood = 'verified' | 'thinking' | 'strict' | 'inspecting' | 'writing' | 'error';
+
+export type AssistantPose = 'idle' | 'thinking' | 'searching' | 'talking' | 'success' | 'warning';
+
+export const ASSISTANT_POSE_ASSETS: Record<AssistantPose, string> = {
+  idle: 'assets/img/avatar/bot-greeting.png',
+  thinking: 'assets/img/avatar/bot-thinking.png',
+  searching: 'assets/img/avatar/bot-inspecting.png',
+  talking: 'assets/img/avatar/bot-writing.png',
+  success: 'assets/img/avatar/bot-verified.png',
+  warning: 'assets/img/avatar/bot-strict.png',
+};
+
+export const ASSISTANT_POSE_LABELS: Record<AssistantPose, string> = {
+  idle: 'En reposo',
+  thinking: 'Analizando',
+  searching: 'Consultando fuentes',
+  talking: 'Respondiendo',
+  success: 'Respuesta lista',
+  warning: 'Alerta normativa',
+};
 
 export interface UploadedDocMeta {
   doc_id: string;
@@ -119,10 +138,47 @@ export interface CorrectorResponse {
   original: string;
   corrected: string;
   diff: DiffSegment[];
+  raw_original?: string;
+  raw_corrected?: string;
+  raw_diff?: DiffSegment[];
+  anonymized_original?: string;
+  anonymized_corrected?: string;
+  anonymized_diff?: DiffSegment[];
   entities: ProtectedEntity[];
+  linked_norms?: { titulo: string; vigencia: string; gaceta: string }[];
+  ai_used?: boolean;
+  ai_model?: string;
   integrity_ok: boolean;
   integrity_summary: string;
   anonymized: boolean;
+}
+
+export interface ChatHistoryMessage {
+  role: 'user' | 'assistant';
+  content: string;
+  timestamp: string;
+}
+
+export interface ChatHistoryRecord {
+  id: string;
+  titulo: string;
+  materia: string;
+  cuerpo: string;
+  fecha: string;
+  doc_filename?: string | null;
+  alerta_vigencia: boolean;
+  fuentes: string[];
+  mensajes: ChatHistoryMessage[];
+}
+
+export interface ChatHistoryPageResponse {
+  items: ChatHistoryRecord[];
+  total: number;
+  all_total: number;
+  alert_count: number;
+  page: number;
+  page_size: number;
+  total_pages: number;
 }
 
 export interface TemplateResponse {

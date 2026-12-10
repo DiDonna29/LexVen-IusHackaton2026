@@ -8,12 +8,13 @@ import { LexvenApiService } from '../core/services/lexven-api.service';
   template: `
     <div class="d-flex flex-column gap-3">
       <!-- Arquitectura de Escalabilidad Local -> Híbrida Futura -->
-      <div class="card border border-translucent shadow-sm">
+      <div class="card">
         <div class="card-body p-3 p-lg-4">
           <div class="d-flex flex-wrap justify-content-between align-items-center gap-3">
             <div>
-              <h5 class="fw-bold mb-1">
-                <span class="fas fa-arrows-rotate lexven-gold-text me-2"></span>Retroalimentación Local y Sincronización Híbrida Soberana
+              <span class="vx-phase-tag">[SYNC] ARQUITECTURA HÍBRIDA</span>
+              <h5 class="fw-bold mb-1 mt-1">
+                <span class="fas fa-arrows-rotate lexven-gold-text me-2"></span>Retroalimentación Local y Sincronización Soberana
               </h5>
               <p class="mb-0 fs-9 text-body-tertiary">
                 Opera 100% desconectado hoy; preparado para recibir paquetes delta firmados (TSJ / Gaceta Oficial) y exportar calibración RAG al habilitar conexión institucional.

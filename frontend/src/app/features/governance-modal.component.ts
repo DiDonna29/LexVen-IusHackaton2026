@@ -30,7 +30,7 @@ import { CorpusBodySummary } from '../core/models/lexven.models';
                 <div class="p-3 rounded border border-translucent bg-body-tertiary h-100">
                   <div class="fw-bold fs-9 mb-1"><span class="fas fa-microchip text-warning me-1"></span>Capa 1 · SLM Local</div>
                   <p class="fs-10 text-body-tertiary mb-0">
-                    <strong>LiquidAI LFM3-1.7B</strong> vía <code>Ollama / llama.cpp</code> (Temp: 0.1, Q4_K_M 1.1 GB o Q8_0 1.85 GB). Solo CPU x86_64 (&lt;2.5 GB RAM).
+                    <strong>LiquidAI LFM3-1.7B</strong> (<code>Q4_K_M</code>, 1.1 GB) vía <code>Ollama</code> (Temp: 0.1). Solo CPU x86_64 (&lt;2 GB RAM).
                   </p>
                 </div>
               </div>
@@ -52,9 +52,9 @@ import { CorpusBodySummary } from '../core/models/lexven.models';
               </div>
               <div class="col-md-3">
                 <div class="p-3 rounded border border-translucent bg-body-tertiary h-100">
-                  <div class="fw-bold fs-9 mb-1"><span class="fas fa-shield-halved text-primary me-1"></span>Capa 4 · FastAPI + Phoenix</div>
+                  <div class="fw-bold fs-9 mb-1"><span class="fas fa-shield-halved text-primary me-1"></span>Capa 4 · LEX AI + Angular</div>
                   <p class="fs-10 text-body-tertiary mb-0">
-                    Orquestación Python 3.12 + Hermes Agent, RBAC Judicial, Bitácora Zero Trust y Frontend Angular + Phoenix UI.
+                    Orquestación Python + Motor Híbrido, Bitácora Zero Trust SHA-256 y Frontend Angular.
                   </p>
                 </div>
               </div>

@@ -1,9 +1,14 @@
-import { Injectable, signal } from '@angular/core';
+import { computed, Injectable, signal } from '@angular/core';
 import {
   ActiveTab,
+  ASSISTANT_POSE_ASSETS,
+  ASSISTANT_POSE_LABELS,
+  AssistantPose,
   AuditFilingResponse,
   AuditLogEntry,
   BotMood,
+  ChatHistoryPageResponse,
+  ChatHistoryRecord,
   CorpusBodySummary,
   CorrectorResponse,
   DashboardMetrics,
@@ -25,8 +30,8 @@ import {
 export class LexvenApiService {
   private readonly apiBase = '/api';
 
-  readonly activeTab = signal<ActiveTab>('dashboard');
-  readonly role = signal<JudicialRole>('Juez');
+  readonly activeTab = signal<ActiveTab>('bibliotecario');
+  readonly role = signal<JudicialRole>('Usuario');
   readonly slmProfile = signal<SlmProfile>('Q4_K_M');
   readonly darkTheme = signal<boolean>(true);
   readonly sidebarCollapsed = signal<boolean>(false);
@@ -36,19 +41,48 @@ export class LexvenApiService {
   readonly sharedDraftText = signal<string>('');
   readonly sharedAuditText = signal<string>('');
   readonly sharedChatQuery = signal<string>('');
+  readonly loadedChatSession = signal<ChatHistoryRecord | null>(null);
   readonly activeExpediente = signal<string>('AP11-V-2026-004812');
   readonly syncMode = signal<'AIR_GAPPED' | 'HYBRID_SYNC_READY'>('AIR_GAPPED');
 
   readonly botMood = signal<BotMood>('verified');
-  readonly botCaption = signal<string>('Listo · Citas verificadas');
+  readonly assistantPose = signal<AssistantPose>('idle');
+  readonly botCaption = signal<string>('Listo para consultas jurídicas');
+  readonly chatHasMessages = signal<boolean>(false);
+  readonly botFloating = signal<boolean>(false);
+  readonly assistantSpriteUrl = computed(() => ASSISTANT_POSE_ASSETS[this.assistantPose()]);
+  readonly assistantStateLabel = computed(() => ASSISTANT_POSE_LABELS[this.assistantPose()]);
   readonly themeGavel = signal<'dark' | 'light' | null>(null);
   readonly gavelImpacted = signal<boolean>(false);
   private gavelImpactTimer: ReturnType<typeof setTimeout> | null = null;
   private gavelCleanupTimer: ReturnType<typeof setTimeout> | null = null;
 
+  setAssistantState(pose: AssistantPose, caption: string): void {
+    this.assistantPose.set(pose);
+    this.botCaption.set(caption);
+    const moodMap: Record<AssistantPose, BotMood> = {
+      idle: 'verified',
+      thinking: 'thinking',
+      searching: 'inspecting',
+      talking: 'writing',
+      success: 'verified',
+      warning: 'strict',
+    };
+    this.botMood.set(moodMap[pose]);
+  }
+
   setBotState(mood: BotMood, caption: string): void {
     this.botMood.set(mood);
     this.botCaption.set(caption);
+    const poseMap: Record<BotMood, AssistantPose> = {
+      verified: this.chatHasMessages() ? 'success' : 'idle',
+      thinking: 'thinking',
+      inspecting: 'searching',
+      writing: 'talking',
+      strict: 'warning',
+      error: 'warning',
+    };
+    this.assistantPose.set(poseMap[mood]);
   }
 
   setTheme(dark: boolean, animate = false): void {
@@ -148,6 +182,50 @@ export class LexvenApiService {
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const data = await res.json();
     return data.cases ?? [];
+  }
+
+  async getChatHistory(
+    q = '',
+    materia = 'Todas',
+    page = 1,
+    pageSize = 6,
+  ): Promise<ChatHistoryPageResponse> {
+    const qs = new URLSearchParams({
+      q,
+      materia,
+      page: String(page),
+      page_size: String(pageSize),
+    });
+    const res = await fetch(`${this.apiBase}/chat-history?${qs.toString()}`);
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    return res.json();
+  }
+
+  async saveChatHistory(payload: {
+    id?: string | null;
+    titulo?: string;
+    materia: string;
+    cuerpo: string;
+    doc_filename?: string | null;
+    alerta_vigencia: boolean;
+    fuentes: string[];
+    mensajes: { role: 'user' | 'assistant'; content: string; timestamp: string }[];
+  }): Promise<ChatHistoryRecord> {
+    const res = await fetch(`${this.apiBase}/chat-history`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload),
+    });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const data = await res.json();
+    return data.record;
+  }
+
+  async deleteChatHistory(id: string): Promise<void> {
+    const res = await fetch(`${this.apiBase}/chat-history/${encodeURIComponent(id)}`, {
+      method: 'DELETE',
+    });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
   }
 
   async addExpediente(payload: Partial<JudicialCase>): Promise<JudicialCase[]> {
@@ -344,17 +422,150 @@ export class LexvenApiService {
     return data;
   }
 
-  async runOcr(filename: string): Promise<OcrResponse> {
-    this.setBotState('inspecting', 'Extrayendo texto OCR (VL-2B)...');
-    const res = await fetch(`${this.apiBase}/ocr`, {
+  async extractCorrectorFile(file: File): Promise<{ filename: string; text: string }> {
+    const bytes = new Uint8Array(await file.arrayBuffer());
+    const res = await fetch(`${this.apiBase}/corrector/extract?filename=${encodeURIComponent(file.name)}`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/octet-stream',
+        'X-Filename': encodeURIComponent(file.name),
+      },
+      body: bytes,
+    });
+    const raw = await res.text();
+    let data: { filename?: string; text?: string; error?: string } = {};
+    try {
+      data = raw ? JSON.parse(raw) : {};
+    } catch {
+      throw new Error(raw || `Error extrayendo ${file.name} (HTTP ${res.status})`);
+    }
+    if (!res.ok) throw new Error(data.error || `Error extrayendo ${file.name}`);
+    return { filename: data.filename || file.name, text: data.text || '' };
+  }
+
+  async addNormativeText(payload: {
+    cuerpo: string;
+    articulo: string;
+    titulo: string;
+    gaceta?: string;
+    vigencia: 'VIGENTE' | 'REFORMADO' | 'DEROGADO';
+    texto: string;
+  }): Promise<{ added_count: number; total_records: number }> {
+    this.setAssistantState('searching', 'Indexando nueva normativa...');
+    const res = await fetch(`${this.apiBase}/corpus/add`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ filename, role: this.role() }),
+      body: JSON.stringify(payload),
+    });
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.error || `HTTP ${res.status}`);
+    await this.getHealth();
+    void this.refreshAuditLog();
+    this.setAssistantState('success', `Norma incorporada (${data.total_records} registros)`);
+    return data;
+  }
+
+  async addNormativeFile(
+    file: File,
+    cuerpo: string,
+    vigencia: 'VIGENTE' | 'REFORMADO' | 'DEROGADO',
+    titulo?: string,
+  ): Promise<{ added_count: number; total_records: number }> {
+    this.setAssistantState('searching', `Incorporando ${file.name}...`);
+    const bytes = new Uint8Array(await file.arrayBuffer());
+    const qs = new URLSearchParams({
+      filename: file.name,
+      cuerpo: cuerpo || 'Normativa Incorporada',
+      vigencia,
+      titulo: titulo || file.name,
+    });
+    const res = await fetch(`${this.apiBase}/corpus/add?${qs.toString()}`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/octet-stream',
+        'X-Filename': encodeURIComponent(file.name),
+      },
+      body: bytes,
+    });
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.error || `HTTP ${res.status}`);
+    await this.getHealth();
+    void this.refreshAuditLog();
+    this.setAssistantState('success', `Norma incorporada (${data.total_records} registros)`);
+    return data;
+  }
+
+  async exportCorrectedDocument(text: string, format: 'pdf' | 'docx' | 'txt', title = 'Escrito Jurídico Corregido - LexVen'): Promise<void> {
+    if (format === 'txt') {
+      const blob = new Blob([text], { type: 'text/plain;charset=utf-8' });
+      this.triggerDownload(blob, 'escrito_corregido_lexven.txt');
+      return;
+    }
+    const res = await fetch(`${this.apiBase}/corrector/export`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ text, format, title }),
     });
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    const data: OcrResponse = await res.json();
-    this.setBotState('verified', 'OCR estructurado completado');
+    const blob = await res.blob();
+    this.triggerDownload(blob, `escrito_corregido_lexven.${format}`);
+  }
+
+  private triggerDownload(blob: Blob, filename: string): void {
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
+
+  async runOcr(fileOrName: File | string): Promise<OcrResponse> {
+    this.setBotState('inspecting', 'Capturando texto y transcribiendo con IA local...');
+    let res: Response;
+    if (typeof fileOrName === 'string') {
+      res = await fetch(`${this.apiBase}/ocr`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ filename: fileOrName, sample: true, role: this.role() }),
+      });
+    } else {
+      const bytes = new Uint8Array(await fileOrName.arrayBuffer());
+      res = await fetch(`${this.apiBase}/ocr?filename=${encodeURIComponent(fileOrName.name)}`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/octet-stream',
+          'X-Filename': encodeURIComponent(fileOrName.name),
+        },
+        body: bytes,
+      });
+    }
+    const data = await res.json();
+    if (!res.ok) {
+      this.setBotState('error', 'No se pudo transcribir el documento');
+      throw new Error(data.error || `HTTP ${res.status}`);
+    }
+    this.setBotState('verified', 'Transcripción OCR + IA completada');
     void this.refreshAuditLog();
+    return data;
+  }
+
+  async transcribeAudio(wavBlob: Blob): Promise<{ text: string; engine: string }> {
+    const bytes = new Uint8Array(await wavBlob.arrayBuffer());
+    const res = await fetch(`${this.apiBase}/transcribe-audio?filename=dictado.wav`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/octet-stream',
+        'X-Filename': 'dictado.wav',
+      },
+      body: bytes,
+    });
+    const data = await res.json();
+    if (!res.ok) {
+      throw new Error(data.error || `HTTP ${res.status}`);
+    }
     return data;
   }
 

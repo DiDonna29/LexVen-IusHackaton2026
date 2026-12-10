@@ -91,6 +91,72 @@ def stream_lfm3_chat(
     raise RuntimeError("LFM3 runtime not available")
 
 
+def complete_lfm3_chat(
+    messages: list[dict[str, str]],
+    max_tokens: int = 750,
+    timeout: float = 45.0,
+) -> tuple[bool, str, str]:
+    """Run a non-streaming completion against local LFM3 (Ollama or OpenAI-compatible)."""
+    if OPENAI_BASE_URL:
+        try:
+            headers = {"Content-Type": "application/json"}
+            if OPENAI_API_KEY:
+                headers["Authorization"] = f"Bearer {OPENAI_API_KEY}"
+            model = os.getenv("LFM3_MODEL", "LiquidAI/LFM3-1.7B")
+            payload = json.dumps({
+                "model": model,
+                "messages": messages,
+                "stream": False,
+                "temperature": 0.1,
+                "max_tokens": max_tokens,
+            }).encode("utf-8")
+            req = urllib.request.Request(
+                f"{OPENAI_BASE_URL}/chat/completions",
+                data=payload,
+                headers=headers,
+                method="POST",
+            )
+            with _LOCAL_OPENER.open(req, timeout=timeout) as resp:
+                data = json.loads(resp.read().decode("utf-8"))
+                content = (data.get("choices", [{}])[0].get("message", {}).get("content", "") or "").strip()
+                if content:
+                    return True, model, content
+        except Exception:
+            pass
+
+    ok, model_name, _, _ = _detect_ollama_model()
+    if not ok:
+        return False, DEFAULT_LFM3_MODEL, ""
+
+    try:
+        payload = json.dumps({
+            "model": model_name,
+            "messages": messages,
+            "stream": False,
+            "think": False,
+            "keep_alive": "30m",
+            "options": {
+                "temperature": 0.1,
+                "top_k": 40,
+                "repeat_penalty": 1.08,
+                "num_ctx": 3072,
+                "num_predict": max_tokens,
+            },
+        }).encode("utf-8")
+        req = urllib.request.Request(
+            f"{DEFAULT_OLLAMA_URL}/api/chat",
+            data=payload,
+            headers={"Content-Type": "application/json"},
+            method="POST",
+        )
+        with _LOCAL_OPENER.open(req, timeout=timeout) as resp:
+            data = json.loads(resp.read().decode("utf-8"))
+            content = (data.get("message", {}).get("content", "") or "").strip()
+            return bool(content), model_name, content
+    except Exception:
+        return False, model_name, ""
+
+
 def _stream_ollama(messages: list[dict[str, str]], model: str) -> Generator[str, None, None]:
     payload = json.dumps({
         "model": model,

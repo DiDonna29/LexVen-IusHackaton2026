@@ -9,111 +9,149 @@ declare const echarts: any;
   selector: 'app-dashboard',
   standalone: true,
   template: `
-    <div class="d-flex flex-column gap-3">
-      <!-- Encabezado Ejecutivo Phoenix -->
-      <div class="card border border-translucent shadow-sm overflow-hidden">
-        <div class="card-body p-3 p-lg-4 d-flex flex-wrap align-items-center justify-content-between gap-3">
+    <div class="d-flex flex-column gap-4">
+      <!-- ENCABEZADO OPERATIVO DEL GESTOR JURÍDICO -->
+      <section class="vx-hero">
+        <div class="d-flex flex-wrap align-items-center justify-content-between gap-3">
           <div>
-            <div class="d-flex align-items-center gap-2 mb-1">
-              <span class="badge bg-warning-subtle text-warning fs-11 text-uppercase">Centro de Mando Judicial</span>
-              <span class="badge bg-success-subtle text-success fs-11">
-                {{ metrics()?.sync_mode === 'AIR_GAPPED' ? '100% Local · Air-Gapped' : 'Híbrido Controlado' }}
-              </span>
+            <div class="vx-mono fs-11 text-body-tertiary mb-1">
+              SISTEMA DE CONSULTA Y GESTIÓN DOCUMENTAL · {{ metrics()?.sync_mode === 'AIR_GAPPED' ? 'ENTORNO LOCAL' : 'MODO HÍBRIDO' }}
             </div>
-            <h4 class="fw-bolder mb-1">
-              Bienvenido, <span class="lexven-gold-text">{{ api.role() }}</span> · Despacho Soberano LexVen
-            </h4>
-            <p class="mb-0 fs-9 text-body-tertiary">
-              Acceso unificado a consultas jurisprudenciales, redacción blindada, cómputo de lapsos procesales y bóveda criptográfica.
+            <h2 class="fw-bold mb-2">Panel de Despacho Jurídico</h2>
+            <p class="fs-9 text-body-secondary mb-0" style="max-width: 62ch; line-height: 1.55;">
+              Consulta normativa sobre leyes venezolanas y jurisprudencia del TSJ, revisión formal de escritos y digitalización documental local.
             </p>
           </div>
-
           <div class="d-flex flex-wrap gap-2">
-            <button type="button" class="btn btn-primary fw-bold" (click)="api.activeTab.set('bibliotecario')">
-              <span class="fas fa-comments me-2"></span>Abrir Chat Jurídico
+            <button type="button" class="btn btn-sm vx-cta-primary px-3 py-2" (click)="api.activeTab.set('bibliotecario')">
+              <span class="fas fa-comments me-2"></span>Abrir Consulta
             </button>
-            <button type="button" class="btn btn-phoenix-secondary" (click)="api.activeTab.set('corrector')">
-              <span class="fas fa-file-signature lexven-gold-text me-1"></span>Corrector
+            <button type="button" class="btn btn-sm btn-phoenix-secondary px-3 py-2" (click)="api.activeTab.set('corrector')">
+              <span class="fas fa-file-signature me-2"></span>Corrector de Escritos
             </button>
-            <button type="button" class="btn btn-phoenix-secondary" (click)="api.activeTab.set('lapsos')">
-              <span class="fas fa-calendar-check text-info me-1"></span>Lapsos
+            <button type="button" class="btn btn-sm btn-phoenix-secondary px-3 py-2" (click)="api.activeTab.set('expedientes')">
+              <span class="fas fa-clock-rotate-left me-2"></span>Historial de Consultas
             </button>
           </div>
         </div>
-      </div>
+      </section>
 
-      <!-- 4 Tarjetas KPI Estilo Phoenix -->
+      <!-- 4 INDICADORES OPERATIVOS SOBRIOS -->
       <div class="row g-3">
         <div class="col-sm-6 col-xl-3">
-          <div class="card border border-translucent h-100 shadow-sm phoenix-kpi-card">
+          <div class="card h-100">
             <div class="card-body p-3">
-              <div class="d-flex justify-content-between align-items-start mb-2">
-                <span class="fs-10 text-uppercase fw-bold text-body-tertiary">Corpus Oficial Indexado</span>
-                <span class="kpi-icon-box bg-warning-subtle text-warning"><span class="fas fa-scale-balanced"></span></span>
-              </div>
-              <div class="fs-4 fw-bolder mb-1">{{ metrics()?.total_records ?? 67 }}</div>
-              <div class="fs-10 text-body-tertiary">
-                {{ metrics()?.articles_count ?? 34 }} leyes · {{ metrics()?.jurisprudence_count ?? 33 }} fallos TSJ
+              <div class="vx-mono fs-11 text-uppercase text-body-tertiary mb-1">Normas y Fallos</div>
+              <div class="fs-3 fw-bold mb-1">{{ metrics()?.total_records ?? 67 }}</div>
+              <div class="fs-11 text-body-tertiary">
+                {{ metrics()?.articles_count ?? 34 }} normas · {{ metrics()?.jurisprudence_count ?? 33 }} sentencias TSJ
               </div>
             </div>
           </div>
         </div>
 
         <div class="col-sm-6 col-xl-3">
-          <div class="card border border-translucent h-100 shadow-sm phoenix-kpi-card">
+          <div class="card h-100">
             <div class="card-body p-3">
-              <div class="d-flex justify-content-between align-items-start mb-2">
-                <span class="fs-10 text-uppercase fw-bold text-body-tertiary">Expedientes Activos</span>
-                <span class="kpi-icon-box bg-info-subtle text-info"><span class="fas fa-folder-open"></span></span>
-              </div>
-              <div class="fs-4 fw-bolder mb-1">{{ metrics()?.expedientes_count ?? 5 }}</div>
-              <div class="fs-10 text-danger fw-semibold">
-                <span class="fas fa-triangle-exclamation me-1"></span>{{ metrics()?.derogados_count ?? 5 }} normas derogadas vigiladas
+              <div class="vx-mono fs-11 text-uppercase text-body-tertiary mb-1">Expedientes Activos</div>
+              <div class="fs-3 fw-bold mb-1">{{ metrics()?.expedientes_count ?? 5 }}</div>
+              <div class="fs-11 text-warning">
+                {{ metrics()?.derogados_count ?? 5 }} normas derogadas vigiladas
               </div>
             </div>
           </div>
         </div>
 
         <div class="col-sm-6 col-xl-3">
-          <div class="card border border-translucent h-100 shadow-sm phoenix-kpi-card">
+          <div class="card h-100">
             <div class="card-body p-3">
-              <div class="d-flex justify-content-between align-items-start mb-2">
-                <span class="fs-10 text-uppercase fw-bold text-body-tertiary">Precisión Validada (IA)</span>
-                <span class="kpi-icon-box bg-success-subtle text-success"><span class="fas fa-check-double"></span></span>
+              <div class="vx-mono fs-11 text-uppercase text-body-tertiary mb-1">Motor IA Local</div>
+              <div class="fs-5 fw-bold mb-1 text-primary">
+                {{ api.health()?.lfm3?.available ? 'LFM3-1.7B Activo' : 'BM25 Local' }}
               </div>
-              <div class="fs-4 fw-bolder text-success mb-1">{{ metrics()?.accuracy_pct ?? 100 }}%</div>
-              <div class="fs-10 text-body-tertiary">
-                Bitácora Zero Trust: {{ metrics()?.audit_count ?? api.auditEntries().length }} eventos
+              <div class="fs-11 text-body-tertiary">
+                Latencia actual: {{ api.lastLatencyMs() }} ms
               </div>
             </div>
           </div>
         </div>
 
         <div class="col-sm-6 col-xl-3">
-          <div class="card border border-translucent h-100 shadow-sm phoenix-kpi-card">
+          <div class="card h-100">
             <div class="card-body p-3">
-              <div class="d-flex justify-content-between align-items-start mb-2">
-                <span class="fs-10 text-uppercase fw-bold text-body-tertiary">Celeridad Procesal</span>
-                <span class="kpi-icon-box bg-primary-subtle text-primary"><span class="fas fa-bolt"></span></span>
-              </div>
-              <div class="fs-4 fw-bolder mb-1">-70% tiempo</div>
-              <div class="fs-10 text-body-tertiary">
-                LFM3-1.7B Local · {{ api.lastLatencyMs() }} ms RAG
+              <div class="vx-mono fs-11 text-uppercase text-body-tertiary mb-1">Registro Documental</div>
+              <div class="fs-3 fw-bold mb-1">{{ metrics()?.audit_count ?? api.auditEntries().length }}</div>
+              <div class="fs-11 text-body-tertiary">
+                Bitácora SHA-256 · Actualizado hoy
               </div>
             </div>
           </div>
         </div>
       </div>
 
-      <!-- Gráficas Analíticas Phoenix (ECharts 100% Offline) -->
+      <!-- MÓDULOS OPERATIVOS EN FORMATO TABLA SOBRIA -->
+      <div class="card">
+        <div class="card-header py-2 px-3 d-flex justify-content-between align-items-center">
+          <span class="fw-bold fs-9">Módulos de Trabajo Jurídico</span>
+          <span class="vx-mono fs-11 text-body-tertiary">Procesamiento local</span>
+        </div>
+        <div class="table-responsive">
+          <table class="table table-sm table-hover align-middle mb-0 fs-9">
+            <thead>
+              <tr class="vx-mono text-body-tertiary fs-11">
+                <th class="ps-3">MÓDULO</th>
+                <th>FUNCIÓN OPERATIVA</th>
+                <th>ALCANCE / FORMATO</th>
+                <th class="text-end pe-3">ACCESO</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="ps-3 fw-semibold">Consulta Jurídica (LEX AI)</td>
+                <td class="text-body-secondary">Consultas por texto o dictado de voz sobre normativa venezolana y sentencias TSJ.</td>
+                <td class="vx-mono fs-11 text-body-tertiary">LFM3-1.7B · BM25</td>
+                <td class="text-end pe-3">
+                  <button type="button" class="btn btn-sm btn-phoenix-secondary py-0 px-2 fs-11" (click)="api.activeTab.set('bibliotecario')">Abrir</button>
+                </td>
+              </tr>
+              <tr>
+                <td class="ps-3 fw-semibold">Corrector de Escritos</td>
+                <td class="text-body-secondary">Revisión formal, comparación Diff, anonimización y exportación de escritos.</td>
+                <td class="vx-mono fs-11 text-body-tertiary">PDF · DOCX · TXT</td>
+                <td class="text-end pe-3">
+                  <button type="button" class="btn btn-sm btn-phoenix-secondary py-0 px-2 fs-11" (click)="api.activeTab.set('corrector')">Abrir</button>
+                </td>
+              </tr>
+              <tr>
+                <td class="ps-3 fw-semibold">Digitalización OCR</td>
+                <td class="text-body-secondary">Extracción y transcripción local de texto desde imágenes y documentos escaneados.</td>
+                <td class="vx-mono fs-11 text-body-tertiary">PNG · JPG · PDF</td>
+                <td class="text-end pe-3">
+                  <button type="button" class="btn btn-sm btn-phoenix-secondary py-0 px-2 fs-11" (click)="api.activeTab.set('ocr')">Abrir</button>
+                </td>
+              </tr>
+              <tr>
+                <td class="ps-3 fw-semibold">Normativa y Corpus</td>
+                <td class="text-body-secondary">Inspección de vigencia normativa, integridad SHA-256 y detección de derogatorias.</td>
+                <td class="vx-mono fs-11 text-body-tertiary">CRBV · CC · CP · TSJ</td>
+                <td class="text-end pe-3">
+                  <button type="button" class="btn btn-sm btn-phoenix-secondary py-0 px-2 fs-11" (click)="api.activeTab.set('boveda')">Abrir</button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- GRÁFICAS ANALÍTICAS OFFLINE -->
       <div class="row g-3">
         <div class="col-lg-7">
-          <div class="card border border-translucent h-100 shadow-sm">
-            <div class="card-header bg-body-tertiary py-2 px-3 d-flex justify-content-between align-items-center">
+          <div class="card h-100">
+            <div class="card-header py-2 px-3 d-flex justify-content-between align-items-center">
               <span class="fw-bold fs-9">
-                <span class="fas fa-chart-bar lexven-gold-text me-2"></span>Reducción de Tiempos por Acto Procesal (Minutos)
+                <span class="fas fa-chart-bar lexven-gold-text me-2"></span>Reducción de Tiempos por Acto Procesal (min)
               </span>
-              <span class="fs-11 text-body-tertiary">Manual vs. LexVen Local</span>
+              <span class="vx-mono fs-11 text-body-tertiary">MANUAL VS LEXVEN</span>
             </div>
             <div class="card-body p-2">
               <div #chartTiempo style="height: 250px; width: 100%;"></div>
@@ -122,12 +160,12 @@ declare const echarts: any;
         </div>
 
         <div class="col-lg-5">
-          <div class="card border border-translucent h-100 shadow-sm">
-            <div class="card-header bg-body-tertiary py-2 px-3 d-flex justify-content-between align-items-center">
+          <div class="card h-100">
+            <div class="card-header py-2 px-3 d-flex justify-content-between align-items-center">
               <span class="fw-bold fs-9">
-                <span class="fas fa-chart-pie text-info me-2"></span>Cobertura del Corpus por Materia
+                <span class="fas fa-chart-pie lexven-gold-text me-2"></span>Cobertura del Corpus por Materia
               </span>
-              <span class="fs-11 text-body-tertiary">7 Materias VE</span>
+              <span class="vx-mono fs-11 text-body-tertiary">7 MATERIAS VE</span>
             </div>
             <div class="card-body p-2">
               <div #chartMateria style="height: 250px; width: 100%;"></div>
@@ -136,110 +174,67 @@ declare const echarts: any;
         </div>
       </div>
 
-      <!-- Accesos Rápidos + Causas Recientes del Despacho -->
-      <div class="row g-3">
-        <div class="col-lg-8">
-          <div class="card border border-translucent h-100 shadow-sm">
-            <div class="card-header bg-body-tertiary py-2 px-3 d-flex justify-content-between align-items-center">
-              <span class="fw-bold fs-9">
-                <span class="fas fa-briefcase lexven-gold-text me-2"></span>Causas Recientes del Despacho
-              </span>
-              <button type="button" class="btn btn-sm btn-link text-decoration-none p-0 fs-10" (click)="api.activeTab.set('expedientes')">
-                Ver todos los expedientes →
-              </button>
-            </div>
-            <div class="table-responsive">
-              <table class="table table-sm table-hover align-middle mb-0 fs-9">
-                <thead>
-                  <tr class="text-body-tertiary fs-10">
-                    <th class="ps-3">Expediente</th>
-                    <th>Materia</th>
-                    <th>Estado</th>
-                    <th>Vencimiento</th>
-                    <th class="text-end pe-3">Acción rápida</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  @for (c of metrics()?.recent_cases || []; track c.expediente) {
-                    <tr>
-                      <td class="ps-3">
-                        <div class="fw-bold">{{ c.expediente }}</div>
-                        <div class="fs-11 text-body-tertiary text-truncate" style="max-width: 240px;">{{ c.partes }}</div>
-                      </td>
-                      <td><span class="badge bg-primary-subtle text-primary">{{ c.materia }}</span></td>
-                      <td>
-                        <span
-                          class="badge"
-                          [class.bg-danger-subtle]="c.severidad === 'danger'"
-                          [class.text-danger]="c.severidad === 'danger'"
-                          [class.bg-warning-subtle]="c.severidad === 'warning'"
-                          [class.text-warning]="c.severidad === 'warning'"
-                          [class.bg-info-subtle]="c.severidad === 'info'"
-                          [class.text-info]="c.severidad === 'info'"
-                          [class.bg-success-subtle]="c.severidad === 'success'"
-                          [class.text-success]="c.severidad === 'success'"
-                        >
-                          {{ c.estado }}
-                        </span>
-                      </td>
-                      <td class="fs-10">{{ c.vence }}</td>
-                      <td class="text-end pe-3">
-                        <button
-                          type="button"
-                          class="btn btn-sm btn-phoenix-primary py-0 px-2 fs-10"
-                          (click)="openCaseInCorrector(c)"
-                        >
-                          {{ c.severidad === 'danger' ? 'Auditar' : 'Trabajar' }}
-                        </button>
-                      </td>
-                    </tr>
-                  }
-                </tbody>
-              </table>
-            </div>
-          </div>
+      <!-- CAUSAS RECIENTES DEL DESPACHO -->
+      <div class="card">
+        <div class="card-header py-2 px-3 d-flex justify-content-between align-items-center">
+          <span class="fw-bold fs-9">
+            <span class="fas fa-briefcase lexven-gold-text me-2"></span>Causas Recientes del Despacho
+          </span>
+          <button type="button" class="btn btn-sm btn-link text-decoration-none p-0 vx-mono fs-11" (click)="api.activeTab.set('expedientes')">
+            Ver expedientes →
+          </button>
         </div>
-
-        <div class="col-lg-4">
-          <div class="card border border-translucent h-100 shadow-sm">
-            <div class="card-header bg-body-tertiary py-2 px-3">
-              <span class="fw-bold fs-9">
-                <span class="fas fa-rocket text-success me-2"></span>Escalabilidad &amp; Flujo Directo
-              </span>
-            </div>
-            <div class="card-body p-3 d-flex flex-column gap-2">
-              <button
-                type="button"
-                class="btn btn-phoenix-secondary text-start d-flex justify-content-between align-items-center"
-                (click)="api.activeTab.set('ocr')"
-              >
-                <span><span class="fas fa-file-pdf text-info me-2"></span>Digitalizar escrito (OCR VL-2B)</span>
-                <span class="fas fa-chevron-right fs-11"></span>
-              </button>
-              <button
-                type="button"
-                class="btn btn-phoenix-secondary text-start d-flex justify-content-between align-items-center"
-                (click)="api.activeTab.set('boveda')"
-              >
-                <span><span class="fas fa-database text-success me-2"></span>Verificar Bóveda SHA-256</span>
-                <span class="fas fa-chevron-right fs-11"></span>
-              </button>
-              <button
-                type="button"
-                class="btn btn-phoenix-secondary text-start d-flex justify-content-between align-items-center"
-                (click)="api.activeTab.set('sync')"
-              >
-                <span><span class="fas fa-arrows-rotate lexven-gold-text me-2"></span>Feedback &amp; Sync Híbrido</span>
-                <span class="fas fa-chevron-right fs-11"></span>
-              </button>
-
-              <div class="mt-auto p-2 rounded border border-translucent bg-body-tertiary fs-10 text-body-tertiary">
-                <strong>Arquitectura Escalable:</strong> Opera 100% local hoy y permite sincronizar paquetes firmados del TSJ/Gaceta al conectar internet en el futuro.
-              </div>
-            </div>
-          </div>
+        <div class="table-responsive">
+          <table class="table table-sm table-hover align-middle mb-0 fs-9">
+            <thead>
+              <tr class="vx-mono text-body-tertiary fs-11">
+                <th class="ps-3">EXPEDIENTE</th>
+                <th>MATERIA</th>
+                <th>ESTADO</th>
+                <th>VENCIMIENTO</th>
+                <th class="text-end pe-3">ACCIÓN</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (c of metrics()?.recent_cases || []; track c.expediente) {
+                <tr>
+                  <td class="ps-3">
+                    <div class="fw-bold vx-mono fs-10">{{ c.expediente }}</div>
+                    <div class="fs-11 text-body-tertiary text-truncate" style="max-width: 240px;">{{ c.partes }}</div>
+                  </td>
+                  <td><span class="vx-chip">{{ c.materia }}</span></td>
+                  <td>
+                    <span
+                      class="badge vx-mono fs-11"
+                      [class.bg-danger-subtle]="c.severidad === 'danger'"
+                      [class.text-danger]="c.severidad === 'danger'"
+                      [class.bg-warning-subtle]="c.severidad === 'warning'"
+                      [class.text-warning]="c.severidad === 'warning'"
+                      [class.bg-info-subtle]="c.severidad === 'info'"
+                      [class.text-info]="c.severidad === 'info'"
+                      [class.bg-success-subtle]="c.severidad === 'success'"
+                      [class.text-success]="c.severidad === 'success'"
+                    >
+                      {{ c.estado }}
+                    </span>
+                  </td>
+                  <td class="vx-mono fs-11">{{ c.vence }}</td>
+                  <td class="text-end pe-3">
+                    <button
+                      type="button"
+                      class="btn btn-sm btn-phoenix-primary py-0 px-2 vx-mono fs-11"
+                      (click)="openCaseInCorrector(c)"
+                    >
+                      {{ c.severidad === 'danger' ? 'Corregir' : 'Trabajar' }}
+                    </button>
+                  </td>
+                </tr>
+              }
+            </tbody>
+          </table>
         </div>
       </div>
+
     </div>
   `,
 })
@@ -308,10 +303,10 @@ export class DashboardComponent implements OnInit, AfterViewInit, OnDestroy {
   private renderCharts(m: DashboardMetrics, darkOverride?: boolean): void {
     if (typeof echarts === 'undefined') return;
     const isDark = darkOverride ?? this.api.darkTheme();
-    const textColor = isDark ? '#9aa7be' : '#536075';
-    const gridBorder = isDark ? 'rgba(201,162,75,0.12)' : 'rgba(24,42,74,0.1)';
-    const accentColor = isDark ? '#C9A24B' : '#182A4A';
-    const secondaryColor = isDark ? '#3B527A' : '#8FA0BC';
+    const textColor = isDark ? '#94a3b8' : '#475569';
+    const gridBorder = isDark ? 'rgba(51, 65, 85, 0.45)' : 'rgba(203, 213, 225, 0.7)';
+    const accentColor = isDark ? '#3b82f6' : '#1d4ed8';
+    const secondaryColor = isDark ? '#334155' : '#94a3b8';
 
     if (this.chartTiempoRef?.nativeElement) {
       this.chartTiempoInst?.dispose();
@@ -362,8 +357,8 @@ export class DashboardComponent implements OnInit, AfterViewInit, OnDestroy {
             center: ['50%', '38%'],
             label: { show: false },
             color: isDark
-              ? ['#C9A24B', '#2C4E86', '#1E9C6C', '#5C7299', '#9E7B30', '#38578A', '#7385A3']
-              : ['#182A4A', '#314D7A', '#9E7623', '#177852', '#5A6D8C', '#7A6128', '#415A80'],
+              ? ['#3b82f6', '#1e40af', '#64748b', '#10b981', '#d97706', '#475569', '#60a5fa']
+              : ['#1d4ed8', '#3b82f6', '#64748b', '#059669', '#d97706', '#94a3b8', '#2563eb'],
             data: m.materia_distribution,
           },
         ],

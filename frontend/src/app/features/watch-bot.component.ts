@@ -33,12 +33,12 @@ import { LexvenApiService } from '../core/services/lexven-api.service';
             <span class="lv-watch-ring"></span>
             <img
               [src]="'assets/img/avatar/bot-' + watchMood() + '.png'"
-              alt="LexVen Asistente 3D"
+              alt="LEX AI"
               class="lv-watch-bot-img"
             />
           </button>
 
-          <div class="lv-watch-title">LexVen Consultas · 100% Local</div>
+          <div class="lv-watch-title">LEX AI · 100% Local</div>
 
           <!-- Onda Osciloscopio Reactiva -->
           <div class="lv-watch-wave-wrap" [class.active]="listening() || speaking() || thinking()">
@@ -70,7 +70,7 @@ import { LexvenApiService } from '../core/services/lexven-api.service';
               <div class="lv-watch-q">{{ lastQuestion() }}</div>
             }
             <div class="lv-watch-a">
-              {{ lastAnswer() || 'Pulsa el robot 3D para consultar cualquier artículo o criterio del TSJ por voz.' }}
+              {{ lastAnswer() || 'Pulsa LEX AI para consultar cualquier artículo o criterio del TSJ por voz.' }}
             </div>
             @if (lastSource(); as src) {
               <div class="lv-watch-src mt-1">

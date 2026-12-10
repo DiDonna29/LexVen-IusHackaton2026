@@ -121,6 +121,7 @@ class JurisprudenceRAG:
     def __init__(self, jur_path: str | Path, corpus_path: str | Path | None = None) -> None:
         self.data_path = Path(jur_path)
         self.corpus_path = Path(corpus_path) if corpus_path else self.data_path.parent / "corpus_ve.json"
+        self.custom_path = self.data_path.parent / "custom_normativa.json"
         self.docs: list[dict[str, Any]] = []
         self.articles: list[dict[str, Any]] = []
         self.unified_records: list[dict[str, Any]] = []
@@ -144,15 +145,16 @@ class JurisprudenceRAG:
             self.docs.append(enriched)
 
         self.articles = []
-        if self.corpus_path.exists():
-            with self.corpus_path.open("r", encoding="utf-8") as fh:
-                raw_art = json.load(fh)
-            for art in raw_art:
-                art["sha256"] = sha256_text(
-                    f"{art['id']}|{art['cuerpo']}|{art['articulo']}|{art['texto']}"
-                )
-                art["tipo"] = "NORMA"
-                self.articles.append(art)
+        for path in (self.corpus_path, self.custom_path):
+            if path.exists():
+                with path.open("r", encoding="utf-8") as fh:
+                    raw_art = json.load(fh)
+                for art in raw_art:
+                    art["sha256"] = sha256_text(
+                        f"{art['id']}|{art['cuerpo']}|{art['articulo']}|{art['texto']}"
+                    )
+                    art["tipo"] = "NORMA"
+                    self.articles.append(art)
 
         self.unified_records = []
         for art in self.articles:
@@ -162,6 +164,56 @@ class JurisprudenceRAG:
 
         self._build_index()
         self._compute_body_hashes()
+
+    def add_custom_norms(self, entries: list[dict[str, Any]]) -> dict[str, Any]:
+        """Persist custom normative articles/documents locally and refresh the BM25 index."""
+        existing: list[dict[str, Any]] = []
+        if self.custom_path.exists():
+            try:
+                with self.custom_path.open("r", encoding="utf-8") as fh:
+                    existing = json.load(fh)
+            except Exception:
+                existing = []
+
+        added: list[dict[str, Any]] = []
+        for idx, item in enumerate(entries, start=1):
+            texto = (item.get("texto") or "").strip()
+            if not texto:
+                continue
+            cuerpo = (item.get("cuerpo") or "Normativa Incorporada").strip()
+            articulo = (item.get("articulo") or f"Sección {len(existing) + idx}").strip()
+            titulo = (item.get("titulo") or articulo).strip()
+            gaceta = (item.get("gaceta") or "Documento incorporado localmente").strip()
+            vigencia = (item.get("vigencia") or "VIGENTE").strip().upper()
+            if vigencia not in {"VIGENTE", "REFORMADO", "DEROGADO"}:
+                vigencia = "VIGENTE"
+            uid = f"custom-{sha256_text(f'{cuerpo}|{articulo}|{texto}')[:10]}"
+            norm_item = {
+                "id": uid,
+                "cuerpo": cuerpo,
+                "cuerpo_completo": item.get("cuerpo_completo") or cuerpo,
+                "articulo": articulo,
+                "titulo": titulo,
+                "gaceta": gaceta,
+                "vigencia": vigencia,
+                "texto": texto,
+                "palabras_clave": item.get("palabras_clave") or list(dict.fromkeys(tokenize(f"{cuerpo} {titulo} {texto}")))[:12],
+                "custom": True,
+            }
+            if not any(e.get("id") == uid for e in existing):
+                existing.append(norm_item)
+                added.append(norm_item)
+
+        with self.custom_path.open("w", encoding="utf-8") as fh:
+            json.dump(existing, fh, ensure_ascii=False, indent=2)
+
+        self.reload()
+        return {
+            "added_count": len(added),
+            "added": added,
+            "total_records": len(self.unified_records),
+            "bodies": self.get_corpus_summary(),
+        }
 
     @staticmethod
     def _enrich_jurisprudence(doc: dict[str, Any]) -> dict[str, Any]:

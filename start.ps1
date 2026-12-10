@@ -1,8 +1,13 @@
 ﻿$ErrorActionPreference = "Stop"
 
-$ollamaExe = "$env:LOCALAPPDATA\Programs\Ollama\ollama.exe"
-if (-not (Get-Command ollama -ErrorAction SilentlyContinue) -and (Test-Path $ollamaExe)) {
-    $env:Path += ";$env:LOCALAPPDATA\Programs\Ollama"
+$ollamaExe = @("E:\Ollama\ollama.exe", "$env:LOCALAPPDATA\Programs\Ollama\ollama.exe") |
+    Where-Object { Test-Path $_ } |
+    Select-Object -First 1
+if (-not (Get-Command ollama -ErrorAction SilentlyContinue) -and $ollamaExe) {
+    $env:Path += ";$(Split-Path $ollamaExe -Parent)"
+}
+if (-not $env:OLLAMA_MODELS -and (Test-Path "E:\Ollama\models")) {
+    $env:OLLAMA_MODELS = "E:\Ollama\models"
 }
 
 if (Get-Command ollama -ErrorAction SilentlyContinue) {

@@ -34,6 +34,14 @@ def extract_text_from_bytes(filename: str, raw_bytes: bytes) -> str:
             if txt:
                 pages.append(f"[Página {page_num}]\n{txt}")
         text = "\n\n".join(pages)
+        if len(text.strip()) < 35:
+            try:
+                from forensic_tools import extract_pdf_text_or_ocr
+                ocr_txt, _ = extract_pdf_text_or_ocr(filename, raw_bytes)
+                if ocr_txt.strip():
+                    text = ocr_txt
+            except Exception:
+                pass
     elif ext == ".docx":
         text = _extract_docx_text(raw_bytes)
     else:

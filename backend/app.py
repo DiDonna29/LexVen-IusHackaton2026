@@ -7,17 +7,21 @@ from pathlib import Path
 from typing import Any
 from urllib.parse import parse_qs, unquote, urlparse
 
-from documents import DocumentStore
+from documents import DocumentStore, extract_text_from_bytes
 from forensic_tools import (
     SAMPLE_DRAFTS,
     AuditLogger,
     audit_party_filing,
+    build_docx_bytes,
+    build_pdf_bytes,
     correct_legal_text,
     generate_forensic_template,
     run_local_ocr,
+    transcribe_wav_audio,
 )
 from legal_workspace import (
     DEADLINE_RULES,
+    ChatHistoryStore,
     ExpedientesStore,
     FeedbackSyncStore,
     calculate_procedural_deadline,
@@ -33,13 +37,14 @@ rag = JurisprudenceRAG(DATA_FILE, CORPUS_FILE)
 doc_store = DocumentStore()
 audit_log = AuditLogger()
 expedientes_store = ExpedientesStore()
+chat_history_store = ChatHistoryStore()
 feedback_sync = FeedbackSyncStore()
 MAX_UPLOAD_BYTES = 10 * 1024 * 1024
 
 SYSTEM_PROMPT = (
-    "Eres LexVen, asistente jurídico de los tribunales de la República Bolivariana de Venezuela (TSJ / DEM). "
+    "Eres LEX AI, el asistente jurídico inteligente de LexVen para el derecho venezolano (CRBV, Código Civil, Penal, CPC, Infogobierno y TSJ). "
     "Axioma: Toda afirmación jurídica se cita con fuente oficial, sentencia y fecha de gaceta, o no se emite. "
-    "No inventes normas ni países extranjeros. Responde de forma breve, directa y forense usando ÚNICAMENTE las fuentes entregadas. "
+    "No inventes normas ni países extranjeros. Responde de forma breve, clara, interactiva y forense usando ÚNICAMENTE las fuentes y cálculos entregados. "
     "Solo indica DEROGADO si el texto del contexto tiene vigencia=DEROGADO; nunca llames derogado a un artículo VIGENTE o REFORMADO."
 )
 
@@ -128,7 +133,32 @@ def handle_chat_payload(payload: dict[str, Any]) -> tuple[int, dict[str, Any]]:
             f"DOCUMENTO ANEXADO ({doc_ctx['filename']}, {doc_ctx['char_count']} caracteres):\n"
             f"{doc_ctx['excerpt_text']}"
         )
-    sections.append(f"CONSULTA DEL OPERADOR JUDICIAL:\n{message}")
+
+    # Si la consulta menciona lapsos, plazos o vencimientos procesales, inyecta el cálculo exacto en chat
+    q_low = message.lower()
+    if any(k in q_low for k in ("lapso", "plazo", "vencimiento", "contestacion", "contestación", "apelacion", "apelación", "pruebas", "casacion", "casación", "computo", "cómputo")):
+        matched_rule = "cpc_contestacion"
+        if "apel" in q_low:
+            matched_rule = "cpc_apelacion" if "labor" not in q_low and "loptra" not in q_low else "loptra_apelacion"
+        elif "evacu" in q_low:
+            matched_rule = "cpc_evacuacion_pruebas"
+        elif "promoc" in q_low or "prueba" in q_low:
+            matched_rule = "cpc_promocion_pruebas"
+        elif "casac" in q_low:
+            matched_rule = "cpc_casacion"
+        elif "penal" in q_low or "copp" in q_low:
+            matched_rule = "copp_apelacion_auto"
+        elif "contencioso" in q_low or "lojca" in q_low:
+            matched_rule = "lojca_nulidad_caducidad"
+        calc = calculate_procedural_deadline(matched_rule, "")
+        sections.append(
+            "REFERENCIA DE CÓMPUTO DE LAPSO PROCESAL (CONSULTA EXCEPCIONAL):\n"
+            f"- Acto: {calc['nombre']} ({calc['norma']}, {calc['materia']})\n"
+            f"- Duración: {calc['dias']} días ({calc['tipo_computo']})\n"
+            f"- Ejemplo desde hoy ({calc['fecha_inicio']}): vence el {calc['fecha_vencimiento']} ({calc['descripcion']})"
+        )
+
+    sections.append(f"CONSULTA DEL USUARIO:\n{message}")
 
     messages.append({"role": "user", "content": "\n\n".join(sections)})
     return 200, {
@@ -275,6 +305,15 @@ class LexVEHandler(BaseHTTPRequestHandler):
             self._send_json(200, {"cases": expedientes_store.list_cases()})
             return
 
+        if parsed.path == "/api/chat-history":
+            qs = parse_qs(parsed.query)
+            q = (qs.get("q", [""])[0]).strip()
+            materia = (qs.get("materia", ["Todas"])[0]).strip()
+            page = int(qs.get("page", ["1"])[0] or "1")
+            page_size = int(qs.get("page_size", ["6"])[0] or "6")
+            self._send_json(200, chat_history_store.query(q=q, materia=materia, page=page, page_size=page_size))
+            return
+
         if parsed.path == "/api/feedback-sync":
             self._send_json(200, feedback_sync.get_state())
             return
@@ -305,6 +344,11 @@ class LexVEHandler(BaseHTTPRequestHandler):
             deleted = doc_store.delete(doc_id)
             self._send_json(200 if deleted else 404, {"deleted": deleted})
             return
+        if parsed.path.startswith("/api/chat-history/"):
+            sid = parsed.path.split("/api/chat-history/", 1)[1].strip("/")
+            deleted = chat_history_store.delete(sid)
+            self._send_json(200 if deleted else 404, {"deleted": deleted})
+            return
         self._send_json(404, {"error": "Ruta no encontrada"})
 
     def do_POST(self) -> None:
@@ -313,12 +357,28 @@ class LexVEHandler(BaseHTTPRequestHandler):
             self._handle_upload(parsed)
             return
 
+        if parsed.path == "/api/corrector/extract":
+            self._handle_corrector_extract(parsed)
+            return
+
+        if parsed.path == "/api/corpus/add":
+            self._handle_corpus_add(parsed)
+            return
+
+        if parsed.path == "/api/ocr":
+            self._handle_ocr_request(parsed)
+            return
+
+        if parsed.path == "/api/transcribe-audio":
+            self._handle_audio_transcribe(parsed)
+            return
+
         payload = self._read_json()
         if payload is None:
             self._send_json(400, {"error": "JSON inválido."})
             return
 
-        role = payload.get("role", "Juez")
+        role = payload.get("role", "Usuario")
         expediente = payload.get("expediente", "AP11-V-2026-004812")
 
         if parsed.path == "/api/corpus/tamper":
@@ -340,14 +400,43 @@ class LexVEHandler(BaseHTTPRequestHandler):
             if not text:
                 self._send_json(400, {"error": "El borrador está vacío."})
                 return
-            result = correct_legal_text(text, anonymize=anonymize)
+            result = correct_legal_text(text, anonymize=anonymize, rag=rag)
             audit_log.record(
                 role=role,
-                action="CORRECCION_FORENSE_BLINDADA",
+                action="CORRECCION_JURIDICA_IA",
                 detail=f"{result['integrity_summary']} | Anonimización: {'ON' if anonymize else 'OFF'}",
                 expediente=expediente,
             )
             self._send_json(200, result)
+            return
+
+        if parsed.path == "/api/corrector/export":
+            text = (payload.get("text") or "").strip()
+            fmt = (payload.get("format") or "txt").lower().strip(".")
+            title = (payload.get("title") or "Escrito Jurídico Corregido - LexVen").strip()
+            if not text:
+                self._send_json(400, {"error": "No hay texto corregido para descargar."})
+                return
+            if fmt == "docx":
+                data = build_docx_bytes(text, title=title)
+                mime = "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+                fname = "escrito_corregido_lexven.docx"
+            elif fmt == "pdf":
+                data = build_pdf_bytes(text, title=title)
+                mime = "application/pdf"
+                fname = "escrito_corregido_lexven.pdf"
+            else:
+                data = text.encode("utf-8")
+                mime = "text/plain; charset=utf-8"
+                fname = "escrito_corregido_lexven.txt"
+
+            self.send_response(200)
+            self._send_cors()
+            self.send_header("Content-Type", mime)
+            self.send_header("Content-Disposition", f'attachment; filename="{fname}"')
+            self.send_header("Content-Length", str(len(data)))
+            self.end_headers()
+            self.wfile.write(data)
             return
 
         if parsed.path == "/api/plantillas":
@@ -378,18 +467,6 @@ class LexVEHandler(BaseHTTPRequestHandler):
                 role=role,
                 action="AUDITORIA_PREVENTIVA_VIGENCIA",
                 detail=f"{result['estado_global']} ({result['derogadas']} citas derogadas)",
-                expediente=expediente,
-            )
-            self._send_json(200, result)
-            return
-
-        if parsed.path == "/api/ocr":
-            filename = payload.get("filename", "escrito_escaneado_tribunal_2026.pdf")
-            result = run_local_ocr(filename, is_sample=True)
-            audit_log.record(
-                role=role,
-                action="EXTRACCION_OCR_LFM3_VL",
-                detail=f"Extracción local multimodal de '{result['filename']}' ({result['pages']} págs.)",
                 expediente=expediente,
             )
             self._send_json(200, result)
@@ -429,6 +506,11 @@ class LexVEHandler(BaseHTTPRequestHandler):
                 expediente=created["expediente"],
             )
             self._send_json(200, {"case": created, "cases": expedientes_store.list_cases()})
+            return
+
+        if parsed.path == "/api/chat-history":
+            rec = chat_history_store.upsert(payload)
+            self._send_json(200, {"record": rec})
             return
 
         if parsed.path == "/api/feedback":
@@ -555,31 +637,33 @@ class LexVEHandler(BaseHTTPRequestHandler):
         except (BrokenPipeError, ConnectionResetError):
             return
 
-    def _handle_upload(self, parsed: Any) -> None:
+    def _read_uploaded_bytes(self, parsed: Any) -> tuple[str, bytes, dict[str, Any]]:
         length = int(self.headers.get("Content-Length", "0"))
         if length <= 0:
-            self._send_json(400, {"error": "Archivo vacío."})
-            return
+            raise ValueError("Archivo vacío.")
         if length > MAX_UPLOAD_BYTES:
-            self._send_json(413, {"error": "El archivo supera el límite de 10 MB."})
-            return
+            raise ValueError("El archivo supera el límite de 10 MB.")
 
         raw = self.rfile.read(length)
         content_type = (self.headers.get("Content-Type") or "").lower()
-        try:
-            if "application/json" in content_type:
-                body = json.loads(raw.decode("utf-8"))
-                filename = body.get("filename") or "documento.txt"
-                raw_bytes = base64.b64decode(body.get("content_base64") or "")
-            else:
-                qs = parse_qs(parsed.query)
-                header_name = self.headers.get("X-Filename")
-                filename = unquote(header_name or qs.get("filename", ["documento.txt"])[0])
-                raw_bytes = raw
+        if "application/json" in content_type:
+            body = json.loads(raw.decode("utf-8"))
+            filename = body.get("filename") or "documento.txt"
+            b64 = body.get("content_base64") or ""
+            raw_bytes = base64.b64decode(b64) if b64 else b""
+            return filename, raw_bytes, body
 
+        qs = parse_qs(parsed.query)
+        header_name = self.headers.get("X-Filename")
+        filename = unquote(header_name or qs.get("filename", ["documento.txt"])[0])
+        return filename, raw, {}
+
+    def _handle_upload(self, parsed: Any) -> None:
+        try:
+            filename, raw_bytes, _ = self._read_uploaded_bytes(parsed)
             meta = doc_store.add_document(filename, raw_bytes)
             audit_log.record(
-                role="Secretario",
+                role="Usuario",
                 action="DOCUMENTO_ANEXADO_LOCAL",
                 detail=f"{meta['filename']} ({meta['char_count']} chars, {meta['chunks_count']} fragmentos)",
                 expediente="ANEXO-DOC",
@@ -589,6 +673,116 @@ class LexVEHandler(BaseHTTPRequestHandler):
             self._send_json(400, {"error": str(exc)})
         except Exception as exc:
             self._send_json(400, {"error": f"Error procesando documento: {exc}"})
+
+    def _handle_corrector_extract(self, parsed: Any) -> None:
+        try:
+            filename, raw_bytes, _ = self._read_uploaded_bytes(parsed)
+            ext = Path(filename).suffix.lower()
+            if ext in {".png", ".jpg", ".jpeg", ".webp", ".bmp", ".tif", ".tiff"}:
+                ocr_out = run_local_ocr(filename, raw_bytes=raw_bytes, is_sample=False)
+                text = (ocr_out.get("extracted_text") or "").strip()
+            else:
+                text = extract_text_from_bytes(filename, raw_bytes)
+            self._send_json(200, {"filename": Path(filename).name, "text": text})
+        except ValueError as exc:
+            self._send_json(400, {"error": str(exc)})
+        except Exception as exc:
+            self._send_json(400, {"error": f"Error extrayendo archivo: {exc}"})
+
+    def _handle_corpus_add(self, parsed: Any) -> None:
+        try:
+            from documents import chunk_text
+            qs = parse_qs(parsed.query)
+            content_type = (self.headers.get("Content-Type") or "").lower()
+            entries: list[dict[str, Any]] = []
+
+            if "application/json" in content_type:
+                length = int(self.headers.get("Content-Length", "0"))
+                body = json.loads(self.rfile.read(length).decode("utf-8"))
+                cuerpo = (body.get("cuerpo") or "Normativa Incorporada").strip()
+                articulo = (body.get("articulo") or "Art. s/n").strip()
+                titulo = (body.get("titulo") or articulo).strip()
+                gaceta = (body.get("gaceta") or "Documento incorporado localmente").strip()
+                vigencia = (body.get("vigencia") or "VIGENTE").strip()
+                texto = (body.get("texto") or "").strip()
+                if body.get("content_base64") and body.get("filename"):
+                    raw_bytes = base64.b64decode(body["content_base64"])
+                    texto = extract_text_from_bytes(body["filename"], raw_bytes)
+                if not texto:
+                    raise ValueError("El texto normativo no puede estar vacío.")
+                chunks = chunk_text(texto, chunk_size=1400, overlap=120)
+                for idx, ch in enumerate(chunks, start=1):
+                    art_label = articulo if len(chunks) == 1 else f"{articulo} (Parte {idx}/{len(chunks)})"
+                    entries.append({
+                        "cuerpo": cuerpo,
+                        "articulo": art_label,
+                        "titulo": titulo,
+                        "gaceta": gaceta,
+                        "vigencia": vigencia,
+                        "texto": ch,
+                    })
+            else:
+                filename, raw_bytes, _ = self._read_uploaded_bytes(parsed)
+                ext = Path(filename).suffix.lower()
+                if ext in {".png", ".jpg", ".jpeg", ".webp", ".bmp", ".tif", ".tiff"}:
+                    ocr_out = run_local_ocr(filename, raw_bytes=raw_bytes, is_sample=False)
+                    texto = (ocr_out.get("extracted_text") or "").strip()
+                else:
+                    texto = extract_text_from_bytes(filename, raw_bytes)
+                cuerpo = unquote(qs.get("cuerpo", ["Normativa Incorporada"])[0]).strip() or "Normativa Incorporada"
+                vigencia = unquote(qs.get("vigencia", ["VIGENTE"])[0]).strip() or "VIGENTE"
+                titulo_base = unquote(qs.get("titulo", [Path(filename).stem])[0]).strip() or Path(filename).stem
+                gaceta = unquote(qs.get("gaceta", [f"Archivo: {Path(filename).name}"])[0]).strip()
+                chunks = chunk_text(texto, chunk_size=1400, overlap=120)
+                for idx, ch in enumerate(chunks, start=1):
+                    entries.append({
+                        "cuerpo": cuerpo,
+                        "articulo": f"Sec. {idx}/{len(chunks)}" if len(chunks) > 1 else "Documento completo",
+                        "titulo": titulo_base,
+                        "gaceta": gaceta,
+                        "vigencia": vigencia,
+                        "texto": ch,
+                    })
+
+            res = rag.add_custom_norms(entries)
+            audit_log.record(
+                role="Usuario",
+                action="ALTA_NORMATIVA_LOCAL",
+                detail=f"Incorporado(s) {res['added_count']} registro(s) normativo(s) al corpus local (Total: {res['total_records']})",
+                expediente="CORPUS-NORMATIVO",
+            )
+            self._send_json(200, res)
+        except ValueError as exc:
+            self._send_json(400, {"error": str(exc)})
+        except Exception as exc:
+            self._send_json(400, {"error": f"Error incorporando normativa: {exc}"})
+
+    def _handle_ocr_request(self, parsed: Any) -> None:
+        try:
+            filename, raw_bytes, body = self._read_uploaded_bytes(parsed)
+            is_sample = bool(body.get("sample")) or (not raw_bytes)
+            result = run_local_ocr(filename, raw_bytes=raw_bytes if raw_bytes else None, is_sample=is_sample)
+            audit_log.record(
+                role="Usuario",
+                action="EXTRACCION_OCR_IA_LOCAL",
+                detail=f"Transcripción local de '{result['filename']}' ({result['pages']} págs.)",
+                expediente="OCR-LOCAL",
+            )
+            self._send_json(200, result)
+        except ValueError as exc:
+            self._send_json(400, {"error": str(exc)})
+        except Exception as exc:
+            self._send_json(400, {"error": f"Error ejecutando OCR local: {exc}"})
+
+    def _handle_audio_transcribe(self, parsed: Any) -> None:
+        try:
+            _, raw_bytes, _ = self._read_uploaded_bytes(parsed)
+            res = transcribe_wav_audio(raw_bytes)
+            self._send_json(200, res)
+        except ValueError as exc:
+            self._send_json(400, {"error": str(exc)})
+        except Exception as exc:
+            self._send_json(400, {"error": f"Error transcribiendo audio: {exc}"})
 
 
 def main() -> None:

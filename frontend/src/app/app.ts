@@ -6,10 +6,8 @@ import {
   DEVICE_PRESETS,
   DeviceCategory,
   DevicePreset,
-  JudicialRole,
   QuickCase,
   SampleDraft,
-  SlmProfile,
 } from './core/models/lexven.models';
 import { LexvenApiService } from './core/services/lexven-api.service';
 import { BibliotecarioComponent } from './features/bibliotecario.component';
@@ -19,7 +17,6 @@ import { DashboardComponent } from './features/dashboard.component';
 import { DeviceSimulatorComponent } from './features/device-simulator.component';
 import { ExpedientesComponent } from './features/expedientes.component';
 import { GovernanceModalComponent } from './features/governance-modal.component';
-import { LapsosComponent } from './features/lapsos.component';
 import { OcrScannerComponent } from './features/ocr-scanner.component';
 import { SyncFeedbackComponent } from './features/sync-feedback.component';
 import { WatchBotComponent } from './features/watch-bot.component';
@@ -32,7 +29,6 @@ import { WatchBotComponent } from './features/watch-bot.component';
     DashboardComponent,
     BibliotecarioComponent,
     CorrectorComponent,
-    LapsosComponent,
     ExpedientesComponent,
     BovedaComponent,
     OcrScannerComponent,
@@ -83,42 +79,48 @@ import { WatchBotComponent } from './features/watch-bot.component';
       </main>
     } @else {
     <main class="lv-viewport-shell" id="top">
-      @if (showDeviceMenu() || showSlmMenu() || showRoleMenu() || showNotifications()) {
+      @if (showDeviceMenu() || showNotifications()) {
         <div class="lv-popover-backdrop" (click)="closeAllPopovers()"></div>
       }
 
-      <!-- NAVBAR FLOTANTE GLASS CON BORDES REDONDEADOS -->
+      <!-- ENCABEZADO SOBRIO -->
       <header class="lv-floating-navbar">
-        <div class="d-flex flex-wrap align-items-center justify-content-between gap-2">
-          <!-- Izquierda: Collapse / Drawer + Marca + Estado -->
+        <div class="d-flex align-items-center justify-content-between gap-2">
+          <!-- Izquierda: Menú + Marca LEXVEN + Indicador único IA Local -->
           <div class="d-flex align-items-center gap-2 gap-lg-3">
             @if (selectedDevice().id === 'desktop') {
               <button
                 type="button"
                 class="btn btn-sm btn-phoenix-secondary px-2"
                 (click)="toggleNavigation()"
-                title="Abrir / Colapsar menú"
+                title="Abrir o contraer menú lateral"
               >
                 <span class="fas fa-bars"></span>
               </button>
             }
 
-            <div class="d-flex align-items-center gap-2" style="cursor: pointer;" (click)="exitToDesktopDashboard()">
+            <div class="d-flex align-items-center gap-1" style="cursor: pointer;" (click)="exitToDesktopDashboard()">
               <span class="lexven-brand-badge">LEX</span>
-              <span class="fw-bolder fs-8 tracking-tight">
-                LexVen <span class="lexven-gold-text fw-semibold d-none d-sm-inline">· Poder Judicial</span>
-              </span>
+              <span class="fw-bolder fs-7 tracking-tight vx-display text-body">VEN</span>
             </div>
 
-            <span class="airgap-pill d-none d-md-inline-flex">
-              <span class="airgap-dot"></span>
-              {{ api.syncMode() === 'AIR_GAPPED' ? 'AIR-GAPPED · LOCAL' : 'HÍBRIDO · LOCAL' }}
+            <span
+              class="d-none d-md-inline-flex align-items-center gap-2 px-2 py-1 rounded border border-translucent bg-body-tertiary fs-11 text-body-secondary"
+              [title]="api.health()?.lfm3?.available ? 'Modelo LFM3-1.7B ejecutándose localmente en Ollama' : 'Motor jurídico local'"
+            >
+              <span
+                class="fas fa-circle"
+                style="font-size: 7px;"
+                [class.text-primary]="api.health()?.lfm3?.available"
+                [class.text-warning]="!api.health()?.lfm3?.available"
+              ></span>
+              <span>IA Local</span>
             </span>
           </div>
 
-          <!-- Centro: Búsqueda Rápida Global -->
+          <!-- Centro: Búsqueda rápida -->
           @if (selectedDevice().id === 'desktop') {
-            <div class="d-none d-xxl-flex align-items-center" style="width: 220px;">
+            <div class="d-none d-xl-flex align-items-center flex-grow-1 justify-content-center px-3" style="max-width: 360px;">
               <div class="input-group input-group-sm">
                 <span class="input-group-text bg-body-tertiary border-translucent">
                   <span class="fas fa-magnifying-glass text-body-tertiary"></span>
@@ -126,7 +128,7 @@ import { WatchBotComponent } from './features/watch-bot.component';
                 <input
                   type="text"
                   class="form-control border-translucent fs-10"
-                  placeholder="Consulta rápida (Enter)..."
+                  placeholder="Buscar norma, artículo o expediente..."
                   [ngModel]="globalQuery()"
                   (ngModelChange)="globalQuery.set($event)"
                   (keydown.enter)="runGlobalSearch()"
@@ -135,9 +137,8 @@ import { WatchBotComponent } from './features/watch-bot.component';
             </div>
           }
 
-          <!-- Derecha: Dispositivos (Estilo Extensión), SLM, RBAC, Alertas, Gobernanza, Bitácora, Bot, Tema -->
-          <div class="d-flex flex-wrap align-items-center gap-1 gap-lg-2">
-            <!-- DROP MENU SELECTOR DE DISPOSITIVOS EN VIVO -->
+          <!-- Derecha: Acciones esenciales -->
+          <div class="d-flex align-items-center gap-1 gap-lg-2">
             @if (!isEmbeddedSim()) {
               <div class="position-relative">
                 <button
@@ -146,9 +147,9 @@ import { WatchBotComponent } from './features/watch-bot.component';
                   [class.btn-primary]="selectedDevice().id !== 'desktop'"
                   [class.btn-phoenix-secondary]="selectedDevice().id === 'desktop'"
                   (click)="togglePopover('device')"
-                  title="Simular vista en Laptop, Tablet, Android, iOS o Smartwatch"
+                  title="Previsualizar en dispositivos"
                 >
-                  <span class="fas" [class]="selectedDevice().icon" [class.lexven-gold-text]="selectedDevice().id === 'desktop'"></span>
+                  <span class="fas" [class]="selectedDevice().icon"></span>
                   <span class="d-none d-sm-inline fs-10 fw-semibold">
                     {{ selectedDevice().id === 'desktop' ? 'Dispositivos' : selectedDevice().name }}
                   </span>
@@ -160,9 +161,9 @@ import { WatchBotComponent } from './features/watch-bot.component';
                     <div class="d-flex align-items-center justify-content-between gap-2 pb-2 mb-2 border-bottom border-translucent">
                       <div>
                         <div class="fw-bold fs-9">
-                          <span class="fas fa-display lexven-gold-text me-1"></span>Vista Multi-Dispositivo en Vivo
+                          <span class="fas fa-display text-primary me-1"></span>Vista Multi-Dispositivo
                         </div>
-                        <small class="text-body-tertiary fs-11">Previsualiza LexVen en tiempo real en cualquier pantalla</small>
+                        <small class="text-body-tertiary fs-11">Previsualización adaptable en tiempo real</small>
                       </div>
                       @if (selectedDevice().id !== 'desktop') {
                         <button type="button" class="btn btn-sm btn-primary py-1 px-2 fs-11" (click)="selectDevice(devicePresets[0])">
@@ -171,7 +172,6 @@ import { WatchBotComponent } from './features/watch-bot.component';
                       }
                     </div>
 
-                    <!-- Buscador + Filtros por Categoría -->
                     <div class="d-flex flex-wrap gap-2 mb-2">
                       <div class="input-group input-group-sm flex-grow-1" style="min-width: 170px;">
                         <span class="input-group-text bg-body-tertiary border-translucent">
@@ -180,7 +180,7 @@ import { WatchBotComponent } from './features/watch-bot.component';
                         <input
                           type="text"
                           class="form-control fs-10"
-                          placeholder="Buscar iPhone, Galaxy, Watch, iPad..."
+                          placeholder="Buscar dispositivo..."
                           [ngModel]="deviceSearch()"
                           (ngModelChange)="deviceSearch.set($event)"
                         />
@@ -201,11 +201,8 @@ import { WatchBotComponent } from './features/watch-bot.component';
                       }
                     </div>
 
-                    <!-- Favoritos (Estilo Extensión) -->
                     @if (deviceCategory() === 'Todas' && !deviceSearch().trim()) {
-                      <div class="fs-11 fw-bold text-uppercase text-body-tertiary mb-2">
-                        <span class="fas fa-star lexven-gold-text me-1"></span>Favoritos
-                      </div>
+                      <div class="fs-11 fw-bold text-uppercase text-body-tertiary mb-2">Favoritos</div>
                       <div class="lv-device-grid mb-3">
                         @for (d of favoriteDevices(); track d.id) {
                           <button
@@ -224,9 +221,8 @@ import { WatchBotComponent } from './features/watch-bot.component';
                       </div>
                     }
 
-                    <!-- Catálogo Completo / Filtrado -->
                     <div class="fs-11 fw-bold text-uppercase text-body-tertiary mb-2">
-                      Dispositivos Disponibles ({{ filteredDevices().length }})
+                      Dispositivos ({{ filteredDevices().length }})
                     </div>
                     <div class="lv-device-grid lv-device-scroll">
                       @for (d of filteredDevices(); track d.id) {
@@ -251,84 +247,21 @@ import { WatchBotComponent } from './features/watch-bot.component';
               </div>
             }
 
-            <!-- Selector Glass 1-Línea SLM -->
-            <div class="position-relative d-none d-sm-block">
-              <button
-                type="button"
-                class="btn btn-sm btn-phoenix-secondary d-inline-flex align-items-center gap-1 fs-10 text-nowrap"
-                (click)="togglePopover('slm')"
-              >
-                <span>LFM3 · {{ api.slmProfile() }}</span>
-                <span class="fas fa-chevron-down fs-11 opacity-75"></span>
-              </button>
-              @if (showSlmMenu()) {
-                <div class="lv-glass-popover lv-compact-popover p-1">
-                  <button
-                    type="button"
-                    class="lv-popover-item"
-                    [class.active]="api.slmProfile() === 'Q4_K_M'"
-                    (click)="onProfileChange('Q4_K_M')"
-                  >
-                    <strong>LFM3 · Q4_K_M</strong>
-                    <small class="text-body-tertiary d-block">1.1 GB · Estación / Móvil</small>
-                  </button>
-                  <button
-                    type="button"
-                    class="lv-popover-item"
-                    [class.active]="api.slmProfile() === 'Q8_0'"
-                    (click)="onProfileChange('Q8_0')"
-                  >
-                    <strong>LFM3 · Q8_0</strong>
-                    <small class="text-body-tertiary d-block">1.85 GB · Servidor Interno</small>
-                  </button>
-                </div>
-              }
-            </div>
-
-            <!-- Selector Glass 1-Línea Rol RBAC -->
-            <div class="position-relative">
-              <button
-                type="button"
-                class="btn btn-sm btn-phoenix-secondary d-inline-flex align-items-center gap-1 fs-10 fw-bold text-nowrap"
-                (click)="togglePopover('role')"
-              >
-                <span>Rol: {{ api.role() }}</span>
-                <span class="fas fa-chevron-down fs-11 opacity-75"></span>
-              </button>
-              @if (showRoleMenu()) {
-                <div class="lv-glass-popover lv-compact-popover p-1">
-                  @for (r of rolesList; track r) {
-                    <button
-                      type="button"
-                      class="lv-popover-item"
-                      [class.active]="api.role() === r"
-                      (click)="onRoleChange(r)"
-                    >
-                      <strong>Rol: {{ r }}</strong>
-                    </button>
-                  }
-                </div>
-              }
-            </div>
-
-            <!-- Campana de Alertas Procesales -->
+            <!-- Alertas normativas -->
             <div class="position-relative">
               <button
                 type="button"
                 class="btn btn-sm btn-phoenix-secondary position-relative"
                 (click)="togglePopover('notif')"
-                title="Alertas de vigencia y lapsos"
+                title="Avisos normativos"
               >
-                <span class="fas fa-bell lexven-gold-text"></span>
-                <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger" style="font-size: 9px;">
-                  2
-                </span>
+                <span class="fas fa-bell text-warning"></span>
               </button>
 
               @if (showNotifications()) {
                 <div class="lv-glass-popover lv-notif-popover p-2">
                   <div class="d-flex justify-content-between align-items-center px-2 py-1 border-bottom border-translucent mb-2">
-                    <strong class="fs-10">Alertas del Despacho</strong>
+                    <strong class="fs-10">Avisos Normativos</strong>
                     <button type="button" class="btn-close btn-sm" (click)="showNotifications.set(false)"></button>
                   </div>
                   <button
@@ -336,47 +269,47 @@ import { WatchBotComponent } from './features/watch-bot.component';
                     class="btn btn-sm btn-phoenix-secondary text-start mb-1 w-100 fs-10"
                     (click)="jumpToAlerts('expedientes')"
                   >
-                    <span class="fas fa-triangle-exclamation text-danger me-1"></span>
-                    <strong>AP11-M-2026-001927:</strong> Citas derogadas (Arts. 73 y 159 CC).
+                    <span class="fas fa-triangle-exclamation text-warning me-1"></span>
+                    <strong>AP11-M-2026-001927:</strong> Artículos 73 y 159 CC derogados.
                   </button>
                   <button
                     type="button"
                     class="btn btn-sm btn-phoenix-secondary text-start w-100 fs-10"
-                    (click)="jumpToAlerts('lapsos')"
+                    (click)="askLapsoAlertInChat()"
                   >
-                    <span class="fas fa-clock text-warning me-1"></span>
-                    <strong>Lapso próximo:</strong> Contestación Exp. AP11-V-2026-004812.
+                    <span class="fas fa-clock text-primary me-1"></span>
+                    <strong>Exp. AP11-V-2026-004812:</strong> Calcular lapso procesal en consulta.
                   </button>
                 </div>
               }
             </div>
 
             <button type="button" class="btn btn-sm btn-phoenix-secondary d-none d-xl-inline-flex align-items-center" (click)="openGovernance()">
-              <span class="fas fa-landmark lexven-gold-text me-1"></span>Gobernanza
+              <span class="fas fa-landmark text-body-secondary me-1"></span>Criterios
             </button>
 
             <button type="button" class="btn btn-sm btn-phoenix-secondary d-inline-flex align-items-center" (click)="showAuditDrawer.set(!showAuditDrawer())">
-              <span class="fas fa-shield-halved text-success me-1"></span>
-              <span class="d-none d-md-inline">Bitácora</span>
-              <span class="badge bg-success-subtle text-success ms-1">{{ api.auditEntries().length }}</span>
+              <span class="fas fa-shield-halved text-body-secondary me-1"></span>
+              <span class="d-none d-lg-inline">Registro</span>
             </button>
 
             <button
               type="button"
-              class="btn btn-sm d-none d-lg-inline-flex"
-              [class.btn-primary]="showAvatarPanel()"
-              [class.btn-phoenix-secondary]="!showAvatarPanel()"
-              (click)="showAvatarPanel.set(!showAvatarPanel())"
-              title="Mostrar/ocultar Asistente 3D"
+              class="btn btn-sm d-none d-lg-inline-flex align-items-center gap-1"
+              [class.btn-primary]="api.botFloating()"
+              [class.btn-phoenix-secondary]="!api.botFloating()"
+              (click)="toggleBotFloating()"
+              title="Desacoplar asistente flotante o fijarlo en el panel"
             >
-              <span class="fas fa-robot"></span>
+              <span class="fas" [class.fa-up-right-from-square]="!api.botFloating()" [class.fa-thumbtack]="api.botFloating()"></span>
+              <span class="fs-11">{{ api.botFloating() ? 'Fijar' : 'Flotar' }}</span>
             </button>
 
             <button
               type="button"
               class="btn btn-sm btn-phoenix-secondary"
               (click)="api.setTheme(!api.darkTheme(), true)"
-              title="Cambiar tema Oscuro / Claro"
+              title="Alternar tema oscuro / claro"
             >
               <span class="fas" [class.fa-sun]="api.darkTheme()" [class.fa-moon]="!api.darkTheme()"></span>
             </button>
@@ -385,211 +318,204 @@ import { WatchBotComponent } from './features/watch-bot.component';
       </header>
 
       @if (selectedDevice().id !== 'desktop' && !isEmbeddedSim()) {
-        <!-- SIMULADOR DE DISPOSITIVOS CENTRADO EN PANTALLA -->
         <app-device-simulator
           [device]="selectedDevice()"
           (exit)="selectDevice(devicePresets[0])"
           (openPicker)="togglePopover('device')"
         />
       } @else {
-      <!-- CUERPO EQUILIBRADO CON SCROLL INDEPENDIENTE -->
       <div class="lv-body-grid">
         @if (mobileDrawerOpen()) {
           <div class="lv-sidebar-backdrop d-lg-none" (click)="mobileDrawerOpen.set(false)"></div>
         }
 
-        <!-- Sidebar Flotante Redondeado (Glass Drawer en Tablet/Móvil) -->
+        <!-- COLUMNA IZQUIERDA: Navegación, Normativa y Expedientes recientes -->
         <aside
-          class="lv-floating-sidebar p-2 p-lg-3 d-flex flex-column justify-content-between gap-3"
+          class="lv-floating-sidebar p-2 p-lg-3 d-flex flex-column justify-content-between gap-2"
           [class.collapsed]="api.sidebarCollapsed()"
           [class.mobile-open]="mobileDrawerOpen()"
         >
-          <div>
-            @if (!api.sidebarCollapsed()) {
-              <div class="sidebar-group-label">Despacho</div>
-            }
-            <ul class="nav flex-column gap-1 mb-2">
-              <li class="nav-item">
-                <button
-                  type="button"
-                  class="nav-link w-100 text-start d-flex align-items-center gap-2"
-                  [class.active]="api.activeTab() === 'dashboard'"
-                  (click)="switchTab('dashboard')"
-                  title="Centro de Mando Judicial"
-                >
-                  <span class="fas fa-chart-pie fa-fw"></span>
-                  @if (!api.sidebarCollapsed()) { <span>Centro de Mando</span> }
-                </button>
-              </li>
-              <li class="nav-item">
-                <button
-                  type="button"
-                  class="nav-link w-100 text-start d-flex align-items-center gap-2"
-                  [class.active]="api.activeTab() === 'bibliotecario'"
-                  (click)="switchTab('bibliotecario')"
-                  title="Chat Bibliotecario IA"
-                >
-                  <span class="fas fa-comments fa-fw"></span>
-                  @if (!api.sidebarCollapsed()) { <span>Chat Bibliotecario</span> }
-                </button>
-              </li>
-              <li class="nav-item">
-                <button
-                  type="button"
-                  class="nav-link w-100 text-start d-flex align-items-center gap-2"
-                  [class.active]="api.activeTab() === 'expedientes'"
-                  (click)="switchTab('expedientes')"
-                  title="Expedientes del Tribunal"
-                >
-                  <span class="fas fa-folder-open fa-fw"></span>
-                  @if (!api.sidebarCollapsed()) { <span>Expedientes</span> }
-                </button>
-              </li>
-            </ul>
+          <div class="d-flex flex-column gap-3 overflow-y-auto overflow-x-hidden flex-shrink-0">
+            <div>
+              @if (!api.sidebarCollapsed()) {
+                <div class="sidebar-group-label">Trabajo Jurídico</div>
+              }
+              <ul class="nav flex-column gap-1">
+                <li class="nav-item">
+                  <button
+                    type="button"
+                    class="nav-link w-100 text-start d-flex align-items-center gap-2"
+                    [class.active]="api.activeTab() === 'bibliotecario'"
+                    (click)="switchTab('bibliotecario')"
+                    title="Consulta jurídica con LEX AI"
+                  >
+                    <span class="fas fa-comments fa-fw"></span>
+                    @if (!api.sidebarCollapsed()) { <span>Consulta / Chat</span> }
+                  </button>
+                </li>
+                <li class="nav-item">
+                  <button
+                    type="button"
+                    class="nav-link w-100 text-start d-flex align-items-center gap-2"
+                    [class.active]="api.activeTab() === 'expedientes'"
+                    (click)="switchTab('expedientes')"
+                    title="Historial de consultas y conversaciones con LEX AI"
+                  >
+                    <span class="fas fa-clock-rotate-left fa-fw"></span>
+                    @if (!api.sidebarCollapsed()) { <span>Historial de Consultas</span> }
+                  </button>
+                </li>
+                <li class="nav-item">
+                  <button
+                    type="button"
+                    class="nav-link w-100 text-start d-flex align-items-center gap-2"
+                    [class.active]="api.activeTab() === 'dashboard'"
+                    (click)="switchTab('dashboard')"
+                    title="Resumen general"
+                  >
+                    <span class="fas fa-chart-pie fa-fw"></span>
+                    @if (!api.sidebarCollapsed()) { <span>Resumen</span> }
+                  </button>
+                </li>
+              </ul>
+            </div>
 
-            @if (!api.sidebarCollapsed()) {
-              <div class="sidebar-group-label mt-2">Sustanciación</div>
-            }
-            <ul class="nav flex-column gap-1 mb-2">
-              <li class="nav-item">
-                <button
-                  type="button"
-                  class="nav-link w-100 text-start d-flex align-items-center gap-2"
-                  [class.active]="api.activeTab() === 'corrector'"
-                  (click)="switchTab('corrector')"
-                  title="Corrector, Plantillas y Auditoría"
-                >
-                  <span class="fas fa-file-signature fa-fw"></span>
-                  @if (!api.sidebarCollapsed()) { <span>Corrector &amp; Auditoría</span> }
-                </button>
-              </li>
-              <li class="nav-item">
-                <button
-                  type="button"
-                  class="nav-link w-100 text-start d-flex align-items-center gap-2"
-                  [class.active]="api.activeTab() === 'lapsos'"
-                  (click)="switchTab('lapsos')"
-                  title="Calculadora de Lapsos Procesales"
-                >
-                  <span class="fas fa-calendar-check fa-fw"></span>
-                  @if (!api.sidebarCollapsed()) { <span>Lapsos Procesales</span> }
-                </button>
-              </li>
-              <li class="nav-item">
-                <button
-                  type="button"
-                  class="nav-link w-100 text-start d-flex align-items-center gap-2"
-                  [class.active]="api.activeTab() === 'ocr'"
-                  (click)="switchTab('ocr')"
-                  title="Escáner OCR Local"
-                >
-                  <span class="fas fa-file-pdf fa-fw"></span>
-                  @if (!api.sidebarCollapsed()) { <span>Escáner OCR</span> }
-                </button>
-              </li>
-            </ul>
+            <div>
+              @if (!api.sidebarCollapsed()) {
+                <div class="sidebar-group-label">Normativa y Documentos</div>
+              }
+              <ul class="nav flex-column gap-1">
+                <li class="nav-item">
+                  <button
+                    type="button"
+                    class="nav-link w-100 text-start d-flex align-items-center gap-2"
+                    [class.active]="api.activeTab() === 'corrector'"
+                    (click)="switchTab('corrector')"
+                    title="Revisión y corrección de escritos"
+                  >
+                    <span class="fas fa-file-signature fa-fw"></span>
+                    @if (!api.sidebarCollapsed()) { <span>Corrector de Escritos</span> }
+                  </button>
+                </li>
+                <li class="nav-item">
+                  <button
+                    type="button"
+                    class="nav-link w-100 text-start d-flex align-items-center gap-2"
+                    [class.active]="api.activeTab() === 'ocr'"
+                    (click)="switchTab('ocr')"
+                    title="Digitalización OCR local"
+                  >
+                    <span class="fas fa-file-pdf fa-fw"></span>
+                    @if (!api.sidebarCollapsed()) { <span>Digitalización OCR</span> }
+                  </button>
+                </li>
+                <li class="nav-item">
+                  <button
+                    type="button"
+                    class="nav-link w-100 text-start d-flex align-items-center gap-2"
+                    [class.active]="api.activeTab() === 'boveda'"
+                    (click)="switchTab('boveda')"
+                    title="Corpus legislativo y vigencia"
+                  >
+                    <span class="fas fa-scale-balanced fa-fw"></span>
+                    @if (!api.sidebarCollapsed()) { <span>Normativa y Corpus</span> }
+                  </button>
+                </li>
+                <li class="nav-item">
+                  <button
+                    type="button"
+                    class="nav-link w-100 text-start d-flex align-items-center gap-2"
+                    [class.active]="api.activeTab() === 'sync'"
+                    (click)="switchTab('sync')"
+                    title="Sincronización y calibración"
+                  >
+                    <span class="fas fa-arrows-rotate fa-fw"></span>
+                    @if (!api.sidebarCollapsed()) { <span>Sincronización</span> }
+                  </button>
+                </li>
+              </ul>
+            </div>
 
-            @if (!api.sidebarCollapsed()) {
-              <div class="sidebar-group-label mt-2">Soberanía &amp; IA</div>
-            }
-            <ul class="nav flex-column gap-1 mb-3">
-              <li class="nav-item">
-                <button
-                  type="button"
-                  class="nav-link w-100 text-start d-flex align-items-center gap-2"
-                  [class.active]="api.activeTab() === 'boveda'"
-                  (click)="switchTab('boveda')"
-                  title="Bóveda Normativa SHA-256"
-                >
-                  <span class="fas fa-database fa-fw"></span>
-                  @if (!api.sidebarCollapsed()) { <span>Bóveda SHA-256</span> }
-                </button>
-              </li>
-              <li class="nav-item">
-                <button
-                  type="button"
-                  class="nav-link w-100 text-start d-flex align-items-center gap-2"
-                  [class.active]="api.activeTab() === 'sync'"
-                  (click)="switchTab('sync')"
-                  title="Retroalimentación y Sync Híbrido"
-                >
-                  <span class="fas fa-arrows-rotate fa-fw"></span>
-                  @if (!api.sidebarCollapsed()) { <span>Sync &amp; Feedback</span> }
-                </button>
-              </li>
-            </ul>
-
-            <!-- AVATAR JUDICIAL 3D REACTIVO -->
-            @if (showAvatarPanel() && !api.sidebarCollapsed()) {
-              <div class="bot-3d-card p-3 text-center">
-                <div class="d-flex justify-content-between align-items-center mb-2">
-                  <span class="fs-11 fw-bold text-uppercase lexven-gold-text">Asistente 3D</span>
-                  <span class="badge bg-secondary-subtle text-body fs-11">{{ moodLabel() }}</span>
-                </div>
-
-                <div class="bot-3d-orb my-1" [class.mood-thinking]="api.botMood() === 'thinking'" [class.mood-speaking]="avatarSpeaking()">
-                  <img [src]="'assets/img/avatar/bot-' + api.botMood() + '.png'" alt="Avatar Judicial 3D" />
-                </div>
-
-                <div class="fs-10 fw-semibold mt-2 text-truncate" [title]="api.botCaption()">
-                  {{ api.botCaption() }}
-                </div>
-
-                <div class="d-flex justify-content-center align-items-end gap-1 my-2" style="height: 18px;">
-                  <span class="avatar-wave-bar" [class.paused]="!avatarSpeaking()" style="animation-delay: 0s;"></span>
-                  <span class="avatar-wave-bar" [class.paused]="!avatarSpeaking()" style="animation-delay: 0.15s;"></span>
-                  <span class="avatar-wave-bar" [class.paused]="!avatarSpeaking()" style="animation-delay: 0.3s;"></span>
-                  <span class="avatar-wave-bar" [class.paused]="!avatarSpeaking()" style="animation-delay: 0.45s;"></span>
-                </div>
-
-                <button
-                  type="button"
-                  class="btn btn-sm btn-phoenix-secondary w-100 fs-10 py-1"
-                  (click)="toggleAvatarSpeech()"
-                >
-                  <span class="fas me-1" [class.fa-volume-high]="!avatarSpeaking()" [class.fa-volume-xmark]="avatarSpeaking()"></span>
-                  {{ avatarSpeaking() ? 'Silenciar' : 'Escuchar Axioma' }}
-                </button>
-              </div>
-            }
           </div>
 
-          <!-- Telemetría Discreta -->
+          <!-- DOCK ÚNICO DEL ASISTENTE EN SIDEBAR IZQUIERDO: ocupa el espacio abierto con protagonismo -->
+          @if ((api.activeTab() !== 'bibliotecario' || api.chatHasMessages()) && !api.botFloating() && showAvatarPanel() && !api.sidebarCollapsed()) {
+            <div
+              class="lx-sidebar-bot-dock"
+              (mousemove)="onSidebarBotMove($event)"
+              (mouseleave)="onSidebarBotLeave()"
+            >
+              <div
+                class="lx-bot-figure-wrap"
+                [class]="'pose-' + api.assistantPose()"
+                [class.is-bouncing]="sidebarBotBouncing()"
+                [style.transform]="'rotateX(' + sidebarBotTiltX() + 'deg) rotateY(' + sidebarBotTiltY() + 'deg)'"
+                (click)="interactSidebarBot()"
+                title="Haz clic para interactuar con LEX AI"
+              >
+                <div class="lx-bot-aura-soft"></div>
+                <div class="lx-bot-stage-ring"></div>
+                <div class="lx-bot-wave-ring"></div>
+                <div class="lx-bot-wave-ring w2"></div>
+                <div class="lx-bot-float-body">
+                  <img class="lx-bot-figure-img" [src]="api.assistantSpriteUrl()" alt="Asistente LEX AI" />
+                  <span class="lx-bot-visor-blink"></span>
+                  <span class="lx-bot-scan-beam"></span>
+                </div>
+              </div>
+              <div class="lx-bot-ground-shadow"></div>
+              <div
+                class="lx-bot-state-badge"
+                [class.tone-warning]="api.assistantPose() === 'warning'"
+                [class.tone-active]="api.assistantPose() === 'thinking' || api.assistantPose() === 'searching' || api.assistantPose() === 'talking'"
+              >
+                @if (api.assistantPose() === 'thinking' || api.assistantPose() === 'searching' || api.assistantPose() === 'talking') {
+                  <span class="d-inline-flex align-items-center gap-1">
+                    <span class="avatar-wave-bar" style="height: 8px;"></span>
+                    <span class="avatar-wave-bar" style="height: 12px;"></span>
+                    <span class="avatar-wave-bar" style="height: 7px;"></span>
+                  </span>
+                }
+                <span>LEX AI · {{ api.assistantStateLabel() }}</span>
+              </div>
+              <div class="fs-11 text-body-secondary px-1 w-100 text-truncate" [title]="api.botCaption()">
+                {{ api.botCaption() }}
+              </div>
+            </div>
+          }
+
+          <!-- Pie discreto de sistema local -->
           @if (!api.sidebarCollapsed()) {
             <div class="pt-2 border-top border-translucent fs-11 text-body-tertiary">
-              <div class="d-flex align-items-center gap-2 mb-1">
-                <span
-                  class="fas fa-circle fs-11"
-                  [class.text-success]="api.health()?.lfm3?.available"
-                  [class.text-warning]="!api.health()?.lfm3?.available"
-                ></span>
-                <strong class="text-truncate">
-                  {{ api.health()?.lfm3?.available ? 'LFM3-1.7B · Ollama' : 'RAG Local Activo' }}
-                </strong>
+              <div class="d-flex align-items-center justify-content-between gap-2">
+                <span class="text-truncate fw-semibold text-body-secondary">LFM3-1.7B · Local</span>
+                <span class="vx-mono">{{ api.lastLatencyMs() }} ms</span>
               </div>
-              <div>Temp 0.1 · {{ api.slmProfile() === 'Q4_K_M' ? '1.9 GB' : '2.3 GB' }} RAM · {{ api.lastLatencyMs() }} ms</div>
             </div>
           }
         </aside>
 
-        <!-- Área Principal con Scroll Independiente -->
-        <section class="lv-main-scroll">
+        <!-- Área Principal -->
+        <section class="lv-main-scroll" [class.chat-mode]="api.activeTab() === 'bibliotecario'">
           <div
-            class="container-fluid px-0"
+            class="container-fluid px-0 lv-main-inner"
+            [class.chat-mode]="api.activeTab() === 'bibliotecario'"
             [class.pb-3]="api.activeTab() !== 'bibliotecario'"
             [style.max-width]="api.activeTab() === 'bibliotecario' ? '100%' : '1240px'"
           >
-            <div class="lv-axioma-strip d-flex flex-wrap align-items-center justify-content-between gap-2 mb-2 px-1">
-              <div class="legal-serif fst-italic fs-10 text-body-secondary">
-                <span class="lexven-gold-text fw-bold fst-normal me-1">Axioma:</span>
-                «Toda afirmación jurídica se cita con fuente oficial, sentencia y gaceta, o no se emite.»
+            @if (api.activeTab() !== 'bibliotecario') {
+              <div class="lv-axioma-strip d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3 px-1 pb-2 border-bottom border-translucent">
+                <div class="fs-11 text-body-secondary">
+                  <strong class="text-body me-1">Criterio editorial:</strong>
+                  Toda afirmación jurídica se respalda con norma vigente, sentencia o gaceta verificable.
+                </div>
+                <span class="vx-mono fs-11 text-body-tertiary">
+                  EXP: <strong class="text-body">{{ api.activeExpediente() }}</strong>
+                </span>
               </div>
-              <span class="fs-11 text-body-tertiary">
-                Exp. activo: <strong class="lexven-gold-text">{{ api.activeExpediente() }}</strong> · Rol: <strong>{{ api.role() }}</strong>
-              </span>
-            </div>
+            }
 
-            <div class="lv-view-animate">
+            <div class="lv-view-animate" [class.chat-mode]="api.activeTab() === 'bibliotecario'">
               @if (api.activeTab() === 'dashboard') {
                 <app-dashboard />
               } @else if (api.activeTab() === 'bibliotecario') {
@@ -603,8 +529,6 @@ import { WatchBotComponent } from './features/watch-bot.component';
                 <app-expedientes />
               } @else if (api.activeTab() === 'corrector') {
                 <app-corrector [sampleDrafts]="sampleDrafts()" />
-              } @else if (api.activeTab() === 'lapsos') {
-                <app-lapsos />
               } @else if (api.activeTab() === 'boveda') {
                 <app-boveda />
               } @else if (api.activeTab() === 'ocr') {
@@ -615,13 +539,65 @@ import { WatchBotComponent } from './features/watch-bot.component';
             </div>
 
             @if (api.activeTab() !== 'bibliotecario') {
-              <footer class="mt-3 pt-2 border-top border-translucent d-flex flex-wrap justify-content-between align-items-center fs-11 text-body-tertiary px-1">
-                <span>LexVen v2.0 · Sistema Local de Celeridad Procesal Soberana (TSJ / DEM · IusHackatón 2026)</span>
-                <span>CRBV Arts. 26 &amp; 257 · Ley de Infogobierno · Canaima GNU/Linux Ready</span>
+              <footer class="mt-4 pt-3 border-top border-translucent d-flex flex-wrap justify-content-between align-items-center gap-2 fs-11 text-body-tertiary px-1">
+                <div class="d-flex flex-wrap align-items-center gap-3">
+                  <span><strong class="text-body">LEXVEN</strong> · Asistencia Jurídica Local</span>
+                  <button type="button" class="btn btn-link btn-sm p-0 text-decoration-none fs-11 text-body-tertiary" (click)="switchTab('boveda')">Normativa</button>
+                  <button type="button" class="btn btn-link btn-sm p-0 text-decoration-none fs-11 text-body-tertiary" (click)="openGovernance()">Criterios</button>
+                </div>
+                <span class="vx-mono">CRBV · CÓDIGO CIVIL · CÓDIGO PENAL · TSJ</span>
               </footer>
             }
           </div>
         </section>
+
+        <!-- ÚNICO BOT FLOTANTE GLOBAL (cuando el usuario activa "Flotar", arrastrable por toda la pantalla) -->
+        @if (api.botFloating()) {
+          <div
+            class="lx-global-floating-bot d-none d-md-flex"
+            [style.left.px]="floatingBotPos().x"
+            [style.top.px]="floatingBotPos().y"
+            (pointerdown)="onFloatBotPointerDown($event)"
+            (pointermove)="onFloatBotPointerMove($event)"
+            (pointerup)="onFloatBotPointerUp()"
+            title="Arrastra para mover a LEX AI por la pantalla"
+          >
+            <div class="d-flex align-items-center justify-content-between w-100 mb-1">
+              <span class="fs-11 fw-semibold text-body-secondary">LEX AI</span>
+              <button
+                type="button"
+                class="btn btn-link btn-sm p-0 text-decoration-none fs-11 text-body-tertiary"
+                (pointerdown)="$event.stopPropagation()"
+                (click)="toggleBotFloating()"
+                title="Fijar nuevamente en el panel"
+              >
+                <span class="fas fa-thumbtack"></span>
+              </button>
+            </div>
+            <div class="lx-bot-figure-wrap" [class]="'pose-' + api.assistantPose()">
+              <div class="lx-bot-aura-soft"></div>
+              <div class="lx-bot-stage-ring"></div>
+              <div class="lx-bot-wave-ring"></div>
+              <div class="lx-bot-wave-ring w2"></div>
+              <div class="lx-bot-float-body">
+                <img class="lx-bot-figure-img" [src]="api.assistantSpriteUrl()" alt="Asistente LEX AI" />
+                <span class="lx-bot-visor-blink"></span>
+                <span class="lx-bot-scan-beam"></span>
+              </div>
+            </div>
+            <div class="lx-bot-ground-shadow"></div>
+            <div
+              class="lx-bot-state-badge mt-1"
+              [class.tone-warning]="api.assistantPose() === 'warning'"
+              [class.tone-active]="api.assistantPose() === 'thinking' || api.assistantPose() === 'searching' || api.assistantPose() === 'talking'"
+            >
+              <span>{{ api.assistantStateLabel() }}</span>
+            </div>
+            <div class="fs-11 text-body-tertiary text-center text-truncate w-100 mt-1" [title]="api.botCaption()">
+              {{ api.botCaption() }}
+            </div>
+          </div>
+        }
 
         <!-- Drawer Flotante Bitácora Forense -->
         @if (showAuditDrawer()) {
@@ -654,6 +630,15 @@ import { WatchBotComponent } from './features/watch-bot.component';
         <button
           type="button"
           class="lv-mobile-dock-btn"
+          [class.active]="api.activeTab() === 'bibliotecario'"
+          (click)="switchTab('bibliotecario')"
+        >
+          <span class="fas fa-robot fs-9"></span>
+          <span>LEX AI</span>
+        </button>
+        <button
+          type="button"
+          class="lv-mobile-dock-btn"
           [class.active]="api.activeTab() === 'dashboard'"
           (click)="switchTab('dashboard')"
         >
@@ -663,20 +648,11 @@ import { WatchBotComponent } from './features/watch-bot.component';
         <button
           type="button"
           class="lv-mobile-dock-btn"
-          [class.active]="api.activeTab() === 'bibliotecario'"
-          (click)="switchTab('bibliotecario')"
-        >
-          <span class="fas fa-robot fs-9"></span>
-          <span>Chat 3D</span>
-        </button>
-        <button
-          type="button"
-          class="lv-mobile-dock-btn"
           [class.active]="api.activeTab() === 'expedientes'"
           (click)="switchTab('expedientes')"
         >
-          <span class="fas fa-folder-open fs-9"></span>
-          <span>Causas</span>
+          <span class="fas fa-clock-rotate-left fs-9"></span>
+          <span>Historial</span>
         </button>
         <button
           type="button"
@@ -711,7 +687,6 @@ export class App implements OnInit, OnDestroy {
 
   readonly devicePresets = DEVICE_PRESETS;
   readonly deviceCategories: DeviceCategory[] = ['Todas', 'Smartwatch', 'iOS', 'Android', 'Tablet', 'Laptop'];
-  readonly rolesList: JudicialRole[] = ['Juez', 'Secretario', 'Escribiente'];
 
   readonly salas = signal<string[]>(['Todas']);
   readonly materias = signal<string[]>(['Todas']);
@@ -726,9 +701,15 @@ export class App implements OnInit, OnDestroy {
   readonly showAvatarPanel = signal<boolean>(true);
   readonly showNotifications = signal<boolean>(false);
   readonly showDeviceMenu = signal<boolean>(false);
-  readonly showSlmMenu = signal<boolean>(false);
-  readonly showRoleMenu = signal<boolean>(false);
-  readonly avatarSpeaking = signal<boolean>(false);
+  readonly floatingBotPos = signal<{ x: number; y: number }>({
+    x: typeof window !== 'undefined' ? Math.max(24, window.innerWidth - 200) : 960,
+    y: typeof window !== 'undefined' ? Math.max(88, window.innerHeight - 280) : 440,
+  });
+  private draggingFloatBot = false;
+  private dragOffset = { x: 0, y: 0 };
+  readonly sidebarBotTiltX = signal<number>(0);
+  readonly sidebarBotTiltY = signal<number>(0);
+  readonly sidebarBotBouncing = signal<boolean>(false);
   readonly mobileDrawerOpen = signal<boolean>(false);
   readonly isSmartwatch = signal<boolean>(false);
   readonly isEmbeddedSim = signal<boolean>(false);
@@ -781,7 +762,7 @@ export class App implements OnInit, OnDestroy {
       this.watchShape.set('round');
     }
     const tabParam = params.get('tab') as ActiveTab | null;
-    if (tabParam && ['dashboard', 'bibliotecario', 'expedientes', 'corrector', 'lapsos', 'boveda', 'ocr', 'sync'].includes(tabParam)) {
+    if (tabParam && ['dashboard', 'bibliotecario', 'expedientes', 'corrector', 'boveda', 'ocr', 'sync'].includes(tabParam)) {
       this.api.activeTab.set(tabParam);
     }
 
@@ -798,21 +779,15 @@ export class App implements OnInit, OnDestroy {
     window.removeEventListener('storage', this.syncStorageTheme);
   }
 
-  togglePopover(which: 'device' | 'slm' | 'role' | 'notif'): void {
+  togglePopover(which: 'device' | 'notif'): void {
     const dev = which === 'device' ? !this.showDeviceMenu() : false;
-    const slm = which === 'slm' ? !this.showSlmMenu() : false;
-    const role = which === 'role' ? !this.showRoleMenu() : false;
     const notif = which === 'notif' ? !this.showNotifications() : false;
     this.showDeviceMenu.set(dev);
-    this.showSlmMenu.set(slm);
-    this.showRoleMenu.set(role);
     this.showNotifications.set(notif);
   }
 
   closeAllPopovers(): void {
     this.showDeviceMenu.set(false);
-    this.showSlmMenu.set(false);
-    this.showRoleMenu.set(false);
     this.showNotifications.set(false);
   }
 
@@ -829,7 +804,7 @@ export class App implements OnInit, OnDestroy {
     if (this.selectedDevice().id !== 'desktop') {
       this.selectedDevice.set(DEVICE_PRESETS[0]);
     }
-    this.switchTab('dashboard');
+    this.switchTab('bibliotecario');
   }
 
   toggleNavigation(): void {
@@ -868,41 +843,22 @@ export class App implements OnInit, OnDestroy {
     this.switchTab(tab);
   }
 
-  moodLabel(): string {
-    const labels: Record<string, string> = {
-      verified: 'Verificado',
-      thinking: 'Analizando',
-      strict: 'Alerta',
-      inspecting: 'Escaneando',
-      writing: 'Redactando',
-      error: 'Bloqueo',
-    };
-    return labels[this.api.botMood()] ?? 'Activo';
+  askLapsoAlertInChat(): void {
+    this.showNotifications.set(false);
+    this.api.sharedChatQuery.set('Calcula el lapso de contestación de la demanda conforme al CPC para el expediente AP11-V-2026-004812.');
+    this.switchTab('bibliotecario');
   }
 
   switchTab(tab: ActiveTab): void {
     this.api.activeTab.set(tab);
     this.mobileDrawerOpen.set(false);
-    if (tab === 'dashboard') this.api.setBotState('verified', 'Despacho listo · 100% Local');
-    if (tab === 'bibliotecario') this.api.setBotState('verified', 'Listo · Citas verificadas');
-    if (tab === 'expedientes') this.api.setBotState('inspecting', 'Expedientes del Tribunal');
-    if (tab === 'corrector') this.api.setBotState('writing', 'Corrector y Blindaje activos');
-    if (tab === 'lapsos') this.api.setBotState('thinking', 'Cómputo de lapsos legales');
-    if (tab === 'boveda') this.api.setBotState('inspecting', 'Verificando corpus SHA-256');
-    if (tab === 'ocr') this.api.setBotState('inspecting', 'Escáner OCR VL-2B listo');
-    if (tab === 'sync') this.api.setBotState('verified', 'Sync híbrido & calibración');
-  }
-
-  onRoleChange(newRole: JudicialRole): void {
-    this.api.role.set(newRole);
-    this.showRoleMenu.set(false);
-    void this.api.recordCustomAudit('CAMBIO_ROL_RBAC', `Operador activo: ${newRole}`);
-  }
-
-  onProfileChange(profile: SlmProfile): void {
-    this.api.slmProfile.set(profile);
-    this.showSlmMenu.set(false);
-    void this.api.recordCustomAudit('CAMBIO_PERFIL_SLM', `Cuantización: ${profile}`);
+    if (tab === 'dashboard') this.api.setAssistantState('idle', 'Resumen operativo listo');
+    if (tab === 'bibliotecario') this.api.setAssistantState('idle', 'Listo para consultar');
+    if (tab === 'expedientes') this.api.setAssistantState('searching', 'Historial de consultas');
+    if (tab === 'corrector') this.api.setAssistantState('talking', 'Revisión de escritos');
+    if (tab === 'boveda') this.api.setAssistantState('searching', 'Corpus normativo');
+    if (tab === 'ocr') this.api.setAssistantState('searching', 'Digitalización OCR lista');
+    if (tab === 'sync') this.api.setAssistantState('idle', 'Sincronización local');
   }
 
   async openGovernance(): Promise<void> {
@@ -915,22 +871,53 @@ export class App implements OnInit, OnDestroy {
     this.showGovernance.set(true);
   }
 
-  toggleAvatarSpeech(): void {
-    if (this.avatarSpeaking()) {
-      window.speechSynthesis?.cancel();
-      this.avatarSpeaking.set(false);
-      return;
+  onSidebarBotMove(ev: MouseEvent): void {
+    const el = ev.currentTarget as HTMLElement | null;
+    if (!el) return;
+    const rect = el.getBoundingClientRect();
+    const nx = (ev.clientX - rect.left) / rect.width - 0.5;
+    const ny = (ev.clientY - rect.top) / rect.height - 0.5;
+    this.sidebarBotTiltY.set(Number((nx * 20).toFixed(2)));
+    this.sidebarBotTiltX.set(Number((-ny * 16).toFixed(2)));
+  }
+
+  onSidebarBotLeave(): void {
+    this.sidebarBotTiltX.set(0);
+    this.sidebarBotTiltY.set(0);
+  }
+
+  interactSidebarBot(): void {
+    this.sidebarBotBouncing.set(false);
+    queueMicrotask(() => this.sidebarBotBouncing.set(true));
+    setTimeout(() => this.sidebarBotBouncing.set(false), 600);
+    if (this.api.activeTab() !== 'bibliotecario') {
+      this.switchTab('bibliotecario');
     }
-    const text = 'Axioma LexVen: Toda afirmación jurídica se cita con fuente oficial, sentencia y gaceta, o no se emite.';
-    this.avatarSpeaking.set(true);
-    if ('speechSynthesis' in window) {
-      const utter = new SpeechSynthesisUtterance(text);
-      utter.lang = 'es-VE';
-      utter.onend = () => this.avatarSpeaking.set(false);
-      utter.onerror = () => this.avatarSpeaking.set(false);
-      window.speechSynthesis.speak(utter);
-    } else {
-      setTimeout(() => this.avatarSpeaking.set(false), 3000);
-    }
+  }
+
+  toggleBotFloating(): void {
+    this.api.botFloating.set(!this.api.botFloating());
+  }
+
+  onFloatBotPointerDown(ev: PointerEvent): void {
+    const el = ev.currentTarget as HTMLElement | null;
+    if (!el) return;
+    this.draggingFloatBot = true;
+    const pos = this.floatingBotPos();
+    this.dragOffset = { x: ev.clientX - pos.x, y: ev.clientY - pos.y };
+    el.setPointerCapture?.(ev.pointerId);
+  }
+
+  onFloatBotPointerMove(ev: PointerEvent): void {
+    if (!this.draggingFloatBot) return;
+    const maxX = Math.max(24, window.innerWidth - 180);
+    const maxY = Math.max(72, window.innerHeight - 210);
+    const x = Math.min(maxX, Math.max(12, ev.clientX - this.dragOffset.x));
+    const y = Math.min(maxY, Math.max(68, ev.clientY - this.dragOffset.y));
+    this.floatingBotPos.set({ x, y });
+  }
+
+  onFloatBotPointerUp(): void {
+    this.draggingFloatBot = false;
   }
 }

@@ -37,7 +37,7 @@ interface ChatMessage {
         <div class="lv-normativa-backdrop d-xl-none" (click)="showNormativeDrawer.set(false)"></div>
       }
 
-      <!-- PANEL CENTRAL: CHAT ESTILO WHATSAPP LIMPIO -->
+      <!-- PANEL CENTRAL DE CHAT LEX AI -->
       <div
         class="wa-chat-shell bg-body-emphasis shadow-sm"
         [class.watch-mode]="watchMode()"
@@ -46,26 +46,14 @@ interface ChatMessage {
         (dragleave)="onDragLeave($event)"
         (drop)="onDrop($event)"
       >
-      <!-- Cabecera del Chat Jurídico + Escenario Asistente 3D -->
+      <!-- Cabecera sobria del Chat Jurídico -->
       <div class="px-2 px-sm-3 py-2 border-bottom border-translucent bg-body-tertiary d-flex flex-wrap align-items-center justify-content-between gap-2">
         <div class="d-flex align-items-center gap-2">
-          <div
-            class="bot-3d-orb flex-shrink-0"
-            [class.mood-speaking]="speakingMsgId() !== null || listeningVoice()"
-            [style.width]="watchMode() ? '34px' : '44px'"
-            [style.height]="watchMode() ? '34px' : '44px'"
-          >
-            <img
-              [src]="'assets/img/avatar/bot-' + (listeningVoice() ? 'inspecting' : api.botMood()) + '.png'"
-              alt="LexVen Bot 3D"
-              [style.width]="watchMode() ? '34px' : '44px'"
-              [style.height]="watchMode() ? '34px' : '44px'"
-            />
-          </div>
+          <span class="fas fa-scale-balanced text-primary"></span>
           <div>
             <div class="d-flex align-items-center gap-2">
               <span class="fw-bold lh-1" [class.fs-9]="!watchMode()" [class.fs-10]="watchMode()">
-                {{ watchMode() ? 'LexVen 3D' : 'LexVen · Asistente Jurídico 3D' }}
+                {{ watchMode() ? 'LEX AI' : 'Consulta Jurídica · LEX AI' }}
               </span>
               @if (speakingMsgId() !== null || listeningVoice()) {
                 <span class="d-inline-flex align-items-center gap-1" title="Canal de voz activo">
@@ -81,8 +69,8 @@ interface ChatMessage {
                   listeningVoice()
                     ? 'Escuchando dictado por voz...'
                     : speakingMsgId() !== null
-                      ? 'Leyendo respuesta verificada en voz alta...'
-                      : api.botCaption() + ' · ' + (api.health()?.corpus_count || 67) + ' fuentes locales'
+                      ? 'Leyendo respuesta en voz alta...'
+                      : (api.health()?.corpus_count || 67) + ' fuentes normativas indexadas'
                 }}
               </small>
             }
@@ -93,14 +81,14 @@ interface ChatMessage {
           <button
             type="button"
             class="btn btn-sm py-1 px-2 fs-10 d-inline-flex align-items-center gap-1"
-            [class.btn-warning]="autoSpeak()"
+            [class.btn-primary]="autoSpeak()"
             [class.btn-phoenix-secondary]="!autoSpeak()"
             (click)="toggleAutoSpeak()"
-            title="Activar o desactivar lectura automática en voz alta de las respuestas"
+            title="Activar o desactivar lectura en voz alta de las respuestas"
           >
             <span class="fas" [class.fa-volume-high]="autoSpeak()" [class.fa-volume-xmark]="!autoSpeak()"></span>
             @if (!watchMode()) {
-              <span>{{ autoSpeak() ? 'Auto-voz ON' : 'Solo lectura' }}</span>
+              <span>{{ autoSpeak() ? 'Voz automática' : 'Solo lectura' }}</span>
             }
           </button>
 
@@ -120,7 +108,7 @@ interface ChatMessage {
               <button
                 type="button"
                 class="btn btn-sm btn-phoenix-secondary py-1 px-2 fs-10 d-inline-flex align-items-center gap-1 text-nowrap"
-                (click)="showMateriaMenu.set(!showMateriaMenu()); showCuerpoMenu.set(false)"
+                (click)="showMateriaMenu.set(!showMateriaMenu())"
                 title="Filtrar por Materia Jurídica"
               >
                 <span>Materia: {{ selectedMateria() }}</span>
@@ -141,39 +129,13 @@ interface ChatMessage {
                 </div>
               }
             </div>
-
-            <div class="position-relative">
-              <button
-                type="button"
-                class="btn btn-sm btn-phoenix-secondary py-1 px-2 fs-10 d-inline-flex align-items-center gap-1 text-nowrap"
-                (click)="showCuerpoMenu.set(!showCuerpoMenu()); showMateriaMenu.set(false)"
-                title="Filtrar por Cuerpo Normativo"
-              >
-                <span>Cuerpo: {{ selectedCuerpo() }}</span>
-                <span class="fas fa-chevron-down fs-11 opacity-75"></span>
-              </button>
-              @if (showCuerpoMenu()) {
-                <div class="lv-glass-popover lv-compact-popover p-1">
-                  @for (c of cuerpos(); track c) {
-                    <button
-                      type="button"
-                      class="lv-popover-item"
-                      [class.active]="selectedCuerpo() === c"
-                      (click)="selectedCuerpo.set(c); showCuerpoMenu.set(false)"
-                    >
-                      {{ c }}
-                    </button>
-                  }
-                </div>
-              }
-            </div>
           }
 
           @if (messages().length > 0) {
-            <button type="button" class="btn btn-sm btn-phoenix-secondary py-1 px-2 fs-10" (click)="clearChat()" title="Limpiar conversación">
-              <span class="fas fa-broom"></span>
+            <button type="button" class="btn btn-sm btn-phoenix-secondary py-1 px-2 fs-10" (click)="clearChat()" title="Nueva consulta">
+              <span class="fas fa-rotate-left"></span>
               @if (!watchMode()) {
-                <span class="ms-1">Limpiar</span>
+                <span class="ms-1">Nueva consulta</span>
               }
             </button>
           }
@@ -185,78 +147,163 @@ interface ChatMessage {
               [class.btn-primary]="showNormativeDrawer()"
               [class.btn-phoenix-secondary]="!showNormativeDrawer()"
               (click)="showNormativeDrawer.set(!showNormativeDrawer())"
-              title="Abrir Apartado Normativo"
+              title="Abrir Fuentes y Vigencia"
             >
-              <span class="fas fa-scale-balanced lexven-gold-text"></span>
-              <span>Normativa ({{ activeSources().length }})</span>
+              <span class="fas fa-scale-balanced text-primary"></span>
+              <span>Fuentes ({{ activeSources().length }})</span>
             </button>
           }
         </div>
       </div>
 
-      <!-- Área de Mensajes Estilo WhatsApp -->
-      <div class="wa-feed" #scrollBox>
+      <!-- Área de Mensajes -->
+      <div
+        class="wa-feed"
+        #scrollBox
+      >
         @if (messages().length === 0) {
-          <div class="m-auto text-center px-2" [style.max-width]="watchMode() ? '100%' : '700px'">
-            <div
-              class="bot-3d-orb mx-auto"
-              [class.mb-2]="watchMode()"
-              [class.mb-3]="!watchMode()"
-              [class.mood-speaking]="listeningVoice() || speakingMsgId() !== null"
-              [style.width]="watchMode() ? '68px' : '108px'"
-              [style.height]="watchMode() ? '68px' : '108px'"
-            >
-              <img
-                [src]="'assets/img/avatar/bot-' + (listeningVoice() ? 'inspecting' : api.botMood()) + '.png'"
-                alt="LexVen Asistente 3D"
-                [style.width]="watchMode() ? '68px' : '108px'"
-                [style.height]="watchMode() ? '68px' : '108px'"
-              />
-            </div>
+          <div class="m-auto w-100 d-flex justify-content-center px-2 py-2">
             @if (!watchMode()) {
-              <div class="d-inline-flex align-items-center gap-2 px-3 py-1 rounded-pill border border-translucent bg-body-tertiary fs-11 mb-2">
-                <span class="fas fa-microphone-lines text-warning"></span>
-                <span>Dictado por voz (es-VE)</span>
-                <span class="opacity-50">·</span>
-                <span class="fas fa-volume-high text-info"></span>
-                <span>Respuestas para leer o escuchar</span>
-              </div>
-              <h5 class="fw-bold mb-1">Asistente Jurídico Venezolano 3D · Modo Chat</h5>
-              <p class="fs-9 text-body-tertiary mb-3">
-                Tus consultas aparecen a la derecha y las respuestas verificadas de LexVen a la izquierda.
-                Dicta tu consulta por micrófono, escribe directamente o anexa un documento (PDF, DOCX, TXT).
-              </p>
-            } @else {
-              <div class="fw-bold fs-10 mb-1">Bot Rápido · Smartwatch</div>
-              <div class="fs-11 text-body-tertiary mb-2">Pulsa micrófono o elige una consulta:</div>
-            }
-
-            <div class="d-flex flex-wrap justify-content-center" [class.gap-2]="!watchMode()" [class.gap-1]="watchMode()">
-              @for (qc of (watchMode() ? quickCases().slice(0, 3) : quickCases()); track qc.id) {
-                <button
-                  type="button"
-                  class="quick-chip"
-                  [class.chip-alert]="qc.id === 'case-derogado'"
-                  (click)="triggerQuickCase(qc)"
+              <div class="lv-chat-welcome-shell">
+                <div
+                  class="lv-chat-welcome-block"
+                  (mousemove)="onStagePointerMove($event)"
+                  (mouseleave)="onStagePointerLeave()"
                 >
-                  @if (qc.id === 'case-derogado') {
-                    <span class="fas fa-triangle-exclamation text-danger me-1"></span>
-                  } @else {
-                    <span class="fas fa-scale-balanced lexven-gold-text me-1"></span>
+                  @if (!api.botFloating()) {
+                    <div class="d-flex flex-column align-items-center justify-content-center">
+                      <div
+                        class="lx-bot-figure-wrap"
+                        [class]="'pose-' + api.assistantPose()"
+                        [class.is-bouncing]="botBouncing()"
+                        [style.transform]="'rotateX(' + botTiltX() + 'deg) rotateY(' + botTiltY() + 'deg)'"
+                        (mouseenter)="botHovered.set(true)"
+                        (mouseleave)="botHovered.set(false)"
+                        (click)="interactWithBot()"
+                        title="Haz clic para interactuar con LEX AI"
+                      >
+                        <div class="lx-bot-aura-soft"></div>
+                        <div class="lx-bot-stage-ring"></div>
+                        <div class="lx-bot-wave-ring"></div>
+                        <div class="lx-bot-wave-ring w2"></div>
+                        <div class="lx-bot-float-body">
+                          <img
+                            class="lx-bot-figure-img"
+                            [src]="api.assistantSpriteUrl()"
+                            alt="Asistente LEX AI"
+                          />
+                          <span class="lx-bot-visor-blink"></span>
+                          <span class="lx-bot-scan-beam"></span>
+                        </div>
+                      </div>
+                      <div class="lx-bot-ground-shadow"></div>
+                    </div>
                   }
-                  {{ qc.label }}
-                </button>
-              }
-            </div>
+
+                  <div class="d-flex flex-column gap-2" style="min-width: 0;">
+                    <div class="d-flex align-items-center justify-content-between gap-2 pb-2 border-bottom border-translucent">
+                      <span class="sidebar-group-label p-0 m-0">Asistente Jurídico · LEX AI</span>
+                      <span
+                        class="lx-bot-state-badge"
+                        [class.tone-warning]="api.assistantPose() === 'warning'"
+                        [class.tone-active]="api.assistantPose() === 'thinking' || api.assistantPose() === 'searching' || api.assistantPose() === 'talking'"
+                      >
+                        @if (listeningVoice() || isTypingInput() || isStreaming()) {
+                          <span class="d-inline-flex align-items-center gap-1">
+                            <span class="avatar-wave-bar" style="height: 8px;"></span>
+                            <span class="avatar-wave-bar" style="height: 12px;"></span>
+                            <span class="avatar-wave-bar" style="height: 7px;"></span>
+                          </span>
+                        }
+                        <span>{{ api.assistantStateLabel() }}</span>
+                      </span>
+                    </div>
+
+                    <h3 class="fw-bold mb-1">
+                      {{ isTypingInput() ? 'Leyendo su planteamiento...' : listeningVoice() ? 'Escuchando dictado por voz...' : botGreetingTitle() }}
+                    </h3>
+                    <p class="fs-9 text-body-secondary mb-2" style="line-height: 1.6;">
+                      {{
+                        listeningVoice()
+                          ? (voiceStatus() || 'Dicte su consulta con claridad y presione Detener dictado al finalizar.')
+                          : botGreetingSubtitle()
+                      }}
+                    </p>
+
+                    <div class="d-flex flex-wrap gap-2 mt-1">
+                      <button
+                        type="button"
+                        class="btn btn-sm vx-cta-primary px-3 py-2 fw-semibold"
+                        (click)="focusChatInput()"
+                      >
+                        <span class="fas fa-keyboard me-2"></span>Escribir consulta
+                      </button>
+                      <button
+                        type="button"
+                        class="btn btn-sm btn-phoenix-secondary px-3 py-2 fw-semibold"
+                        [class.mic-listening]="listeningVoice()"
+                        (click)="toggleVoiceInput()"
+                      >
+                        <span class="fas me-2" [class.fa-microphone]="!listeningVoice()" [class.fa-stop]="listeningVoice()"></span>
+                        {{ listeningVoice() ? 'Detener dictado' : 'Dictar por voz' }}
+                      </button>
+                      <button
+                        type="button"
+                        class="btn btn-sm btn-phoenix-secondary px-3 py-2 fw-semibold"
+                        (click)="toggleAutoSpeak()"
+                      >
+                        <span class="fas me-2" [class.fa-volume-high]="autoSpeak()" [class.fa-volume-xmark]="!autoSpeak()"></span>
+                        {{ autoSpeak() ? 'Voz automática: SÍ' : 'Activar voz automática' }}
+                      </button>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Capacidades operativas (ocupa el espacio inferior de forma útil y equilibrada) -->
+                <div class="lv-welcome-capabilities">
+                  <div class="lv-capability-card">
+                    <div class="d-flex align-items-center gap-2 mb-1">
+                      <span class="fas fa-file-lines text-primary"></span>
+                      <strong class="fs-10">Revisión de Escritos</strong>
+                    </div>
+                    <p class="fs-11 text-body-tertiary mb-0">
+                      Arrastre o anexe archivos PDF, Word o TXT directamente al chat para analizarlos con normativa vigente.
+                    </p>
+                  </div>
+
+                  <div class="lv-capability-card">
+                    <div class="d-flex align-items-center gap-2 mb-1">
+                      <span class="fas fa-microphone-lines text-primary"></span>
+                      <strong class="fs-10">Dictado y Lectura (es-VE)</strong>
+                    </div>
+                    <p class="fs-11 text-body-tertiary mb-0">
+                      Dicte consultas por micrófono con transcripción local o escuche en voz alta cada respuesta fundamentada.
+                    </p>
+                  </div>
+
+                  <div class="lv-capability-card">
+                    <div class="d-flex align-items-center gap-2 mb-1">
+                      <span class="fas fa-scale-balanced text-primary"></span>
+                      <strong class="fs-10">Control de Vigencia y Lapsos</strong>
+                    </div>
+                    <p class="fs-11 text-body-tertiary mb-0">
+                      Las fuentes citadas y alertas de artículos derogados aparecen automáticamente en el Apartado Normativo.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            } @else {
+              <div class="fw-bold fs-10 mb-1 text-center">LEX AI · Smartwatch</div>
+              <div class="fs-11 text-body-tertiary mb-2 text-center">Pulsa micrófono para consultar</div>
+            }
           </div>
         }
 
         @for (msg of messages(); track msg.id) {
           @if (msg.role === 'user') {
-            <!-- MENSAJE DEL USUARIO (LADO DERECHO) -->
             <div class="wa-row user">
               <div class="wa-meta-row">
-                <span>Tú</span>
+                <span>Consulta</span>
                 @if (msg.materia && msg.materia !== 'Todas') {
                   <span class="badge bg-primary-subtle text-primary fs-11">{{ msg.materia }}</span>
                 }
@@ -264,28 +311,19 @@ interface ChatMessage {
               </div>
 
               @if (msg.docFilename) {
-                <div class="badge bg-info-subtle text-info mb-1 fs-10">
+                <div class="badge bg-primary-subtle text-primary mb-1 fs-10">
                   <span class="fas fa-paperclip me-1"></span>{{ msg.docFilename }}
                 </div>
               }
 
               <div class="wa-bubble-user">
                 <div>{{ msg.content }}</div>
-                <div class="text-end mt-1 opacity-75" style="font-size: 10px;">
-                  {{ msg.timestamp }} <span class="text-info">✓✓</span>
-                </div>
               </div>
             </div>
           } @else {
-            <!-- RESPUESTA DE LA IA (LADO IZQUIERDO) -->
             <div class="wa-row assistant">
               <div class="wa-meta-row">
-                <img
-                  [src]="'assets/img/avatar/bot-' + (msg.botMood || 'verified') + '.png'"
-                  alt="LexVen"
-                  class="wa-bot-mini"
-                />
-                <strong class="lexven-gold-text">LexVen</strong>
+                <strong class="text-body">LEX AI</strong>
                 @if (msg.engineLabel) {
                   <span>· {{ msg.engineLabel }}</span>
                 }
@@ -293,55 +331,42 @@ interface ChatMessage {
               </div>
 
               <div class="wa-bubble-ai w-100">
+                @if (msg.streaming) {
+                  <div class="d-flex align-items-center justify-content-between gap-2 pb-2 mb-2 border-bottom border-translucent fs-11 text-primary">
+                    <div class="d-flex align-items-center gap-2">
+                      <span class="d-inline-flex align-items-center gap-1">
+                        <span class="avatar-wave-bar" style="height: 8px;"></span>
+                        <span class="avatar-wave-bar" style="height: 13px;"></span>
+                        <span class="avatar-wave-bar" style="height: 9px;"></span>
+                      </span>
+                      <span class="fw-semibold">{{ api.assistantStateLabel() }} · {{ liveBotStatusText() }}</span>
+                    </div>
+                  </div>
+                }
+
                 @if (msg.trace?.derogated_alert) {
-                  <div class="alert alert-subtle-danger border border-danger py-2 px-3 mb-2 fs-10">
-                    <span class="fas fa-triangle-exclamation text-danger me-1"></span>
-                    <strong>Control de Vigencia:</strong> Norma derogada detectada ({{ msg.trace?.derogated_articles?.join(', ') }}).
+                  <div class="p-2 px-3 mb-3 rounded border border-warning border-opacity-50 bg-warning-subtle bg-opacity-10 fs-10">
+                    <span class="fas fa-triangle-exclamation text-warning me-2"></span>
+                    <strong>Alerta normativa:</strong> Se detectaron artículos derogados o reformados ({{ msg.trace?.derogated_articles?.join(', ') }}).
                   </div>
                 }
 
                 <div
                   class="fs-9"
                   [class.typing-cursor]="msg.streaming"
-                  [innerHTML]="formatMarkdown(msg.content || (msg.streaming ? 'Consultando corpus oficial y herramientas locales...' : ''))"
+                  [innerHTML]="formatMarkdown(msg.content || (msg.streaming ? 'Consultando normativa oficial y jurisprudencia local...' : ''))"
                 ></div>
 
-                <!-- Píldora Compacta de Trazabilidad Tool Calling -->
-                @if (msg.trace; as t) {
-                  <div class="tool-trace-pill px-2 py-1 mt-2">
-                    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2">
-                      <span class="text-info">
-                        <span class="fas fa-terminal me-1"></span>{{ t.tool_call }} · {{ t.hits_count }} citas · {{ t.latency_ms }} ms ·
-                        <span class="text-success">SHA-256 ✓</span>
-                      </span>
-                      <button
-                        type="button"
-                        class="btn btn-sm btn-link text-light text-decoration-none p-0 fs-11"
-                        (click)="toggleTrace(msg.id)"
-                      >
-                        {{ msg.showTrace ? 'Ocultar ▲' : 'Traza RAG ▾' }}
-                      </button>
-                    </div>
-                    @if (msg.showTrace) {
-                      <div class="mt-1 pt-1 border-top border-secondary border-opacity-25 text-light opacity-75 fs-11">
-                        <div><strong>Qdrant:</strong> {{ t.qdrant_filter }}</div>
-                        <div><strong>Pipeline:</strong> {{ t.hybrid_pipeline }}</div>
-                      </div>
-                    }
-                  </div>
-                }
-
-                <!-- Control de Lectura / Voz del Asistente -->
                 @if (!msg.streaming && msg.content) {
-                  <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mt-2 pt-2 border-top border-translucent">
+                  <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mt-3 pt-2 border-top border-translucent">
                     <div class="d-flex flex-wrap align-items-center gap-2">
                       <button
                         type="button"
                         class="btn btn-sm py-1 px-2 fs-10 d-inline-flex align-items-center gap-1"
-                        [class.btn-warning]="speakingMsgId() === msg.id"
+                        [class.btn-primary]="speakingMsgId() === msg.id"
                         [class.btn-phoenix-secondary]="speakingMsgId() !== msg.id"
                         (click)="speakingMsgId() === msg.id ? stopSpeaking() : speakMessage(msg)"
-                        [title]="speakingMsgId() === msg.id ? 'Detener lectura en voz alta' : 'Escuchar respuesta en voz alta'"
+                        [title]="speakingMsgId() === msg.id ? 'Detener lectura en voz alta' : 'Escuchar respuesta'"
                       >
                         <span
                           class="fas"
@@ -349,13 +374,6 @@ interface ChatMessage {
                           [class.fa-volume-high]="speakingMsgId() !== msg.id"
                         ></span>
                         <span>{{ speakingMsgId() === msg.id ? 'Detener voz' : 'Escuchar' }}</span>
-                        @if (speakingMsgId() === msg.id) {
-                          <span class="d-inline-flex align-items-center gap-1 ms-1">
-                            <span class="avatar-wave-bar" style="height: 9px;"></span>
-                            <span class="avatar-wave-bar" style="height: 13px;"></span>
-                            <span class="avatar-wave-bar" style="height: 8px;"></span>
-                          </span>
-                        }
                       </button>
 
                       @if (msg.sources && msg.sources.length > 0) {
@@ -366,8 +384,8 @@ interface ChatMessage {
                           [class.btn-phoenix-secondary]="activeNormativeMsg()?.id !== msg.id"
                           (click)="openNormativeFor(msg.id)"
                         >
-                          <span class="fas fa-book-open me-1" [class.lexven-gold-text]="activeNormativeMsg()?.id !== msg.id"></span>
-                          Ver en Normativa ({{ msg.sources.length }}) →
+                          <span class="fas fa-book-open me-1"></span>
+                          Fuentes citadas ({{ msg.sources.length }})
                         </button>
                       }
                     </div>
@@ -376,20 +394,20 @@ interface ChatMessage {
                       <button
                         type="button"
                         class="btn btn-sm py-0 px-2 fs-11"
-                        [class.btn-success]="msg.feedback === 'up'"
+                        [class.btn-primary]="msg.feedback === 'up'"
                         [class.btn-phoenix-secondary]="msg.feedback !== 'up'"
                         (click)="rateResponse(msg, 'up')"
-                        title="Validar precisión de la cita"
+                        title="Respuesta precisa"
                       >
                         <span class="fas fa-thumbs-up"></span>
                       </button>
                       <button
                         type="button"
                         class="btn btn-sm py-0 px-2 fs-11"
-                        [class.btn-danger]="msg.feedback === 'down'"
+                        [class.btn-warning]="msg.feedback === 'down'"
                         [class.btn-phoenix-secondary]="msg.feedback !== 'down'"
                         (click)="rateResponse(msg, 'down')"
-                        title="Reportar imprecisión para calibración"
+                        title="Reportar imprecisión"
                       >
                         <span class="fas fa-thumbs-down"></span>
                       </button>
@@ -402,23 +420,13 @@ interface ChatMessage {
         }
       </div>
 
-      <!-- Barra Inferior de Composición (WhatsApp + Anexar Documentos + Dictado por Voz) -->
+      <!-- Barra Inferior de Composición limpia -->
       <div class="p-2 px-3 border-top border-translucent bg-body-tertiary">
         @if (listeningVoice()) {
-          <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 p-2 mb-2 rounded-3 border border-warning border-opacity-50 bg-warning-subtle bg-opacity-10 fs-10">
+          <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 p-2 mb-2 rounded border border-warning border-opacity-50 bg-warning-subtle bg-opacity-10 fs-10">
             <div class="d-flex align-items-center gap-2">
-              <div class="bot-3d-orb mood-speaking flex-shrink-0" style="width: 30px; height: 30px;">
-                <img src="assets/img/avatar/bot-inspecting.png" alt="Dictado" style="width: 30px; height: 30px;" />
-              </div>
-              <div class="d-flex align-items-center gap-2">
-                <span class="d-inline-flex align-items-center gap-1">
-                  <span class="avatar-wave-bar" style="height: 10px;"></span>
-                  <span class="avatar-wave-bar" style="height: 16px;"></span>
-                  <span class="avatar-wave-bar" style="height: 12px;"></span>
-                  <span class="avatar-wave-bar" style="height: 8px;"></span>
-                </span>
-                <strong class="lexven-gold-text">{{ voiceStatus() || 'Escuchando dictado jurídico (es-VE)...' }}</strong>
-              </div>
+              <span class="fas fa-microphone-lines text-warning"></span>
+              <strong>{{ voiceStatus() || 'Escuchando dictado jurídico (es-VE)...' }}</strong>
             </div>
             <button type="button" class="btn btn-sm btn-warning py-0 px-2 fs-10 fw-semibold" (click)="toggleVoiceInput()">
               Detener dictado
@@ -488,7 +496,7 @@ interface ChatMessage {
             style="resize: none; max-height: 110px; min-width: 0;"
             [placeholder]="watchMode() ? 'Consulta o dicta...' : listeningVoice() ? 'Escuchando tu voz...' : attachedDoc() ? 'Pregunta sobre el documento o pulsa Analizar ahora...' : 'Escribe o dicta tu consulta jurídica (Enter para enviar)...'"
             [ngModel]="queryText()"
-            (ngModelChange)="queryText.set($event)"
+            (ngModelChange)="onComposerInput($event)"
             (keydown)="onKeyDown($event)"
             [disabled]="isStreaming()"
           ></textarea>
@@ -549,22 +557,30 @@ interface ChatMessage {
       </div>
       </div>
 
-      <!-- PANEL LATERAL DERECHO: APARTADO NORMATIVO (ESTILO SIDEBAR GLASS) -->
+      <!-- COLUMNA DERECHA: APARTADO NORMATIVO (FUENTES, VIGENCIA Y RETROALIMENTACIÓN) -->
       @if (!watchMode()) {
         <aside class="lv-normativa-sidebar" [class.mobile-open]="showNormativeDrawer()">
           <div class="p-3 border-bottom border-translucent d-flex align-items-center justify-content-between gap-2">
             <div>
               <div class="sidebar-group-label p-0 mb-1">Apartado Normativo</div>
               <div class="fw-bold fs-9 d-flex align-items-center gap-2">
-                <span class="fas fa-scale-balanced lexven-gold-text"></span>
+                <span class="fas fa-scale-balanced text-primary"></span>
                 <span>Fuentes y Vigencia</span>
               </div>
             </div>
 
             <div class="d-flex align-items-center gap-1">
-              <span class="badge bg-success-subtle text-success fs-11">
-                {{ activeSources().length }} SHA-256
-              </span>
+              <button
+                type="button"
+                class="btn btn-sm py-1 px-2 fs-11"
+                [class.btn-primary]="showAddNorm()"
+                [class.btn-phoenix-secondary]="!showAddNorm()"
+                (click)="showAddNorm.set(!showAddNorm())"
+                title="Incorporar nueva normativa o documento al corpus de la IA local"
+              >
+                <span class="fas" [class.fa-plus]="!showAddNorm()" [class.fa-chevron-up]="showAddNorm()"></span>
+                <span class="ms-1">Añadir norma</span>
+              </button>
               <button
                 type="button"
                 class="btn-close btn-sm d-xl-none ms-1"
@@ -573,146 +589,199 @@ interface ChatMessage {
             </div>
           </div>
 
-          <div class="px-3 pt-2 d-flex gap-1">
-            <button
-              type="button"
-              class="btn btn-sm flex-fill py-1 fs-10"
-              [class.btn-primary]="normativeTab() === 'sources'"
-              [class.btn-phoenix-secondary]="normativeTab() !== 'sources'"
-              (click)="normativeTab.set('sources')"
-            >
-              Citas ({{ activeSources().length }})
-            </button>
-            <button
-              type="button"
-              class="btn btn-sm flex-fill py-1 fs-10"
-              [class.btn-primary]="normativeTab() === 'quick'"
-              [class.btn-phoenix-secondary]="normativeTab() !== 'quick'"
-              (click)="normativeTab.set('quick')"
-            >
-              Casos Demo
-            </button>
-          </div>
-
           <div class="lv-normativa-scroll">
-            @if (normativeTab() === 'sources') {
-              @if (activeNormativeMsg(); as activeMsg) {
-                <div class="p-2 rounded border border-translucent bg-body-tertiary fs-11 mb-2">
-                  <div class="text-body-tertiary">Consulta analizada:</div>
-                  <div class="fw-semibold text-truncate" [title]="activeMsg.queryRef || ''">
-                    «{{ activeMsg.queryRef }}»
-                  </div>
+            <!-- FORMULARIO PARA INCORPORAR NUEVA NORMATIVA A LA IA LOCAL -->
+            @if (showAddNorm()) {
+              <div class="p-2 px-3 mb-3 rounded border border-translucent bg-body-tertiary">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                  <strong class="fs-10 text-body">Alimentar Corpus Normativo Local</strong>
+                  <span class="vx-mono fs-11 text-body-tertiary">BM25 + LFM3</span>
                 </div>
-              }
 
-              @if (activeTrace(); as t) {
-                <div class="tool-trace-pill p-2 mb-2 fs-11">
-                  <div class="d-flex justify-content-between align-items-center mb-1">
-                    <span class="text-info fw-bold">
-                      <span class="fas fa-terminal me-1"></span>{{ t.tool_call }}
-                    </span>
-                    <span class="text-success">{{ t.latency_ms }} ms · ✓</span>
+                @if (normNotice()) {
+                  <div class="p-2 mb-2 rounded border border-primary border-opacity-50 bg-primary-subtle bg-opacity-10 fs-11">
+                    {{ normNotice() }}
                   </div>
-                  <div class="text-body-tertiary text-truncate">{{ t.qdrant_filter }}</div>
-                </div>
-              }
+                }
 
-              @if (activeSources().length > 0) {
-                <div class="d-flex flex-column gap-2">
-                  @for (src of activeSources(); track src.id) {
-                    <div
-                      class="card border border-translucent forensic-card"
-                      [class.derogated-card]="src.vigencia === 'DEROGADO'"
-                      [class.tsj-card]="src.tipo === 'JURISPRUDENCIA'"
+                <div class="mb-2">
+                  <input #normFileInput type="file" hidden accept=".pdf,.docx,.txt,.md,.csv,.png,.jpg,.jpeg,.webp" (change)="onNormFileSelected($event)" />
+                  <button
+                    type="button"
+                    class="btn btn-sm btn-phoenix-secondary w-100 fs-11"
+                    [disabled]="addingNorm()"
+                    (click)="normFileInput.click()"
+                  >
+                    <span class="fas fa-file-arrow-up me-1 text-primary"></span>
+                    {{ addingNorm() ? 'Indexando documento...' : 'Subir Ley, Gaceta o Sentencia (PDF / Word / TXT)' }}
+                  </button>
+                </div>
+
+                <div class="row g-2 mb-2">
+                  <div class="col-7">
+                    <input
+                      type="text"
+                      class="form-control form-control-sm fs-11"
+                      placeholder="Cuerpo (ej. LOTTT, LOPNNA)"
+                      [ngModel]="normCuerpo()"
+                      (ngModelChange)="normCuerpo.set($event)"
+                    />
+                  </div>
+                  <div class="col-5">
+                    <select
+                      class="form-select form-select-sm fs-11"
+                      [ngModel]="normVigencia()"
+                      (ngModelChange)="normVigencia.set($event)"
                     >
-                      <div class="card-body p-2 px-3">
-                        <div class="d-flex justify-content-between align-items-start gap-2 mb-1">
-                          <div class="fs-10">
-                            @if (src.tipo === 'NORMA') {
-                              <span class="fw-bold lexven-gold-text me-1">{{ src.cuerpo }}</span>
-                              <strong>{{ src.articulo }} · {{ src.titulo }}</strong>
-                            } @else {
-                              <span class="fw-bold text-info me-1">{{ src.sala }}</span>
-                              <strong>{{ src.sentencia }}</strong>
-                            }
-                          </div>
-                          <span
-                            class="badge fs-11 flex-shrink-0"
-                            [class.bg-success-subtle]="src.vigencia === 'VIGENTE'"
-                            [class.text-success]="src.vigencia === 'VIGENTE'"
-                            [class.bg-warning-subtle]="src.vigencia === 'REFORMADO'"
-                            [class.text-warning]="src.vigencia === 'REFORMADO'"
-                            [class.bg-danger-subtle]="src.vigencia === 'DEROGADO'"
-                            [class.text-danger]="src.vigencia === 'DEROGADO'"
-                          >
-                            {{ src.vigencia }}
-                          </span>
-                        </div>
-
-                        <p class="legal-serif fs-10 mb-2 text-body-secondary">
-                          {{ src.tipo === 'NORMA' ? src.texto : (src.ratio_decidendi || src.resumen) }}
-                        </p>
-
-                        <div class="d-flex justify-content-between align-items-center fs-11 text-body-tertiary pt-1 border-top border-translucent">
-                          <span class="text-truncate me-2">{{ src.gaceta }} · <span class="text-success">SHA-256 ✓</span></span>
-                          <button
-                            type="button"
-                            class="btn btn-sm btn-link text-decoration-none p-0 fs-11 lexven-gold-text flex-shrink-0"
-                            (click)="copyForensicCitation(src)"
-                          >
-                            <span class="fas fa-copy me-1"></span>{{ copiedId() === src.id ? 'Copiada ✓' : 'Copiar' }}
-                          </button>
-                        </div>
-                      </div>
-                    </div>
-                  }
+                      <option value="VIGENTE">VIGENTE</option>
+                      <option value="REFORMADO">REFORMADO</option>
+                      <option value="DEROGADO">DEROGADO</option>
+                    </select>
+                  </div>
                 </div>
-              } @else {
-                <div class="text-center py-4 px-2">
-                  <span class="fas fa-book-bookmark fs-4 lexven-gold-text mb-2 d-block"></span>
-                  <div class="fw-bold fs-10 mb-1">Apartado Normativo en Espera</div>
-                  <p class="fs-11 text-body-tertiary mb-3">
-                    Realiza una consulta en el chat para ver aquí los artículos vigentes, gacetas y sentencias del TSJ sin saturar la conversación.
-                  </p>
-                  <div class="d-flex flex-column gap-2 text-start">
-                    @for (qc of quickCases(); track qc.id) {
+
+                <div class="row g-2 mb-2">
+                  <div class="col-5">
+                    <input
+                      type="text"
+                      class="form-control form-control-sm fs-11"
+                      placeholder="Art. / N°"
+                      [ngModel]="normArticulo()"
+                      (ngModelChange)="normArticulo.set($event)"
+                    />
+                  </div>
+                  <div class="col-7">
+                    <input
+                      type="text"
+                      class="form-control form-control-sm fs-11"
+                      placeholder="Título / Materia"
+                      [ngModel]="normTitulo()"
+                      (ngModelChange)="normTitulo.set($event)"
+                    />
+                  </div>
+                </div>
+
+                <textarea
+                  class="form-control form-control-sm fs-11 mb-2"
+                  rows="3"
+                  placeholder="Pegue el artículo, decreto o criterio vinculante..."
+                  [ngModel]="normTexto()"
+                  (ngModelChange)="normTexto.set($event)"
+                ></textarea>
+
+                <button
+                  type="button"
+                  class="btn btn-sm vx-cta-primary w-100 fs-11 fw-semibold"
+                  [disabled]="addingNorm() || !normTexto().trim()"
+                  (click)="submitCustomNorm()"
+                >
+                  {{ addingNorm() ? 'Indexando en IA local...' : 'Guardar en Base Normativa' }}
+                </button>
+              </div>
+            }
+
+            @if (activeNormativeMsg(); as activeMsg) {
+              <div class="pb-2 mb-2 border-bottom border-translucent fs-11">
+                <div class="text-body-tertiary">Consulta analizada:</div>
+                <div class="fw-semibold text-truncate" [title]="activeMsg.queryRef || ''">
+                  «{{ activeMsg.queryRef }}»
+                </div>
+              </div>
+            }
+
+            @if (activeSources().length > 0) {
+              <div class="d-flex flex-column">
+                @for (src of activeSources(); track src.id) {
+                  <div class="lv-doc-row flex-column align-items-stretch">
+                    <div class="d-flex justify-content-between align-items-start gap-2 mb-1">
+                      <div class="fs-10">
+                        @if (src.tipo === 'NORMA') {
+                          <span class="fw-bold text-primary me-1">{{ src.cuerpo }}</span>
+                          <strong>{{ src.articulo }} · {{ src.titulo }}</strong>
+                        } @else {
+                          <span class="fw-bold text-primary me-1">{{ src.sala }}</span>
+                          <strong>{{ src.sentencia }}</strong>
+                        }
+                      </div>
+                      <span
+                        class="badge fs-11 flex-shrink-0"
+                        [class.bg-success-subtle]="src.vigencia === 'VIGENTE'"
+                        [class.text-success]="src.vigencia === 'VIGENTE'"
+                        [class.bg-warning-subtle]="src.vigencia === 'REFORMADO' || src.vigencia === 'DEROGADO'"
+                        [class.text-warning]="src.vigencia === 'REFORMADO' || src.vigencia === 'DEROGADO'"
+                      >
+                        {{ src.vigencia }}
+                      </span>
+                    </div>
+
+                    <p class="legal-serif fs-10 mb-2 text-body-secondary">
+                      {{ src.tipo === 'NORMA' ? src.texto : (src.ratio_decidendi || src.resumen) }}
+                    </p>
+
+                    <div class="d-flex justify-content-between align-items-center fs-11 text-body-tertiary">
+                      <span class="text-truncate me-2">{{ src.gaceta }}</span>
                       <button
                         type="button"
-                        class="quick-chip w-100 fs-10"
-                        [class.chip-alert]="qc.id === 'case-derogado'"
-                        (click)="triggerQuickCase(qc)"
+                        class="btn btn-sm btn-link text-decoration-none p-0 fs-11 text-primary flex-shrink-0"
+                        (click)="copyForensicCitation(src)"
                       >
-                        <span class="fas fa-scale-balanced lexven-gold-text me-1"></span>{{ qc.label }}
+                        {{ copiedId() === src.id ? 'Copiada' : 'Copiar cita' }}
                       </button>
-                    }
+                    </div>
                   </div>
-                </div>
-              }
+                }
+              </div>
             } @else {
-              <div class="d-flex flex-column gap-2">
-                <div class="fs-11 text-body-tertiary mb-1">Consultas rápidas verificadas:</div>
+              <div class="py-3 border-bottom border-translucent mb-2">
+                <div class="fw-semibold fs-10 mb-1">Fuentes y Vigencia Normativa</div>
+                <p class="fs-11 text-body-tertiary mb-0">
+                  Realice una consulta o seleccione una referencia del listado para verificar artículos vigentes, sentencias o alertas de derogación.
+                </p>
+              </div>
+            }
+
+            <div class="mt-2 pt-1">
+              <div class="sidebar-group-label p-0 mb-2">Normas y Consultas de Referencia</div>
+              <div class="d-flex flex-column">
                 @for (qc of quickCases(); track qc.id) {
                   <button
                     type="button"
-                    class="quick-chip w-100 fs-10"
-                    [class.chip-alert]="qc.id === 'case-derogado'"
+                    class="lv-doc-row"
                     (click)="triggerQuickCase(qc)"
                   >
-                    @if (qc.id === 'case-derogado') {
-                      <span class="fas fa-triangle-exclamation text-danger me-1"></span>
-                    } @else {
-                      <span class="fas fa-scale-balanced lexven-gold-text me-1"></span>
-                    }
-                    {{ qc.label }}
+                    <div class="fs-10 pe-2">
+                      <div class="fw-medium">{{ qc.label }}</div>
+                      <div class="vx-mono fs-11 text-body-tertiary">{{ qc.cuerpo }}</div>
+                    </div>
+                    <span
+                      class="badge fs-11 flex-shrink-0"
+                      [class.bg-warning-subtle]="qc.id === 'case-derogado'"
+                      [class.text-warning]="qc.id === 'case-derogado'"
+                      [class.bg-secondary-subtle]="qc.id !== 'case-derogado'"
+                      [class.text-body-secondary]="qc.id !== 'case-derogado'"
+                    >
+                      {{ qc.id === 'case-derogado' ? 'ALERTA' : 'CONSULTAR' }}
+                    </span>
                   </button>
                 }
+                <button
+                  type="button"
+                  class="lv-doc-row"
+                  (click)="queryText.set('¿Cuál es el lapso de contestación de la demanda en el CPC?'); runQuery()"
+                >
+                  <div class="fs-10 pe-2">
+                    <div class="fw-medium">Cómputo de lapso procesal (caso excepcional)</div>
+                    <div class="vx-mono fs-11 text-body-tertiary">CPC</div>
+                  </div>
+                  <span class="badge bg-secondary-subtle text-body-secondary fs-11 flex-shrink-0">CONSULTAR</span>
+                </button>
               </div>
-            }
+            </div>
           </div>
 
           <div class="p-2 px-3 border-top border-translucent fs-11 text-body-tertiary d-flex justify-content-between">
             <span>{{ api.health()?.corpus_count || 67 }} normas y fallos</span>
-            <span class="text-success">Cero alucinación ✓</span>
+            <span>Base local indexada</span>
           </div>
         </aside>
       }
@@ -748,9 +817,93 @@ export class BibliotecarioComponent implements OnDestroy {
   readonly voiceNotice = signal<string | null>(null);
   readonly showNormativeDrawer = signal<boolean>(false);
   readonly showMateriaMenu = signal<boolean>(false);
-  readonly showCuerpoMenu = signal<boolean>(false);
-  readonly normativeTab = signal<'sources' | 'quick'>('sources');
   readonly selectedSourceMsgId = signal<number | null>(null);
+  readonly showAddNorm = signal<boolean>(false);
+  readonly normCuerpo = signal<string>('');
+  readonly normArticulo = signal<string>('');
+  readonly normTitulo = signal<string>('');
+  readonly normVigencia = signal<'VIGENTE' | 'REFORMADO' | 'DEROGADO'>('VIGENTE');
+  readonly normTexto = signal<string>('');
+  readonly addingNorm = signal<boolean>(false);
+  readonly normNotice = signal<string | null>(null);
+  readonly botTiltX = signal<number>(0);
+  readonly botTiltY = signal<number>(0);
+  readonly botHovered = signal<boolean>(false);
+  readonly botBouncing = signal<boolean>(false);
+  readonly botPromptIdx = signal<number>(0);
+  readonly isTypingInput = signal<boolean>(false);
+  private typingTimer: ReturnType<typeof setTimeout> | null = null;
+
+  private readonly botPrompts = [
+    {
+      title: '¿En qué puedo ayudarte hoy?',
+      sub: 'Pregúntame sobre leyes venezolanas, criterios del TSJ o analiza un escrito.',
+    },
+    {
+      title: '¡Listo para investigar tu caso!',
+      sub: 'Puedo verificar artículos vigentes, detectar normas derogadas o revisar un PDF.',
+    },
+    {
+      title: 'Consulta por texto o dictado de voz',
+      sub: 'Pulsa el micrófono para dictarme directamente o escribe tu pregunta abajo.',
+    },
+    {
+      title: '¿Necesitas calcular un lapso excepcional?',
+      sub: 'Indícame el acto procesal en el chat y te doy el fundamento y cómputo exacto.',
+    },
+  ];
+
+  readonly botGreetingTitle = computed(() => this.botPrompts[this.botPromptIdx()].title);
+  readonly botGreetingSubtitle = computed(() => this.botPrompts[this.botPromptIdx()].sub);
+
+  readonly liveBotMode = computed<'listening' | 'speaking' | 'thinking' | 'responding' | 'reading' | 'alert' | 'idle'>(() => {
+    if (this.listeningVoice()) return 'listening';
+    if (this.speakingMsgId() !== null) return 'speaking';
+    if (this.isStreaming()) {
+      const last = this.messages()[this.messages().length - 1];
+      if (last?.role === 'assistant' && last.content.trim().length > 0) return 'responding';
+      return 'thinking';
+    }
+    if (this.isTypingInput()) return 'reading';
+    if (this.api.botMood() === 'strict' || this.api.botMood() === 'error') return 'alert';
+    return 'idle';
+  });
+
+  readonly botStateClass = computed(() => `state-${this.liveBotMode()}`);
+
+  readonly liveBotSprite = computed(() => {
+    const mode = this.liveBotMode();
+    if (mode === 'listening' || mode === 'reading') return 'inspecting';
+    if (mode === 'thinking') return 'thinking';
+    if (mode === 'responding' || mode === 'speaking') return 'writing';
+    if (mode === 'alert') return 'strict';
+    if (this.messages().length === 0 && !this.botHovered() && !this.queryText().trim()) return 'greeting';
+    return 'verified';
+  });
+
+  readonly liveBotBadge = computed(() => {
+    const map: Record<string, string> = {
+      listening: 'ESCUCHANDO',
+      speaking: 'HABLANDO',
+      thinking: 'ANALIZANDO',
+      responding: 'RESPONDIENDO',
+      reading: 'LEYENDO',
+      alert: 'ALERTA VIGENCIA',
+      idle: 'EN VIVO',
+    };
+    return map[this.liveBotMode()] ?? 'EN VIVO';
+  });
+
+  readonly liveBotStatusText = computed(() => {
+    const mode = this.liveBotMode();
+    if (mode === 'listening') return this.voiceStatus() || 'Escuchando tu dictado de voz en tiempo real...';
+    if (mode === 'speaking') return 'Leyendo en voz alta la respuesta verificada...';
+    if (mode === 'thinking') return 'Buscando artículos, gacetas y fallos TSJ en el corpus local...';
+    if (mode === 'responding') return 'Redactando respuesta fundamentada con LFM3-1.7B...';
+    if (mode === 'reading') return 'Leyendo lo que escribes en tiempo real...';
+    if (mode === 'alert') return '¡Atención! Se detectó al menos una norma derogada en esta consulta.';
+    return this.botPrompts[this.botPromptIdx()].sub;
+  });
 
   readonly activeNormativeMsg = computed(() => {
     const msgs = this.messages().filter((m) => m.role === 'assistant');
@@ -766,11 +919,20 @@ export class BibliotecarioComponent implements OnDestroy {
   readonly activeTrace = computed(() => this.activeNormativeMsg()?.trace ?? null);
 
   private nextId = 1;
+  readonly currentSessionId = signal<string | null>(null);
   private abortController: AbortController | null = null;
   private recognition: any = null;
-  private fallbackTimer: ReturnType<typeof setTimeout> | null = null;
+  private micStream: MediaStream | null = null;
+  private audioCtx: AudioContext | null = null;
+  private audioProc: ScriptProcessorNode | null = null;
+  private recordedChunks: Float32Array[] = [];
+  private recordedSampleRate = 16000;
+  private speechCaptured = '';
 
   constructor() {
+    effect(() => {
+      this.api.chatHasMessages.set(this.messages().length > 0);
+    });
     effect(() => {
       const q = this.api.sharedChatQuery();
       if (q) {
@@ -779,13 +941,128 @@ export class BibliotecarioComponent implements OnDestroy {
         setTimeout(() => void this.runQuery(), 50);
       }
     });
+    effect(() => {
+      const session = this.api.loadedChatSession();
+      if (session) {
+        this.api.loadedChatSession.set(null);
+        this.currentSessionId.set(session.id);
+        this.selectedMateria.set(session.materia || 'Todas');
+        this.selectedCuerpo.set(session.cuerpo || 'Todos');
+        const restored: ChatMessage[] = session.mensajes.map((m) => ({
+          id: this.nextId++,
+          role: m.role,
+          content: m.content,
+          timestamp: m.timestamp,
+          materia: session.materia,
+          botMood: session.alerta_vigencia ? 'strict' : 'verified',
+        }));
+        this.messages.set(restored);
+        this.selectedSourceMsgId.set(null);
+        this.api.setAssistantState(
+          session.alerta_vigencia ? 'warning' : 'idle',
+          `Conversación cargada (${restored.length} mensajes)`,
+        );
+        this.scrollToBottom();
+      }
+    });
   }
 
   ngOnDestroy(): void {
+    this.api.chatHasMessages.set(false);
     this.abortController?.abort();
     this.stopRecognition();
+    this.cleanupAudioRecorder();
     this.stopSpeaking();
-    if (this.fallbackTimer) clearTimeout(this.fallbackTimer);
+    if (this.typingTimer) clearTimeout(this.typingTimer);
+  }
+
+  onComposerInput(val: string): void {
+    this.queryText.set(val);
+    if (this.typingTimer) clearTimeout(this.typingTimer);
+    if (val.trim()) {
+      this.isTypingInput.set(true);
+      this.api.setAssistantState('searching', 'Leyendo planteamiento...');
+      this.typingTimer = setTimeout(() => {
+        this.isTypingInput.set(false);
+        if (!this.isStreaming() && !this.listeningVoice()) {
+          this.api.setAssistantState('idle', 'Listo para consultar');
+        }
+      }, 1500);
+    } else {
+      this.isTypingInput.set(false);
+    }
+  }
+
+  onStagePointerMove(ev: MouseEvent): void {
+    if (this.watchMode()) return;
+    const el = ev.currentTarget as HTMLElement | null;
+    if (!el) return;
+    const rect = el.getBoundingClientRect();
+    const nx = (ev.clientX - rect.left) / rect.width - 0.5;
+    const ny = (ev.clientY - rect.top) / rect.height - 0.5;
+    this.botTiltY.set(Number((nx * 22).toFixed(2)));
+    this.botTiltX.set(Number((-ny * 18).toFixed(2)));
+  }
+
+  onStagePointerLeave(): void {
+    this.botTiltX.set(0);
+    this.botTiltY.set(0);
+  }
+
+  interactWithBot(): void {
+    this.botBouncing.set(false);
+    queueMicrotask(() => this.botBouncing.set(true));
+    this.botPromptIdx.update((i) => (i + 1) % this.botPrompts.length);
+    setTimeout(() => this.botBouncing.set(false), 600);
+  }
+
+  focusChatInput(): void {
+    this.chatInput?.nativeElement?.focus();
+  }
+
+  async onNormFileSelected(ev: Event): Promise<void> {
+    const inputEl = ev.target as HTMLInputElement;
+    const file = inputEl.files?.[0];
+    inputEl.value = '';
+    if (!file) return;
+
+    this.normNotice.set(null);
+    this.addingNorm.set(true);
+    try {
+      const cuerpo = this.normCuerpo().trim() || file.name.replace(/\.[^.]+$/, '');
+      const res = await this.api.addNormativeFile(file, cuerpo, this.normVigencia(), this.normTitulo().trim() || file.name);
+      this.normNotice.set(`Incorporado "${file.name}" (+${res.added_count} bloque(s)). Total corpus: ${res.total_records}.`);
+      this.normCuerpo.set('');
+      this.normTitulo.set('');
+    } catch (err: unknown) {
+      this.normNotice.set(err instanceof Error ? err.message : 'No se pudo incorporar el archivo normativo.');
+    } finally {
+      this.addingNorm.set(false);
+    }
+  }
+
+  async submitCustomNorm(): Promise<void> {
+    const texto = this.normTexto().trim();
+    if (!texto) return;
+    this.normNotice.set(null);
+    this.addingNorm.set(true);
+    try {
+      const res = await this.api.addNormativeText({
+        cuerpo: this.normCuerpo().trim() || 'Normativa Incorporada',
+        articulo: this.normArticulo().trim() || 'Art. s/n',
+        titulo: this.normTitulo().trim() || this.normArticulo().trim() || 'Disposición normativa',
+        vigencia: this.normVigencia(),
+        texto,
+      });
+      this.normNotice.set(`Norma indexada (+${res.added_count}). Total corpus local: ${res.total_records}.`);
+      this.normTexto.set('');
+      this.normArticulo.set('');
+      this.normTitulo.set('');
+    } catch (err: unknown) {
+      this.normNotice.set(err instanceof Error ? err.message : 'No se pudo guardar la norma.');
+    } finally {
+      this.addingNorm.set(false);
+    }
   }
 
   rateResponse(msg: ChatMessage, rating: 'up' | 'down'): void {
@@ -872,9 +1149,10 @@ export class BibliotecarioComponent implements OnDestroy {
   clearChat(): void {
     this.abortController?.abort();
     this.messages.set([]);
+    this.currentSessionId.set(null);
     this.selectedSourceMsgId.set(null);
     this.isStreaming.set(false);
-    this.api.setBotState('verified', 'Listo · Citas verificadas');
+    this.api.setAssistantState('idle', 'Listo para consultar');
   }
 
   toggleTrace(id: number): void {
@@ -885,7 +1163,6 @@ export class BibliotecarioComponent implements OnDestroy {
 
   openNormativeFor(id: number): void {
     this.selectedSourceMsgId.set(id);
-    this.normativeTab.set('sources');
     this.showNormativeDrawer.set(typeof window !== 'undefined' && window.innerWidth < 1200);
   }
 
@@ -922,11 +1199,13 @@ export class BibliotecarioComponent implements OnDestroy {
       showTrace: false,
     };
 
+    this.isTypingInput.set(false);
     this.queryText.set('');
     if (this.chatInput?.nativeElement) {
       this.chatInput.nativeElement.value = '';
     }
     this.isStreaming.set(true);
+    this.api.setAssistantState('thinking', 'Analizando planteamiento...');
     this.messages.update((list) => [...list, userMsg, aiMsg]);
     this.scrollToBottom();
     this.abortController = new AbortController();
@@ -939,10 +1218,14 @@ export class BibliotecarioComponent implements OnDestroy {
       history,
       {
         onTrace: (t) => {
+          this.api.setAssistantState(
+            t.derogated_alert ? 'warning' : 'searching',
+            t.derogated_alert ? 'Norma derogada detectada' : 'Consultando fuentes y vigencia...',
+          );
           this.messages.update((list) =>
             list.map((m) =>
               m.id === aiId
-                ? { ...m, trace: t, botMood: t.derogated_alert ? 'strict' : 'thinking' }
+                ? { ...m, trace: t, botMood: t.derogated_alert ? 'strict' : 'inspecting' }
                 : m,
             ),
           );
@@ -955,7 +1238,9 @@ export class BibliotecarioComponent implements OnDestroy {
           );
           if (s.length > 0) {
             this.selectedSourceMsgId.set(aiId);
-            this.normativeTab.set('sources');
+            if (this.api.assistantPose() === 'thinking') {
+              this.api.setAssistantState('searching', 'Revisando normativa aplicable...');
+            }
           }
           this.scrollToBottom();
         },
@@ -963,14 +1248,17 @@ export class BibliotecarioComponent implements OnDestroy {
           this.messages.update((list) =>
             list.map((m) =>
               m.id === aiId
-                ? { ...m, engineLabel: eng.available ? 'LFM3-1.7B · Ollama' : 'RAG Local' }
+                ? { ...m, engineLabel: eng.available ? 'LFM3-1.7B · Local' : 'RAG Local' }
                 : m,
             ),
           );
         },
         onToken: (tok) => {
+          if (this.api.assistantPose() !== 'talking') {
+            this.api.setAssistantState('talking', 'Explicando fundamento jurídico...');
+          }
           this.messages.update((list) =>
-            list.map((m) => (m.id === aiId ? { ...m, content: m.content + tok } : m)),
+            list.map((m) => (m.id === aiId ? { ...m, content: m.content + tok, botMood: 'writing' } : m)),
           );
           this.scrollToBottom();
         },
@@ -987,14 +1275,20 @@ export class BibliotecarioComponent implements OnDestroy {
               return finishedMsg;
             }),
           );
+          this.api.setAssistantState(
+            finishedMsg?.trace?.derogated_alert ? 'warning' : 'success',
+            finishedMsg?.trace?.derogated_alert ? 'Alerta de vigencia en cita' : 'Respuesta fundamentada lista',
+          );
           this.isStreaming.set(false);
           this.abortController = null;
           this.scrollToBottom();
+          void this.persistCurrentConversation();
           if (this.autoSpeak() && finishedMsg?.content) {
             this.speakMessage(finishedMsg);
           }
         },
         onError: (err) => {
+          this.api.setAssistantState('warning', 'Interrupción en la consulta');
           this.messages.update((list) =>
             list.map((m) =>
               m.id === aiId ? { ...m, content: err, streaming: false, botMood: 'error' } : m,
@@ -1006,6 +1300,36 @@ export class BibliotecarioComponent implements OnDestroy {
       },
       this.abortController.signal,
     );
+  }
+
+  private async persistCurrentConversation(): Promise<void> {
+    const msgs = this.messages().filter((m) => m.content.trim().length > 0);
+    if (!msgs.length) return;
+    const fuentes: string[] = [];
+    let alerta = false;
+    let docName: string | null = null;
+    for (const m of msgs) {
+      if (m.docFilename) docName = m.docFilename;
+      if (m.trace?.derogated_alert) alerta = true;
+      for (const s of m.sources ?? []) {
+        const label = s.tipo === 'NORMA' ? `${s.cuerpo} · ${s.articulo}` : `${s.sala} · ${s.sentencia}`;
+        if (!fuentes.includes(label)) fuentes.push(label);
+      }
+    }
+    try {
+      const saved = await this.api.saveChatHistory({
+        id: this.currentSessionId(),
+        materia: this.selectedMateria(),
+        cuerpo: this.selectedCuerpo(),
+        doc_filename: docName,
+        alerta_vigencia: alerta,
+        fuentes,
+        mensajes: msgs.map((m) => ({ role: m.role, content: m.content, timestamp: m.timestamp })),
+      });
+      this.currentSessionId.set(saved.id);
+    } catch {
+      // keep non-blocking
+    }
   }
 
   copyForensicCitation(src: LegalRecord): void {
@@ -1086,85 +1410,159 @@ export class BibliotecarioComponent implements OnDestroy {
     }
   }
 
-  toggleVoiceInput(): void {
+  async toggleVoiceInput(): Promise<void> {
     if (this.listeningVoice()) {
-      this.stopRecognition();
-      if (this.fallbackTimer) {
-        clearTimeout(this.fallbackTimer);
-        this.fallbackTimer = null;
-      }
-      this.listeningVoice.set(false);
-      this.voiceStatus.set('');
-      this.api.setBotState('verified', 'Dictado detenido');
+      await this.finishVoiceInput();
       return;
     }
 
     this.stopSpeaking();
     this.voiceNotice.set(null);
+    this.speechCaptured = '';
+    this.recordedChunks = [];
+
+    if (!navigator.mediaDevices?.getUserMedia) {
+      this.voiceNotice.set('Tu navegador no permite acceso al micrófono en este contexto.');
+      return;
+    }
+
+    try {
+      this.micStream = await navigator.mediaDevices.getUserMedia({
+        audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true },
+      });
+    } catch (err: unknown) {
+      const name = err instanceof DOMException ? err.name : '';
+      if (name === 'NotAllowedError' || name === 'PermissionDeniedError') {
+        this.voiceNotice.set('Permiso de micrófono denegado. Habilita el micrófono en el ícono de la barra del navegador e intenta de nuevo.');
+      } else if (name === 'NotFoundError' || name === 'DevicesNotFoundError') {
+        this.voiceNotice.set('No se detectó ningún micrófono conectado en este equipo.');
+      } else {
+        this.voiceNotice.set('No se pudo abrir el micrófono del navegador.');
+      }
+      this.api.setBotState('error', 'Micrófono sin acceso');
+      return;
+    }
+
+    // Inicia grabación PCM local en paralelo (funciona 100% offline en Brave, Chrome, Edge y Firefox)
+    try {
+      const AudioCtx = window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
+      this.audioCtx = new AudioCtx();
+      this.recordedSampleRate = this.audioCtx.sampleRate;
+      const source = this.audioCtx.createMediaStreamSource(this.micStream);
+      this.audioProc = this.audioCtx.createScriptProcessor(4096, 1, 1);
+      this.audioProc.onaudioprocess = (ev) => {
+        if (!this.listeningVoice()) return;
+        const data = ev.inputBuffer.getChannelData(0);
+        this.recordedChunks.push(new Float32Array(data));
+      };
+      source.connect(this.audioProc);
+      this.audioProc.connect(this.audioCtx.destination);
+    } catch {
+      // Si AudioContext falla, seguimos con SpeechRecognition si está disponible
+    }
+
+    this.listeningVoice.set(true);
+    this.voiceStatus.set('Escuchando micrófono... habla y pulsa Detener dictado al terminar.');
+    this.api.setBotState('inspecting', 'Escuchando dictado por voz...');
+
+    // Intenta también Web SpeechRecognition para transcripción instantánea cuando el navegador lo soporta
     const w = window as unknown as {
       SpeechRecognition?: new () => any;
       webkitSpeechRecognition?: new () => any;
     };
     const SpeechRec = w.SpeechRecognition || w.webkitSpeechRecognition;
+    if (SpeechRec) {
+      try {
+        const rec = new SpeechRec();
+        this.recognition = rec;
+        rec.lang = 'es-VE';
+        rec.continuous = true;
+        rec.interimResults = true;
 
-    if (!SpeechRec) {
-      this.runVoiceDemoFallback('Reconocimiento nativo no soportado en este navegador · dictado demo activado.');
+        rec.onresult = (event: any) => {
+          let interim = '';
+          let finalText = '';
+          for (let i = 0; i < event.results.length; i++) {
+            const chunk = event.results[i][0]?.transcript || '';
+            if (event.results[i].isFinal) {
+              finalText += chunk + ' ';
+            } else {
+              interim += chunk;
+            }
+          }
+          const combined = (finalText + interim).trim();
+          if (combined) {
+            this.speechCaptured = combined;
+            this.queryText.set(combined);
+            if (this.chatInput?.nativeElement) {
+              this.chatInput.nativeElement.value = combined;
+            }
+            this.voiceStatus.set(`Reconociendo: "${combined.slice(0, 64)}${combined.length > 64 ? '…' : ''}"`);
+          }
+        };
+
+        rec.onerror = () => {
+          // En navegadores como Brave, Web Speech API falla por red: seguimos grabando audio local sin cerrar el micrófono
+          this.recognition = null;
+        };
+
+        rec.onend = () => {
+          this.recognition = null;
+        };
+
+        rec.start();
+      } catch {
+        this.recognition = null;
+      }
+    }
+  }
+
+  private async finishVoiceInput(): Promise<void> {
+    this.stopRecognition();
+    this.listeningVoice.set(false);
+    const chunks = [...this.recordedChunks];
+    const sampleRate = this.recordedSampleRate;
+    this.cleanupAudioRecorder();
+
+    if (this.speechCaptured.trim()) {
+      this.voiceStatus.set('');
+      this.api.setBotState('verified', 'Dictado capturado');
+      this.voiceNotice.set('Dictado capturado ✓ · pulsa Enviar o Enter.');
+      void this.api.recordCustomAudit('DICTADO_VOZ', `Dictado: ${this.speechCaptured.slice(0, 60)}`);
       return;
     }
 
+    if (chunks.length === 0) {
+      this.voiceStatus.set('');
+      this.api.setBotState('verified', 'Dictado detenido');
+      return;
+    }
+
+    this.voiceStatus.set('');
+    this.voiceNotice.set('Transcribiendo audio grabado localmente...');
+    this.api.setBotState('thinking', 'Transcribiendo voz local...');
+
     try {
-      const rec = new SpeechRec();
-      this.recognition = rec;
-      rec.lang = 'es-VE';
-      rec.continuous = false;
-      rec.interimResults = true;
-
-      let captured = '';
-      this.listeningVoice.set(true);
-      this.voiceStatus.set('Escuchando dictado jurídico (es-VE)...');
-      this.api.setBotState('inspecting', 'Escuchando dictado por voz...');
-
-      rec.onresult = (event: any) => {
-        let interim = '';
-        let finalText = '';
-        for (let i = 0; i < event.results.length; i++) {
-          const chunk = event.results[i][0]?.transcript || '';
-          if (event.results[i].isFinal) {
-            finalText += chunk + ' ';
-          } else {
-            interim += chunk;
-          }
-        }
-        captured = (finalText + interim).trim();
-        this.queryText.set(captured);
+      const wavBlob = this.encodeWav16k(chunks, sampleRate);
+      const res = await this.api.transcribeAudio(wavBlob);
+      const text = (res.text || '').trim();
+      if (text) {
+        const current = this.queryText().trim();
+        const nextVal = current ? `${current} ${text}` : text;
+        this.queryText.set(nextVal);
         if (this.chatInput?.nativeElement) {
-          this.chatInput.nativeElement.value = captured;
+          this.chatInput.nativeElement.value = nextVal;
         }
-        if (captured) {
-          this.voiceStatus.set(`Reconociendo: "${captured.slice(0, 64)}${captured.length > 64 ? '…' : ''}"`);
-        }
-      };
-
-      rec.onerror = () => {
-        this.recognition = null;
-        this.runVoiceDemoFallback('Micrófono no disponible o sin permisos · consulta de demostración lista.');
-      };
-
-      rec.onend = () => {
-        this.recognition = null;
-        if (!this.listeningVoice()) return;
-        this.listeningVoice.set(false);
-        this.voiceStatus.set('');
+        this.voiceNotice.set('Dictado transcrito localmente ✓ · pulsa Enviar o Enter.');
         this.api.setBotState('verified', 'Dictado capturado');
-        if (captured.trim()) {
-          void this.api.recordCustomAudit('DICTADO_VOZ', `Dictado real: ${captured.slice(0, 60)}`);
-          this.voiceNotice.set('Dictado capturado ✓ · pulsa Enviar o Enter.');
-        }
-      };
-
-      rec.start();
+        void this.api.recordCustomAudit('DICTADO_VOZ', `Dictado offline: ${text.slice(0, 60)}`);
+      } else {
+        this.voiceNotice.set('No se detectaron palabras claras en el audio. Intenta hablar más cerca del micrófono.');
+        this.api.setBotState('verified', 'LEX AI listo');
+      }
     } catch {
-      this.runVoiceDemoFallback('Micrófono local inactivo · consulta de demostración lista.');
+      this.voiceNotice.set('No se pudo transcribir el audio grabado.');
+      this.api.setBotState('verified', 'LEX AI listo');
     }
   }
 
@@ -1177,23 +1575,66 @@ export class BibliotecarioComponent implements OnDestroy {
     this.recognition = null;
   }
 
-  private runVoiceDemoFallback(notice: string): void {
-    this.listeningVoice.set(true);
-    this.voiceStatus.set('Modo dictado asistido activo...');
-    this.api.setBotState('inspecting', 'Simulando captura de voz...');
-    if (this.fallbackTimer) clearTimeout(this.fallbackTimer);
-    this.fallbackTimer = setTimeout(() => {
-      const sample = 'Art. 26 y 257 CRBV tutela judicial efectiva y celeridad procesal';
-      this.queryText.set(sample);
-      if (this.chatInput?.nativeElement) {
-        this.chatInput.nativeElement.value = sample;
+  private cleanupAudioRecorder(): void {
+    try {
+      this.audioProc?.disconnect();
+    } catch {
+      // noop
+    }
+    this.audioProc = null;
+    if (this.audioCtx) {
+      void this.audioCtx.close().catch(() => {});
+      this.audioCtx = null;
+    }
+    if (this.micStream) {
+      for (const track of this.micStream.getTracks()) {
+        track.stop();
       }
-      this.listeningVoice.set(false);
-      this.voiceStatus.set('');
-      this.voiceNotice.set(notice);
-      this.api.setBotState('verified', 'Dictado listo');
-      void this.api.recordCustomAudit('DICTADO_VOZ', 'Consulta preparada por dictado de voz');
-    }, 900);
+      this.micStream = null;
+    }
+    this.recordedChunks = [];
+  }
+
+  private encodeWav16k(chunks: Float32Array[], inputRate: number): Blob {
+    const totalLen = chunks.reduce((acc, c) => acc + c.length, 0);
+    const merged = new Float32Array(totalLen);
+    let offset = 0;
+    for (const c of chunks) {
+      merged.set(c, offset);
+      offset += c.length;
+    }
+
+    const targetRate = 16000;
+    const ratio = inputRate / targetRate;
+    const outLen = Math.max(1, Math.floor(merged.length / ratio));
+    const buffer = new ArrayBuffer(44 + outLen * 2);
+    const view = new DataView(buffer);
+
+    const writeStr = (pos: number, s: string) => {
+      for (let i = 0; i < s.length; i++) view.setUint8(pos + i, s.charCodeAt(i));
+    };
+
+    writeStr(0, 'RIFF');
+    view.setUint32(4, 36 + outLen * 2, true);
+    writeStr(8, 'WAVE');
+    writeStr(12, 'fmt ');
+    view.setUint32(16, 16, true);
+    view.setUint16(20, 1, true);
+    view.setUint16(22, 1, true);
+    view.setUint32(24, targetRate, true);
+    view.setUint32(28, targetRate * 2, true);
+    view.setUint16(32, 2, true);
+    view.setUint16(34, 16, true);
+    writeStr(36, 'data');
+    view.setUint32(40, outLen * 2, true);
+
+    for (let i = 0; i < outLen; i++) {
+      const idx = Math.min(merged.length - 1, Math.floor(i * ratio));
+      const sample = Math.max(-1, Math.min(1, merged[idx]));
+      view.setInt16(44 + i * 2, sample < 0 ? sample * 0x8000 : sample * 0x7fff, true);
+    }
+
+    return new Blob([buffer], { type: 'audio/wav' });
   }
 
   private stripMarkdownForSpeech(raw: string): string {

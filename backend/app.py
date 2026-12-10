@@ -335,6 +335,26 @@ class LexVEHandler(BaseHTTPRequestHandler):
             self._send_json(200, {"items": results, "total": len(results)})
             return
 
+        # Serve compiled Angular SPA when accessed directly (portable USB / production single-port mode)
+        if not parsed.path.startswith("/api/"):
+            dist_dir = BASE_DIR.parent / "frontend" / "dist" / "frontend" / "browser"
+            if dist_dir.exists():
+                import mimetypes
+                rel = parsed.path.lstrip("/") or "index.html"
+                candidate = (dist_dir / rel).resolve()
+                if not str(candidate).startswith(str(dist_dir.resolve())) or not candidate.is_file():
+                    candidate = dist_dir / "index.html"
+                if candidate.is_file():
+                    mime, _ = mimetypes.guess_type(str(candidate))
+                    body = candidate.read_bytes()
+                    self.send_response(200)
+                    self._send_cors()
+                    self.send_header("Content-Type", mime or "application/octet-stream")
+                    self.send_header("Content-Length", str(len(body)))
+                    self.end_headers()
+                    self.wfile.write(body)
+                    return
+
         self._send_json(404, {"error": "Ruta no encontrada"})
 
     def do_DELETE(self) -> None:

@@ -1,5 +1,236 @@
 [
   {
+    "id": "conv-016e64fe64",
+    "titulo": "hola mi amor",
+    "materia": "Todas",
+    "cuerpo": "Código Penal",
+    "fecha": "09/12/2026 23:35",
+    "doc_filename": null,
+    "alerta_vigencia": false,
+    "fuentes": [
+      "Sala Constitucional · Sentencia N° 576",
+      "Sala Constitucional · Sentencia N° 708 (Caso Juan Adolfo Guevara)",
+      "Sala Constitucional · Sentencia N° 576 y Doctrina sobre Control y Revisión",
+      "Sala Constitucional · Sentencia N° 708 (Caso Juan Adolfo Guevara) y N° 1067 (2010)"
+    ],
+    "mensajes": [
+      {
+        "role": "user",
+        "content": "hola mi amor",
+        "timestamp": "11:32 p. m."
+      },
+      {
+        "role": "assistant",
+        "content": "¡Hola! Soy LEX AI, tu asistente jurídico de LexVen para el derecho venezolano. ¿En qué puedo ayudarte hoy?",
+        "timestamp": "11:32 p. m."
+      },
+      {
+        "role": "user",
+        "content": "Criterio vinculante Sala Constitucional debido proceso tutela judicial efectiva y retardo procesal",
+        "timestamp": "11:33 p. m."
+      },
+      {
+        "role": "assistant",
+        "content": "Basado en los recursos locales proporcionados, aquí tienes la síntesis:\n\n**1. Artículos clave (CRBV):**\n- **Art. 26 CRBV**: Tutela judicial efectiva — derecho a ser oído, juez natural, presunción de inocencia, acceso y evacuación de pruebas, motivación de sentencia, derecho a recurrir del fallo, prohibición de indefensión material frente a actos de poderes públicos o particulares.\n- **Art. 49 CRBV**: Debido proceso — garantiza el derecho a la defensa, asistencia jurídica, juez natural, presunción de inocencia, acceso y evacuación de pruebas.\n\n**2. Tutela judicial efectiva (Sentencia N° 708, Juan Adolfo Guevara, 10/05/2001):**\n- Comprende libre acceso a jurisdicción, derecho a obtener decisión fundada sobre fondo de pretensión, prohibición de sacrificar la justicia por omisión de formalidades no esenciales (**pro actione**).\n- Las normas procesales deben interpretarse a favor de la acción.\n\n**3. Control difuso y revisión (Sentencia N° 576 y Doctrina, 27/04/2001):**\n- El debido proceso aplica a toda actuación judicial y administrativa.\n- Incluye derecho a defensa, asistencia jurídica, juez natural, presunción de inocencia, control y contradicción de pruebas, motivación y doble instancia.\n- Jueces deben ejercer **control difuso** desaplicando normas inconstitucionales (Art. 334 CRBV); la Sala Constitucional ejerce **revisión extraordinaria** de fallos firmes contrarios a su doctrina vinculante (Art. 336.10 CRBV).\n\n**4. Ejecución y fallos (Sentencia N° 708 y N° 1067, 2010):**\n- Proceso es instrumento fundamental para la justicia (**Art. 257 CRBV**).\n- Tutela judicial efectiva incluye ejecución oportuna de sentencias definit",
+        "timestamp": "11:33 p. m."
+      }
+    ]
+  },
+  {
+    "id": "conv-b24331c20b",
+    "titulo": "hola mi amor",
+    "materia": "Todas",
+    "cuerpo": "Todos",
+    "fecha": "09/12/2026 23:33",
+    "doc_filename": null,
+    "alerta_vigencia": false,
+    "fuentes": [],
+    "mensajes": [
+      {
+        "role": "user",
+        "content": "hola mi amor",
+        "timestamp": "11:32 p. m."
+      },
+      {
+        "role": "assistant",
+        "content": "¡Hola! Soy LEX AI, tu asistente jurídico de LexVen para el derecho venezolano. ¿En qué puedo ayudarte hoy?",
+        "timestamp": "11:32 p. m."
+      }
+    ]
+  },
+  {
+    "id": "conv-d89e1eac76",
+    "titulo": "hola mi amor",
+    "materia": "Todas",
+    "cuerpo": "Todos",
+    "fecha": "09/12/2026 23:33",
+    "doc_filename": null,
+    "alerta_vigencia": false,
+    "fuentes": [
+      "Código Penal · Art. 2",
+      "Código Civil · Art. 1",
+      "CRBV (1999) · Art. 257",
+      "Código Civil · Art. 7"
+    ],
+    "mensajes": [
+      {
+        "role": "user",
+        "content": "hola mi amor",
+        "timestamp": "23:27"
+      },
+      {
+        "role": "assistant",
+        "content": "¡Hola! Soy LEX AI, tu asistente jurídico de LexVen para el derecho venezolano. ¿En qué puedo ayudarte hoy? (CRBV, Código Civil, Penal, CPC, Infogobierno y TSJ)",
+        "timestamp": "23:27"
+      },
+      {
+        "role": "user",
+        "content": "que leyes me protegen como empleado publico",
+        "timestamp": "23:31"
+      },
+      {
+        "role": "assistant",
+        "content": "**Respuesta basada en las fuentes oficiales de LexVen:**\n\n- **Código Civil de Venezuela, Art. 7 (VIGENTE)** — G.O. N° 2.990, 26/07/1982: Las leyes no pueden derogarse por otras leyes; el desuso, costumbre o práctica contraria no valen para derogarlas. Esto protege a los empleados públicos de derogaciones posteriores.\n\n- **Código Penal de Venezuela, Art. 2 (VIGENTE)** — G.O. N° 5.494, 20/10/2000: Las leyes penales tienen efecto retroactivo cuando favorezcan al reo, incluso si ya hay sentencia firme. No se aplica directamente a la protección laboral, pero muestra el principio de retroactividad favorable.\n\n- **Constitución, Art. 257 (VIGENTE)** — G.O. N° 5.453, 24/03/2000: El proceso es un instrumento fundamental para la justicia; las leyes procesales establecen simplificación y eficacia. Esto refuerza el acceso a la protección laboral mediante trámites públicos.\n\n**¿Qué le protege como empleado público?**  \nLa **Código Civil (Art. 7)** establece que las leyes no pueden derogarse por desuso o costumbre, lo que protege a los empleados públicos de intentos posteriores de modificar sus derechos. Además",
+        "timestamp": "23:31"
+      }
+    ]
+  },
+  {
+    "id": "conv-7ceff2aed2",
+    "titulo": "hola",
+    "materia": "Todas",
+    "cuerpo": "Todos",
+    "fecha": "09/12/2026 23:32",
+    "doc_filename": null,
+    "alerta_vigencia": false,
+    "fuentes": [
+      "Código Civil · Art. 545",
+      "Código Penal · Art. 1",
+      "CRBV (1999) · Art. 49",
+      "Sala Político-Administrativa · Doctrina sobre Nulidad de Actos Administrativos y Desviación de Poder"
+    ],
+    "mensajes": [
+      {
+        "role": "user",
+        "content": "hola",
+        "timestamp": "11:30 p. m."
+      },
+      {
+        "role": "assistant",
+        "content": "¡Hola! Soy LEX AI, tu asistente jurídico de LexVen para el derecho venezolano. ¿En qué puedo ayudarte hoy?",
+        "timestamp": "11:30 p. m."
+      },
+      {
+        "role": "user",
+        "content": "si quiero vender mi casa, un docukento ptivado tiene validez legal?",
+        "timestamp": "11:31 p. m."
+      },
+      {
+        "role": "assistant",
+        "content": "**Respuesta:** Sí, tu documento está vigente. Según el **Código Civil de Venezuela, Art. 545 (VIGENTE)** — G.O. N° 2.990, Ext. del 26/07/1982 — la propiedad implica derechos exclusivos y goce de la cosa. Un título de propiedad válido permite ejercer esos derechos; por tanto, un **documento particularista** (título de propiedad) que tenga validez legal debe corresponder a un acto público emitido por el Estado o con reconocimiento judicial.\n\nSin embargo, para vender tu casa necesitarás:\n\n1. **Acta de cambio de titularidad** conforme al **Código Civil, Art. 545** y los procedimientos del **Sistema de Registro de la Propiedad (CRBV)**.\n2. **Certificado de dominio o registro** en el **Registro Nacional de la Propiedad Inmobiliaria**.\n3. **Inventario o tasación** si se requiere para la transmisión.\n\nSi tu \"documento particularista\" es un título de propiedad registrado en el CRBV y está vigente (artículo VIGENTE), entonces sí puedes venderlo, pero debes presentar los documentos anteriores ante el Registro Civil o el Notario para formalizar la transferencia.\n\n¿Necesitas ayuda con algún paso concreto del proceso de venta?",
+        "timestamp": "11:31 p. m."
+      }
+    ]
+  },
+  {
+    "id": "conv-2f6dc88903",
+    "titulo": "hola",
+    "materia": "Todas",
+    "cuerpo": "Todos",
+    "fecha": "09/12/2026 23:31",
+    "doc_filename": null,
+    "alerta_vigencia": false,
+    "fuentes": [],
+    "mensajes": [
+      {
+        "role": "user",
+        "content": "hola",
+        "timestamp": "11:30 p. m."
+      },
+      {
+        "role": "assistant",
+        "content": "¡Hola! Soy LEX AI, tu asistente jurídico de LexVen para el derecho venezolano. ¿En qué puedo ayudarte hoy?",
+        "timestamp": "11:30 p. m."
+      }
+    ]
+  },
+  {
+    "id": "conv-6431a2f3f8",
+    "titulo": "hola mi amor",
+    "materia": "Todas",
+    "cuerpo": "Todos",
+    "fecha": "09/12/2026 23:28",
+    "doc_filename": null,
+    "alerta_vigencia": false,
+    "fuentes": [],
+    "mensajes": [
+      {
+        "role": "user",
+        "content": "hola mi amor",
+        "timestamp": "23:27"
+      },
+      {
+        "role": "assistant",
+        "content": "¡Hola! Soy LEX AI, tu asistente jurídico de LexVen para el derecho venezolano. ¿En qué puedo ayudarte hoy? (CRBV, Código Civil, Penal, CPC, Infogobierno y TSJ)",
+        "timestamp": "23:27"
+      }
+    ]
+  },
+  {
+    "id": "conv-c99a93aafa",
+    "titulo": "que pasa si me quiero divorciar y la otra persona no quiere",
+    "materia": "Todas",
+    "cuerpo": "Todos",
+    "fecha": "09/12/2026 23:19",
+    "doc_filename": null,
+    "alerta_vigencia": false,
+    "fuentes": [
+      "Sala Constitucional · Sentencia N° 1070",
+      "Código Civil · Art. 185",
+      "Código Civil · Art. 185-A",
+      "Sala Constitucional / Casación Social · Sentencia N° 1070 (09/12/2016) y Procedimiento LOPNNA"
+    ],
+    "mensajes": [
+      {
+        "role": "user",
+        "content": "que pasa si me quiero divorciar y la otra persona no quiere",
+        "timestamp": "23:18"
+      },
+      {
+        "role": "assistant",
+        "content": "**Respuesta forense basada en las fuentes oficiales recuperadas:**\n\nSegún la **Sentencia N° 1070 (Sala Constitucional, 09/12/2016)** — *Divorcio por Desafecto o Incompatibilidad de Caracteres* — el divorcio opera como un **\"divorcio-remedio\"** y no como sanción penal. El **Ratio Decidendi** establece que basta con la ruptura del nexo afectivo (desafecto o incompatibilidad de caracteres) manifestada de forma unilateral o bilateral ante el tribunal competente para declarar la disolución del vínculo matrimonial, **sin exigir causales taxativas del Art. 185 del Código Civil ni lapsos de separación previa**, fundamentándose en el libre desenvolvimiento de la personalidad.\n\nAdemás, el **Código Civil de Venezuela, Art. 185 (REFORMADO)** — interpretado por la SC-TSJ en la Sentencia N° 1070/2016 — enumera las causales de divorcio (adulterio, abandono voluntario, excesos o injurias graves, condena penal, entre otras) y señala que **las causales no son taxativas**; por lo tanto, el desafecto es suficiente para declarar la disolución del matrimonio.\n\nPor otra parte, si existen hijos (niños, niñas o adolescentes), el procedimiento se tramita ante los **Tribunales de Protección de Niños, Niñas y Adolescentes (Art. 450+ LOPNNA)**, con primacía absoluta el **interés superior del niño** (Art. 8 LOPNNA) para patria potestad, responsabilidad de crianza, convivencia familiar y **obligación de manutención** (Art. 358-385 LOPNNA; Art. 450-489 LOPNNA).\n\n**Conclusión práctica:** Si la otra persona no desea el divorcio por desinterés propio, puedes iniciar el proceso aleg",
+        "timestamp": "23:18"
+      }
+    ]
+  },
+  {
+    "id": "conv-89f6fc8468",
+    "titulo": "que pasa si me quiero divorciar y la otra persona no quiere",
+    "materia": "Todas",
+    "cuerpo": "Todos",
+    "fecha": "09/12/2026 23:19",
+    "doc_filename": null,
+    "alerta_vigencia": false,
+    "fuentes": [
+      "Sala Constitucional · Sentencia N° 1070",
+      "Código Civil · Art. 185",
+      "Código Civil · Art. 185-A",
+      "Sala Constitucional / Casación Social · Sentencia N° 1070 (09/12/2016) y Procedimiento LOPNNA"
+    ],
+    "mensajes": [
+      {
+        "role": "user",
+        "content": "que pasa si me quiero divorciar y la otra persona no quiere",
+        "timestamp": "23:18"
+      },
+      {
+        "role": "assistant",
+        "content": "**Respuesta forense basada en las fuentes oficiales recuperadas:**\n\nSegún la **Sentencia N° 1070 (Sala Constitucional, 09/12/2016)** — *Divorcio por Desafecto o Incompatibilidad de Caracteres* — el divorcio opera como un **\"divorcio-remedio\"** y no como sanción penal. El **Ratio Decidendi** establece que basta con la ruptura del nexo afectivo (desafecto o incompatibilidad de caracteres) manifestada de forma unilateral o bilateral ante el tribunal competente para declarar la disolución del vínculo matrimonial, **sin exigir causales taxativas del Art. 185 del Código Civil ni lapsos de separación previa**, fundamentándose en el libre desenvolvimiento de la personalidad.\n\nAdemás, el **Código Civil de Venezuela, Art. 185 (REFORMADO)** — interpretado por la SC-TSJ en la Sentencia N° 1070/2016 — enumera las causales de divorcio (adulterio, abandono voluntario, excesos o injurias graves, condena penal, entre otras) y señala que **las causales no son taxativas**; por lo tanto, el desafecto es suficiente para declarar la disolución del matrimonio.\n\nPor otra parte, si existen hijos (niños, niñas o adolescentes), el procedimiento se tramita ante los **Tribunales de Protección de Niños, Niñas y Adolescentes (Art. 450+ LOPNNA)**, con primacía absoluta el **interés superior del niño** (Art. 8 LOPNNA) para patria potestad, responsabilidad de crianza, convivencia familiar y **obligación de manutención** (Art. 358-385 LOPNNA; Art. 450-489 LOPNNA).\n\n**Conclusión práctica:** Si la otra persona no desea el divorcio por desinterés propio, puedes iniciar el proceso aleg",
+        "timestamp": "23:18"
+      }
+    ]
+  },
+  {
     "id": "conv-20261209-01",
     "titulo": "Tutela judicial efectiva y celeridad procesal (Arts. 26 y 257 CRBV)",
     "materia": "Constitucional",

@@ -1,4 +1,5 @@
 from datetime import date, datetime, timedelta
+from pathlib import Path
 from typing import Any
 
 
@@ -305,8 +306,7 @@ class ChatHistoryStore:
     """Persistent store for LEX AI consultation records and multi-turn conversations."""
 
     def __init__(self, history_path: str | Path | None = None) -> None:
-        from pathlib import Path as _Path
-        self.path = _Path(history_path) if history_path else _Path(__file__).resolve().parent / "historial_consultas.json"
+        self.path = Path(history_path) if history_path else Path(__file__).resolve().parent / "historial_consultas.json"
         self.sessions: list[dict[str, Any]] = []
         self._load_or_seed()
 

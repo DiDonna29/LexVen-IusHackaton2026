@@ -4,7 +4,7 @@ import urllib.error
 import urllib.request
 from typing import Any, Generator
 
-DEFAULT_OLLAMA_URL = os.getenv("OLLAMA_BASE_URL", "http://localhost:11434").rstrip("/")
+DEFAULT_OLLAMA_URL = os.getenv("OLLAMA_BASE_URL", "http://127.0.0.1:11434").rstrip("/")
 DEFAULT_LFM3_MODEL = os.getenv("LFM3_MODEL", "lfm2.5-thinking")
 OPENAI_BASE_URL = os.getenv("LFM3_BASE_URL", "").rstrip("/")
 OPENAI_API_KEY = os.getenv("LFM3_API_KEY", "")
